@@ -15,6 +15,7 @@ exclude_docs: |
   internal/
   # Agent-facing history moved out of CLAUDE.md; maintainer-only.
   CLAUDE_MD_HISTORY.md
+  AGENTS_MD_HISTORY.md
   # Implementation/review evidence belongs to maintainers, not the product site.
   CROSSFILE_LOCAL_NAMES_REVIEW.md
   # Unimplemented proposal; reviewed in GitHub before product documentation.
@@ -33,6 +34,7 @@ exclude_docs: |
   OPERATIONS_REVIEW_*.md
   COLD_START_PROMPT_*.md
   CURRENT_PLAN_ZH.md
+  CURRENT_PLAN_HISTORY_2026-11-16.md
   TODO.md
   TODO_HISTORY_2026-11-16.md
   MAINTAINER_ACTIONS.md
@@ -115,8 +117,9 @@ plugins:
 # file, dated feature/distribution research, the SDK spike, the next-feature
 # decision) are deliberately NOT listed: they are working notes for maintainers
 # and reading as a public product page's table of contents made the project
-# look like a scratchpad. The files stay in the repository and their built URLs
-# still resolve, so nothing that ever linked to them breaks.
+# look like a scratchpad. Navigation omission alone does not exclude a page;
+# exclude_docs above removes matching files from the site and sitemap entirely.
+# Those files stay in Git; link to GitHub when referencing an excluded document.
 nav:
   - Home: index.md
   - Getting started:
@@ -124,7 +127,7 @@ nav:
     - How to cite: CITATION.md
     - License activation: LICENSE_ACTIVATION_GUIDE.md
     - CI licensing: CI_LICENSING.md
-    - pre-commit hooks (unreleased): PRE_COMMIT.md
+    - pre-commit hooks: PRE_COMMIT.md
     - Project structure: PROJECT_STRUCTURE.md
     - Community / Pro boundary: EDITION_BOUNDARY_POLICY.md
     - Share a usage report: case-studies/README.md

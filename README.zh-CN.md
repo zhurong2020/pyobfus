@@ -14,13 +14,7 @@ Community 版本采用 Apache-2.0，不限制文件数和代码行数，也不�
 
 > **v0.15.0 新增**：`--check-delivery` 现在检查 PyInstaller 可执行文件的顶层成员，内嵌字节码仍明确标为未检查。Python 3.15 运行时 `.pyc` 不再被误报为来源未知。CI 客户端预先信任备用签发公钥，为未来计划中的轮换做准备。
 
-> **v0.11.1 更新**：交付检查现在会限制目录和 wheel 检查范围、拒绝不安全路径与畸形证据，并将未完整扫描报告为错误，而不是误报为干净结果。详见[变更日志](CHANGELOG.md)。
-
-> **v0.11.0 新增**：`--check-delivery` 对 `.pyc` 提供限定范围的源码来源比对，并对未检查内部载荷的冻结可执行文件给出警告。跨文件构建的模块属性诊断现可识别包根绝对导入；可选的 `--preserve-unproved-module-attributes` 在兼容性更重要时保留已识别的导出名称。诊断结果不等于交付物安全证明，详见[变更日志](CHANGELOG.md)与[交付诊断边界](docs/P2_DELIVERY_DIAGNOSTICS_2026-10-28.md)。
-
-> **v0.10.0 新增**：Pro 可选的 `--crossfile-opacity` 预览模式可在多模块构建中加密明确选定的模块顶层函数，并使用应用提供的密钥。构建需要全新输出目录及私有 mapping；`--unmap` 只恢复加密帧的函数名，不还原原始行号。用法与限制见[配置指南](https://github.com/zhurong2020/pyobfus/blob/main/docs/OPACITY_CONFIG.md#cross-file-l3-preview-since-0100)和[验证记录](https://github.com/zhurong2020/pyobfus/blob/main/docs/CROSSFILE_OPACITY_VALIDATION.md)。
-
-> **v0.9.0 新增**：独立目录构建（`--no-cross-file`）也能用 `--unmap` 还原 traceback。mapping 按文件记录名字，不同文件复用同一个短名也能逐帧还原到正确的原名；旧 mapping 照常可用，旧版 pyobfus 遇到新格式会明确拒绝而不是猜。见[调试指南](https://github.com/zhurong2020/pyobfus/blob/main/docs/guides/debug-obfuscated-python.md)。
+> 历史版本更新见[变更日志](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md)。
 
 ## 主要优势
 
@@ -54,12 +48,12 @@ pyobfus --unmap --trace error.log --mapping mapping.json
 
 Community 提供可靠混淆、检查、验证和调试的完整本地工作流。
 
-Professional 针对四类商业价值收费：
+Professional 为商业交付增加四类能力：
 
-- 更强保护：AES、控制流平坦化、反调试、Selective Opacity、Seal；
-- 更多受保护资产：import 字符串、嵌入数据、String Vault、traceback；
-- 分发控制：设备、到期、运行次数、平台和应用提供密钥；
-- 责任追踪：取证水印和买方专属构建。
+- **保护强度：** AES 加密（包括使用应用自管密钥的 L3 / Selective Opacity）、控制流平坦化、死代码注入、反调试和封印（sealing）。
+- **受保护资产：** import 字符串、嵌入数据、Runtime String Vault 和受保护的错误堆栈。
+- **分发控制：** 按设备、期限、运行次数、平台或应用提供的密钥控制运行。
+- **责任追踪：** 取证水印和买方专属构建。
 
 长期划分原则见
 [Community / Pro 边界政策](https://github.com/zhurong2020/pyobfus/blob/main/docs/EDITION_BOUNDARY_POLICY.md)。

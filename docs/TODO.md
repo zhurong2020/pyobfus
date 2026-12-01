@@ -1,10 +1,11 @@
 # TODO
 
-**2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T0–T7 顺序推进，状态以台账为准）。
+**2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T1–T5/T3b 已完成；当前状态以台账为准）。
 
-**2026-11-16 当前入口**：[会话收尾](SESSION_CLOSEOUT_2026-11-16.md) →
-[执行进度](EXECUTION_PROGRESS_2026-11-16.md) →
-[当前计划](CURRENT_PLAN_ZH.md) → 最新[竞品与路线复核](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)。
+**当前入口**：[路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) →
+[当前计划](CURRENT_PLAN_ZH.md) → [竞品与路线复核](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)。
+最新[会话收尾](SESSION_CLOSEOUT_2026-12-01.md)；更早的会话收尾与执行进度是当时快照，
+任务进度以台账为准。
 未来 6–12 个月的五类候选、需求门槛及停止条件见 [ROADMAP](ROADMAP.md)；
 实施、发布、Worker 部署和许可签发分别需要维护者批准。
 
@@ -19,7 +20,7 @@
 
 - **实现**与**发布**是两道各自独立的 gate，都需要用户明确批准。
 - 任何一项做完后，把它从本文件移除，并在 `CURRENT_PLAN_ZH.md` 记状态；
-  T0–T7 的进度与证据统一记在路线执行台账，不要在这里留「✅ 已完成」的历史层。
+  路线任务的进度与证据统一记在路线执行台账，不要在这里留「✅ 已完成」的历史层。
 - **下游反馈归属（2026-09-17）**：pyobfus 是本工作区自行维护的公共 PyPI 工具。
   内部下游应用或其他项目暴露的通用混淆缺口、最小复现和回归证据，必须同步登记在本仓库
   （公开 TODO 使用去标识描述，敏感交付背景只进入本地 internal 记录），不能只留在下游文档。
@@ -28,17 +29,41 @@
 
 ## 当前执行顺序（2026-11-16 收口）
 
-1. **T1（11-17～22）**：ROADMAP 重定基线、TODO 去历史与维护者清单拆分；文档改动不发版。
-2. **T2（11-17～22）**：按 11-15 复核刷新 COMPARISON 快照、补 PyLocket；每条有官方来源与日期，发布前重查。
-3. **T3（11-23～29）**：公开参考应用 PyInstaller onedir/onefile + Core 0.15.0 CArchive
-   顶层实际检查；PYZ 明确 uninspected，不得假 clean。顺手修 Windows Nuitka workflow 旧 v4.6.2
-   注释；不为注释扩大验收或重跑重型构建，发现缺陷才改产品代码。
-4. **T4（11-23～29）**：交付受阻／冻结格式 issue 模板、参考应用反馈入口、三个指标与 P1/P2
-   门槛写入 ROADMAP；此前资源 provider、L3 方法／嵌套、3.15t、Nuitka 解析／第二格式不排期。
-5. **T5**：Pro 阶段 C 仍等维护者单独批准隔离 CI 试用许可；不碰真实密钥或真实 HOME。
-6. **T6（12-01～05）**：12 月第一周搜索／AI 可见性；约 12-04 完成 Core 0.12.0 T+30d，
-   此后逐版本观察并入周检，继续观察最新发布反馈。
-7. **T7（12 月）**：以「自管、可验证交付」整理 Pro 购买路径，单独确认范围。
+T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-11-16.md)，不再列为未来任务。
+
+### 当前首项：发版前收口（12-01）
+
+- [ ] 审阅开发依赖修复 [#265](https://github.com/zhurong2020/pyobfus/pull/265)，完成托管检查并经批准合并；
+  接续文档 [#262](https://github.com/zhurong2020/pyobfus/pull/262) 亦待合并。
+
+- [ ] 11-25/26 维护者已决定全部待议项（含适用法改佛罗里达州，保留消费者强制保护，不加专属法院条款）；
+  本地定稿与通知稿已改，见私有 `docs/internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md`。
+  下一步各自批准：同步 #252（去 Draft、填生效日）→ 通知当天发信 → 合并。
+- [ ] 本地与云端加密备份隔离还原已通过；审阅私有 `docs/internal/prerelease-2026-12-01/PLAINTEXT_CLEANUP_REVIEW.md`
+  后批准旧明文清理。专用云备份代理已配置，仍需观察下一次自然运行和整体镜像新鲜度。
+
+### 其余接续队列
+
+1. **11-23（周一）周检 + 隐私政策更新**（维护者 11-16 决定，每步单独批准）：
+   - 首次定时清扫已核：Cloudflare 调用分析显示 2026-11-22（周日）03:17 UTC 版本 `39d425d7`
+     的 cron 调用成功、0 错误；生产状态比对已于 11-25 完成（见[11-25 收尾](SESSION_CLOSEOUT_2026-11-25.md)）。
+     Cloudflare cron 星期字段 1＝周日，`17 3 * * 1` 实为每周日运行；文档已改，不需改配置。
+   - 定时 KV 导出和本地加密包包含性已核；云端定向补传与还原通过，仍待下一次自然云备份及整体镜像新鲜度。
+   - 维护者审定 [#252](https://github.com/zhurong2020/pyobfus/pull/252) 定稿与私有客户通知稿
+     （`docs/internal/doc-audit-2026-11-16/PRIVACY_NOTICE_EMAIL_DRAFT.md`）；11-25 决定不新增统一 30 天删除保证，
+     改按适用法律期限、核验与例外处理，审定稿同步收紧响应／通知及保护效果承诺；
+     生效日期定为通知日后 30 天。
+   - 独立复核已完成（见上方首项），本地修订尚未同步远端 #252。
+   - 通知当天发出并合并 #252（去掉草稿标记、填入生效日期）。不与其他客户邮件同日发送。
+2. **T8 文档审计后续**：审计修复 #251/#253/#254 与 Action #5 已合并；本轮不代表全仓审计永久关闭。
+   私有事实表与报告在主 checkout 的 `docs/internal/doc-audit-2026-11-16/`。
+   - 个人标识在 git 历史中仍存在：当前文件已清理；是否删库重建（不可逆）由维护者决定，默认不动。
+3. **下一次自然 Core 发版带出的未发布改动**（12 月中旬前无计划，按需单独批准）：目录扫描检查
+   PyInstaller 可执行文件、两处交付检查误报修复、`delivery.l3_unverified_frozen`；README 首例修正
+   与购买路径文案随版本进入 PyPI 页面。发版时按清单同步 Agent 文档、Glama Build steps 与 CITATION。
+4. **T6（12-01～05，部分完成）**：已留 12 题 Web API 检索与公开页面检查证据；隔离模型测量待明确允许启动，
+   GSC/Bing 后台需已登录只读访问或新导出。约 12-04 完成 Core 0.12.0 T+30d，不能提前认定完成；
+   此后逐版本观察并入周检，完整 T6 后再决定独立域名。
 
 同一时间只推进一个产品项；无缺陷不发版，12 月中旬前不计划 Core 发版。
 周期巡检持续进行；不重复已完成的升级通知，后续支持仅记私有记录。
@@ -70,7 +95,6 @@
 - VS Code schema 与 README 网络行为修订等插件自己的下次发布带入 Marketplace/Open VSX；
   不改写已发 0.4.3 页面。runtime README 修订等 runtime 自身有发布理由再带入 PyPI，
   不为文档单独改 runtime 源码或版本。托管采用引导页是否同步须核对部署状态；不为文案发 Core/MCP。
-- Action 仓库旧 README 分支是否仍需处理，见维护者清单；不得据旧 TODO 断言已推送。
 - **Zenodo**：不轮换 webhook token；每次发版后验证 concept DOI 指向新 record，核对版本与日期；
   不打印带 token 的 hook 配置。
 
@@ -110,7 +134,7 @@
   单独付费 gate，默认不买。MCP Trust Registry 发布仍待维护者账号/token（见维护者清单）。
 - **awesome-python #3352**：不争辩、不重开；非发布日基线明显抬升才再议；awesome-security／
   awesome-devsecops 等同条件再评估。某渠道有可归因安装前不新增渠道。
-- stdio MCP 先准备 MCPB，再评估 Smithery；Product Hunt 等真实用户信号。
+- stdio MCP 先准备 MCPB；Smithery 已退役，不再评估投递；Product Hunt 等真实用户信号。
   `pyobfus-review` skill 等实际使用反馈再考虑投递，不为上架而上架。
 - **视频原创保护独立工具（10-23）**：只授权记录；先验证外部创作者需求、平台权益，再定原型。
   母版／发布记录、水印、疑似搬运比对、人工审核材料见 [调研](VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)；
@@ -129,7 +153,7 @@
 ## 内容节奏与待选题
 
 - DEV 英文每两周一篇，维护者发布，草稿经 tech-deai 并注明 AI 辅助；WP 中文每月一篇且中文首发，
-  维护者跑 findata `publish.py`，自动推 Discord，再考虑知乎人工改写并附原文链接（09-27 只选定渠道，未开动）。
+  维护者跑 findata `~/projects/findata/content/publish.py`，自动推 Discord，再考虑知乎人工改写并附原文链接（09-27 只选定渠道，未开动）。
 - DEV 个人资料链接 GitHub、X 简介标注 pyobfus maintainer 的旧清单项仍须核状态，
   不据 09-28～10-11 的旧排期认定完成。
 - Reddit 只在有月度版本时发 showcase 更新；X 随 DEV 分享；HN 最多一次普通链接投最强事故复盘，

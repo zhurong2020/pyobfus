@@ -3,7 +3,7 @@
 **Draft for maintainer review**
 
 **Effective Date: [to be set — at least 30 days after existing customers are notified]**
-**Last Updated**: 2026-11-16
+**Last Updated**: 2026-12-01
 
 This End User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, "Licensee" or "You") and Rong Zhu ("Licensor", "We", "Us") for the use of pyobfus Professional Edition software ("Software").
 
@@ -34,17 +34,26 @@ You may NOT:
 - Use a single license for more than three (3) devices at a time
 - Provide your license key on public forums, websites, or repositories
 
+You must keep your license key confidential and are responsible for its use. In CI, store it only in a non-public secret store.
+
 ### 2.2 Modification and Reverse Engineering
 - Reverse engineer, decompile, or disassemble the Professional Edition features
 - Modify, adapt, translate, or create derivative works of the Pro features
 - Remove, alter, or obscure any proprietary notices or labels on the Software
 - Attempt to circumvent or defeat any license verification or protection mechanisms
 
+These restrictions apply except to the extent applicable law expressly permits an activity despite a contractual restriction.
+
 ### 2.3 Prohibited Uses
 - Use the Software for any illegal or unauthorized purpose
-- Use the Software to create malware or malicious code intended to harm users
+- Use the Software to create malware or malicious code intended to harm users, or to conceal malicious functionality from users, platforms, or security reviewers
+- Process or distribute code that you do not have the right to modify or distribute
+- Use, export, or provide the Software or its output in violation of applicable export control or sanctions laws
 - Use the Software in violation of any applicable laws or regulations
 - Use the Software in safety-critical applications where failure could lead to death, personal injury, or severe environmental damage
+
+### 2.5 Trials
+Trials are provided for evaluation only and may be limited or ended at any time. Sections 2, 7, and 8 apply to trials.
 
 ### 2.4 Open Source Components
 - The Community Edition of pyobfus remains open source under Apache 2.0
@@ -77,9 +86,8 @@ You may NOT:
 - All prices are in U.S. Dollars unless otherwise stated
 
 ### 4.2 Taxes
-- Prices do not include applicable sales tax, VAT, or other local taxes
-- You are responsible for any taxes required by your jurisdiction
-- Stripe may collect tax automatically depending on your location
+- Prices do not include sales tax, VAT, or other local taxes unless shown at checkout
+- You are responsible for any taxes, duties, or withholding required by your jurisdiction
 
 ### 4.3 No Subscription
 - This is a one-time payment with no recurring charges
@@ -114,7 +122,7 @@ We will process your refund within 2 business days. Refunds are issued to the or
 ### 6.1 Email Support
 Professional Edition includes email support:
 - Email: zhurong0525@gmail.com
-- Response time goal: Within 24 hours for general inquiries, 12 hours for critical license issues
+- Support is provided without a guaranteed response or resolution time; statutory deadlines remain applicable
 - Support is provided on a best-effort basis
 
 ### 6.2 Updates and Upgrades
@@ -130,7 +138,7 @@ Professional Edition includes email support:
 ## 7. Warranty Disclaimer
 
 ### 7.1 "AS IS" Basis
-THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. This does not exclude warranties or remedies that applicable law does not allow us to exclude.
 
 ### 7.2 No Guarantee of Results
 - We do not guarantee that the Software will meet your requirements
@@ -139,7 +147,17 @@ THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR
 - Use of the Software is at your own risk
 
 ### 7.3 Third-Party Services
-License verification reads records hosted by Cloudflare. Stripe processes payments and provides payment events used to issue licenses. Resend delivers license and transactional emails. We are not responsible for outages or issues with these services.
+License verification reads records hosted by Cloudflare. Stripe processes payments and provides payment events used to issue licenses. Resend delivers license and transactional emails. Their availability and processing times are outside our direct control, and we do not provide a separate uptime or completion-time guarantee for those services. This does not exclude duties or liability that applicable law places on us.
+
+### 7.4 Testing, Deployment, and Protection Limits
+- Before distributing generated artifacts, you are responsible for testing them in your intended environment and maintaining appropriate source, mapping, and key backups under your control
+- You are responsible for the code and dependencies you supply, your right to distribute them, and your application's configuration, secrets, and deployment decisions
+- Obfuscation raises the cost of inspection; it does not guarantee that code cannot be recovered, copied, modified, or analysed, including with AI tools
+- Static checks, provenance reports, and build verification describe their documented scope; they do not certify that your application is vulnerability-free or compliant with every applicable law
+- These responsibilities do not waive any rights or remedies you have under mandatory law
+
+### 7.5 Your Responsibility for Claims
+To the extent permitted by applicable law, you will indemnify Licensor against third-party claims, and related reasonable costs, arising from the code you process or distribute with the Software, or from your breach of Section 2. This section does not apply where applicable consumer law does not permit it.
 
 ## 8. Limitation of Liability
 
@@ -147,13 +165,16 @@ License verification reads records hosted by Cloudflare. Stripe processes paymen
 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY SPECIAL, INCIDENTAL, INDIRECT, OR CONSEQUENTIAL DAMAGES WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION, OR ANY OTHER PECUNIARY LOSS) ARISING OUT OF THE USE OF OR INABILITY TO USE THE SOFTWARE.
 
 ### 8.2 Liability Cap
-Licensor's total liability to you for all damages, losses, and causes of action shall not exceed the amount paid by you for the Software (i.e., $45.00 USD).
+To the maximum extent permitted by applicable law, Licensor's total liability to you for all damages, losses, and causes of action shall not exceed the amount paid by you for the Software.
 
 ### 8.3 Limitations Apply
 These limitations apply even if:
 - Licensor has been advised of the possibility of such damages
 - Any remedy fails of its essential purpose
 - The damages were foreseeable
+
+### 8.4 Mandatory Rights and Liability
+Nothing in this Agreement excludes or limits any liability, statutory consumer right, data protection right, or remedy that applicable law does not permit to be excluded or limited. Sections 7 and 8 apply only to the extent permitted by that law.
 
 ## 9. Intellectual Property
 
@@ -178,7 +199,7 @@ We collect minimal data for license operation and optional email trials:
 - License key and activation status
 - Device identifiers (for enforcing 3-device limit)
 - Latest license verification/activity times
-- Payment information (processed and stored by Stripe)
+- Payment information and billing details requested at checkout, such as billing address and, if provided, business name and tax ID (processed and stored by Stripe)
 - Optional email trial: normalised email (trimmed and lowercased), email hash, a trial device identifier (the first 16 hexadecimal characters of a locally generated SHA-256 hash of the MAC-address value and hostname), trial start and end times, and token
 
 ### 10.2 Data Use
@@ -188,7 +209,7 @@ We use this data solely to:
 - Enforce device limits
 - Provide customer support
 - Process refunds if requested
-- Issue one optional trial per email address, prevent repeat trials, and follow up about your trial
+- Issue one optional trial per email address, prevent repeat trials, answer questions about your trial, and handle data requests; trial email addresses are not used for marketing
 
 We do not collect your code, build contents, or usage telemetry from obfuscation. The license server records latest verification/activity times to enforce licenses.
 
@@ -199,22 +220,20 @@ We do not collect your code, build contents, or usage telemetry from obfuscation
 - License records: Kept while the license exists and as needed for refunds, disputes, or legal obligations
 - Device identifiers: Stored as received, without additional server-side hashing. Deactivation removes the active-device entry. Identifiers in the most recent release, eviction, and support-reset records expire after 90 days and are removed on the next record update or weekly cleanup
 - Optional email trial records: Plaintext email, trial device identifier, and token are kept until 180 days after the trial ends, then replaced on the next trial-record access or weekly cleanup with a hash-only record to prevent repeat trials. The remaining record contains the email hash and minimal trial timing/status information, with no plaintext email, device identifier, or token
-- The 90-day and 180-day limits apply from the retention server update's deployment date, which is still pending for this draft. Cleanup runs on record updates/access as described above and weekly, rather than at the exact expiry time. With that update, legacy CI usage records are reduced to the latest-use time on writes and weekly cleanup
+- The 90-day and 180-day limits apply from November 16, 2026, when the retention server update was deployed. Cleanup runs on record updates/access as described above and weekly, rather than at the exact expiry time. With that update, legacy CI usage records are reduced to the latest-use time on writes and weekly cleanup
 - Stripe holds payment records, and Resend holds email delivery records, under their respective policies and legal requirements
+- Support email is handled through Google (Gmail), and encrypted backup copies of license and trial records are kept as described in the Privacy Policy
 
 ### 10.4 Your Rights
-You have the right to:
-- Request license deactivation and removal
-- Request data deletion, including optional trial data or the hash-only trial record, at zhurong0525@gmail.com (we will remove data from our systems within 30 days where law allows; records needed for legal obligations may be retained)
-- Export your license data by contacting support
+You may contact zhurong0525@gmail.com to request device deactivation, personal-data deletion (including optional trial data or its deduplication record), or access to your license data. Personal-data rights, reasonable identity verification, response deadlines, lawful retention exceptions, and provider/backup handling follow applicable law and the Privacy Policy. A device deactivation request does not itself erase all personal data. No separate universal 30-day deletion guarantee is created by this Agreement.
 
 ### 10.5 No Selling of Data
 We do not sell, rent, or share your personal information with third parties for marketing purposes.
 
-### 10.6 GDPR Compliance
-For users in the European Union, we comply with GDPR requirements. Contact zhurong0525@gmail.com to exercise your data rights.
+### 10.6 Applicable Data Protection Rights
+Where the GDPR or another data protection law applies to our processing, you retain the rights it provides, subject to its conditions and exceptions. Contact zhurong0525@gmail.com to exercise those rights. This Agreement does not waive them or represent a certification of compliance with every jurisdiction's laws.
 
-See the [Privacy Policy](PRIVACY_POLICY.md) for details.
+See the [Privacy Policy](PRIVACY_POLICY.md) for details. If this Section 10 and the Privacy Policy differ, the Privacy Policy describes our data practices.
 
 ## 11. Termination
 
@@ -244,10 +263,10 @@ Upon termination:
 This Agreement constitutes the entire agreement between you and Licensor regarding the Software and supersedes all prior agreements and understandings.
 
 ### 12.2 Amendments
-We reserve the right to modify this Agreement at any time. Changes will be posted with a new "Last Updated" date. Continued use after changes constitutes acceptance.
+We may update this Agreement. Changes apply from their stated effective date and do not apply retroactively to periods before that date. For material changes, we will email active license holders at their purchase email address before the effective date. Where applicable law requires your agreement to a change, we will ask for it rather than rely on continued use.
 
 ### 12.3 Governing Law
-This Agreement shall be governed by and construed in accordance with the laws of the United States and the State of Washington, without regard to conflict of law principles.
+This Agreement shall be governed by and construed in accordance with the laws of the State of Florida, United States, without regard to conflict of law principles. If you are a consumer, this choice of law does not deprive you of the protection of mandatory provisions of the law of your country of residence.
 
 ### 12.4 Severability
 If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.
