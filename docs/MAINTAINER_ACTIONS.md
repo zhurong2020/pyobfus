@@ -38,7 +38,8 @@
 
 - **#252 最终文本与通知日（12-01）**：独立复核和 11-25/26 维护者决定已落实本地；
   不重开已决定的备份加密／保留期、旧删除表述、条款修改条和试用用途。
-  最终候选与差异在私有 `docs/internal/prerelease-2026-12-01/policy-review/`，通知日及同步／发信／合并分别待批准。
+  最新待审正文已同步 [#252](https://github.com/zhurong2020/pyobfus/pull/252)（`99b9a72`，检查通过）；
+  私有通知候选与差异在 `docs/internal/prerelease-2026-12-01/policy-review/`，正式日期／通知／合并分别待批准。
   按[承诺起草原则](PUBLIC_COMMITMENTS_POLICY.md)执行；交接在
   `docs/internal/retention-acceptance-2026-11-25/LLM_REVIEW_HANDOFF.md`。
   原则已确定，最终文稿未批准；仍需核对既有承诺、备份删除、服务商／跨境机制与责任限制适用性。
