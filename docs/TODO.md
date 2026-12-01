@@ -49,7 +49,8 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
    PyInstaller 可执行文件、两处交付检查误报修复、`delivery.l3_unverified_frozen`；README 首例修正
    与购买路径文案随版本进入 PyPI 页面。发版时按清单同步 Agent 文档、Glama Build steps 与 CITATION。
 4. **T6（12-01～05，部分完成）**：已留 12 题 Web API 检索与公开页面检查证据；隔离模型测量待明确允许启动，
-   GSC/Bing 后台需已登录只读访问或新导出。约 12-04 完成 Core 0.12.0 T+30d，不能提前认定完成；
+   OpenSEO 已安装且 CLI OAuth 成功，先在新会话按私有 `OPENSEO_RESTART_HANDOFF_2026-12-01.md` 核验工具、免费账号／项目读取与 GSC 绑定；
+   Bing 后台仍需只读访问或新导出。约 12-04 完成 Core 0.12.0 T+30d，不能提前认定完成；
    此后逐版本观察并入周检，完整 T6 后再决定独立域名。
 
 同一时间只推进一个产品项；无缺陷不发版，12 月中旬前不计划 Core 发版。
