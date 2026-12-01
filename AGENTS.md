@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-11-26 会话收尾](docs/SESSION_CLOSEOUT_2026-11-26.md)；#252 维护者决定已落本地定稿（适用法改佛罗里达），远端同步与通知日待批准；#262 CI 已绿待合并；备份加密待解密验证。12 月 T6。
+最新接续：[2026-12-01 会话收尾](docs/SESSION_CLOSEOUT_2026-12-01.md)；main 21 格 CI 重跑通过；备份隔离还原通过，旧明文清理待批准；#265 开发依赖修复、#262 与 #252 待收口。T6 部分完成。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**

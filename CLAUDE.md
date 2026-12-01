@@ -1,6 +1,6 @@
 # pyobfus 开发约定
 
-最新接续：[2026-11-26 会话收尾](docs/SESSION_CLOSEOUT_2026-11-26.md)；#252 维护者决定已落本地定稿（适用法改佛罗里达），远端同步与通知日待批准；#262 CI 已绿待合并；备份加密待解密验证。12 月 T6。
+最新接续：[2026-12-01 会话收尾](docs/SESSION_CLOSEOUT_2026-12-01.md)；main CI 21 格已绿，备份还原通过；#265／#262／#252 和 T6 继续按台账收口。
 
 
 Modern Python Code Obfuscator - 基于 AST 的 Python 代码混淆器。

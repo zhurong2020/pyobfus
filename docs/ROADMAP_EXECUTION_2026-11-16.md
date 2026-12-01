@@ -30,7 +30,7 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
 | T3b | 目录扫描对 onedir 内的冻结可执行文件执行 CArchive 检查（T3 发现） | 11-16 | ✅ 完成（未发版） | 目录扫描与单文件路径给出相同的逐文件检查结果；沿用现有边界；unknown 仍为 unknown；不执行载荷 | [#247](https://github.com/zhurong2020/pyobfus/pull/247) 已合并 `397584b`：参考应用 onedir 目录检查 inspected=1；另修可执行成员「输出与输入一致不算泄漏」误报；Windows CRLF 测试问题已修 |
 | T4 | 需求入口：交付受阻／冻结格式 issue 模板、参考应用反馈入口、3 个指标与 P1/P2 触发门槛 | 11-16 | ✅ 完成 | 门槛写入 ROADMAP 表 | [#245](https://github.com/zhurong2020/pyobfus/pull/245) 已合并：issue 模板、`delivery-blocker` 标签已建、门槛与 90 天停止规则 |
 | T5 | Pro 阶段 C：补 L3 冻结交付验证（改用纯本地试用，未签发许可） | 11-16 | ✅ 完成（未发版） | 不碰真实密钥；隔离 HOME；缺失／错误密钥失败关闭 | [#248](https://github.com/zhurong2020/pyobfus/pull/248) 已合并 `39503ac`：onefile／onedir 通过；发现并修复冻结目录误报 `l3_build_mismatch` → medium `l3_unverified_frozen`；packaging lane 改为普通安装 runtime |
-| T6 | 12 月第一周搜索／AI 可见性；约 12-04 Core 0.12.0 T+30d（之后逐版本观察并入周检） | 12-01～05 | ⏳ 定时 | — | — |
+| T6 | 12 月第一周搜索／AI 可见性；约 12-04 Core 0.12.0 T+30d（之后逐版本观察并入周检） | 12-01～05 | 进行中（部分） | 不将检索命中当 AI 推荐率，不提前完成 12-04 观察 | 12-01 已采集 Web 检索／公开页面；模型测量及登录后台待接续，见下方记录 |
 | T7 | 以“自管、可验证交付”整理 Pro 购买路径 | 11-16 | ✅ 完成 | 每条主张有可复现证据；不改价格／条款；落地页合并即上线，合并前维护者审最终文案 | [#250](https://github.com/zhurong2020/pyobfus/pull/250) 已合并 `b250c1e`：维护者审定文案（更积极、四类能力全站统一、入口句精简）；中英文落地页线上已核 |
 | T8 | pyobfus 及相关项目文档审计（多个版本后的一致性复核） | 11-16 | ✅ 完成（#252 待通知后合并） | 见下方 T8 方案 | 约 96 条发现；修复：#251 隐私、#253 用户文档、#254 内部入口、Action #5、workspace-meta `0346b80`；法律草稿 #252 与 Worker 数据保留 #255 见下方隐私政策更新安排 |
 
@@ -140,3 +140,19 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 - 产品网站（维护者 11-19 按最佳实践决定）：不在 arong-vps／openclaw 自建；继续 GitHub Pages
   ＋ ReadTheDocs ＋ Cloudflare Worker。T6 后再判断是否启用独立域名（Cloudflare 指向现有 Pages，
   旧地址 301），条件与验收见 ROADMAP「Distribution」表。
+
+## 发版前接续（2026-12-01）
+
+- main `9dbbba6` 的定时 CI 因两格 macOS 托管 runner 容量不足失败，重跑后 21 格全部成功，
+  合计 47 个 job 无失败／取消。证据：[run 46432803106](https://github.com/zhurong2020/pyobfus/actions/runs/46432803106)。
+- 发现并单独准备 VS Code 开发依赖锁文件修复 [#265](https://github.com/zhurong2020/pyobfus/pull/265)；
+  cross-spawn 7.1.2 / glob 14.0.7，本地 npm audit 0；53 项扩展测试与全套 Python 独立根通过。待托管检查及批准合并。
+- 备份：本地 48 个加密归档隔离解密校验通过；补传云端并校验，抽样云端下载还原通过。
+  专用代理回退已补；旧明文清理清单待批准，下一次自然云备份和整体镜像新鲜度待观察。
+- 首次 Cron：以本台账部署段和 TODO 后续记录为准，11-22 周日 03:17 UTC 已成功；
+  上述“2026-11-25 接续验收”中的待证明项是当时快照。本次现有 API 权限不能独立读取该后台证据，未重验。
+- #252 最终政策与通知候选、差异和日期清单已准备；日期及同步／发信／合并均未批准，不改公开文本。
+- T6：12 题 Web API 检索与公开页面检查已留证；与 11 月隔离 AI 回答不是同一测量口径。
+  模型测量待允许启动；GSC/Bing 登录后台与 12-04 观察待接续，独立域名决定仍待证据。
+- 月底复盘及内容实际发布核账已记录；未将旧排期认定完成。私有材料统一在
+  `docs/internal/prerelease-2026-12-01/`；公开接续见 [12-01 收尾](SESSION_CLOSEOUT_2026-12-01.md)。
