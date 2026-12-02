@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-12-01 会话收尾](docs/SESSION_CLOSEOUT_2026-12-01.md)；main 21 格 CI 重跑通过；备份隔离还原通过，旧明文清理待批准；#265 开发依赖修复、#262 与 #252 待收口。T6 部分完成。
+最新接续：[2026-12-01 会话收尾](docs/SESSION_CLOSEOUT_2026-12-01.md)；#265、#262 已合并，main CI 已绿；旧明文清理及复核通过；#252 最新待审稿已同步，正式日期／通知／合并待批准。OpenSEO 安装与 CLI OAuth 成功，重启后先按私有接续文档做免费验证；T6 接续。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**

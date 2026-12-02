@@ -1,6 +1,36 @@
 # 会话收尾 — 2026-12-01
 
-## 当前状态
+## 12-02 发版前接续
+
+- 定时 CI 的 macOS/Python 3.10 因托管 runner 容量不足未启动；[第二次运行](https://github.com/zhurong2020/pyobfus/actions/runs/46747758833)已通过完整矩阵。
+- Dependabot 的 minimatch 更新失败；[修复草稿 #267](https://github.com/zhurong2020/pyobfus/pull/267)只更新扩展锁文件。本地 npm audit 零告警，扩展 53 项测试通过，使用缓存的 VS Code 主机。
+- 12-02 自然备份的 KV 导出网络超时，且有本机 C 盘暂存目录 I/O 错误。暂存路径保留 OneDrive 旧名，云端当前目的地是 Google Drive；整体云镜像完成标记仍停在 11-21。本轮验收未通过。
+- 私有记录确认 OpenSEO 免费账号、项目及 Pages GSC 查询已通过。ReadTheDocs 尚无独立绑定；Bing、可比模型测量及 12-04 观察待接续。
+- #252 仍为草稿，旧候选日期已过。按实际通知日重算生效日，正式文本、发信和合并仍待分别批准。
+
+## 最终状态与接续
+
+- 已按维护者本次明确批准合并 [#265](https://github.com/zhurong2020/pyobfus/pull/265)（`82351e1`）与
+  [#262](https://github.com/zhurong2020/pyobfus/pull/262)（`7b6277c`）；各自合并前检查全绿，
+  合并后 main CI、CodeQL、Worker CI、IndexNow 均成功。
+- 旧明文副本按批准的冻结清单清理并复核通过：已核范围无残留，加密替代包完整保留；
+  清单之外的候选未操作。回执及验证在私有 `docs/internal/prerelease-2026-12-01/cleanup_verification.json`。
+  这不替代下一次自然云备份与整体镜像新鲜度观察。
+- [#252](https://github.com/zhurong2020/pyobfus/pull/252) 已同步最新审定稿至 `99b9a72`，
+  全部托管检查通过；保留 Draft 与生效日占位。用户通知、正式日期及合并仍待单独审定，未发信。
+- T6 继续：已核对可用的 GSC 接入方式并提供连接指导，连接后的数据读取尚未完成；
+  Bing 后台、可比模型测量与 12-04 观察不提前认定完成。未发版、部署或签发许可。
+
+### OpenSEO 重启接续
+
+OpenSEO 原生插件及捆绑技能已安装启用，CLI 明确报告 OAuth 登录成功；浏览器回调页错误不等于登录失败。
+当前会话没有加载新工具，免费账号／项目读取与 GSC 数据读取仍未验证，需在新 Codex 会话先验证。
+私有接续入口：`docs/internal/prerelease-2026-12-01/OPENSEO_RESTART_HANDOFF_2026-12-01.md`。
+不要重复安装或仅因旧会话缺工具而重授权；日志、文档均不记录授权码／令牌／完整回调链接。
+
+## 首轮快照（合并前）
+
+### 当时状态
 
 - 维护者要求依次完成发版前任务；本次推进检查、备份恢复与审阅准备，未授权正式发版。
 - main 已同步到 `9dbbba6`。11-30 定时 CI 的两格 macOS 测试因托管 runner 容量不足未启动；
@@ -9,7 +39,7 @@
   cross-spawn / glob 至 7.1.2 / 14.0.7；本地 npm audit 为 0。托管检查与合并另行收口。
 - 接续文档 #262 与法律草稿 #252 尚未合并；公开组件版本不变。未部署、签发许可或发送客户邮件。
 
-## 验证与备份
+### 当时验证与备份
 
 - `scripts/check.sh` 通过；独立测试根使用正常 HOME：Core 5200 passed / 56 skipped、MCP 167 passed、
   CLI 集成 378 passed / 10 skipped、runtime 24 passed、基准 8 passed；Worker Node 22 回归 102 passed。
@@ -22,7 +52,7 @@
 - 旧明文副本只完成清理范围清单，未删除；政策定稿和通知稿已形成私有审阅包，未同步远端 #252。
   本次完整材料见私有 `docs/internal/prerelease-2026-12-01/`。
 
-## T6 与后续顺序
+### 当时后续队列（以最终接续为准）
 
 1. 审阅 #265 与 #262，托管检查通过后逐项批准合并。
 2. 审阅旧明文清理范围并批准后执行；观察下一次定时备份。首次 Cron 已由 #262 后续记录关闭，
