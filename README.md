@@ -28,10 +28,7 @@ your application checks on the output, and restore a traceback. The
 record maintained compatibility and tested limits. Start custom integration
 with configuration or a thin wrapper when these interfaces fit your task.
 
-> **What's new in v0.15.0:** `--check-delivery` now inspects PyInstaller
-> executables' top-level members; embedded bytecode remains explicitly unchecked.
-> Python 3.15 runtime `.pyc` files no longer trigger false unknown-origin warnings.
-> CI clients trust a standby issuer key ahead of any future planned rotation.
+> **What's new in v0.16.0:** Directory delivery checks inspect top-level PyInstaller executables and identify embedded findings by executable and member path. Frozen L3 deliveries that cannot be verified produce a warning.
 >
 > Earlier releases: see the [changelog](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md).
 

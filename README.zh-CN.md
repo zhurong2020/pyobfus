@@ -12,7 +12,7 @@ pyobfus 的普通 `.py` 文件。它不仅转换源码，还提供构建前检�
 
 Community 版本采用 Apache-2.0，不限制文件数和代码行数，也不需要试用。Professional 版本的部分机制已提交专利申请（CN 202610712171X，尚未授权）。
 
-> **v0.15.0 新增**：`--check-delivery` 现在检查 PyInstaller 可执行文件的顶层成员，内嵌字节码仍明确标为未检查。Python 3.15 运行时 `.pyc` 不再被误报为来源未知。CI 客户端预先信任备用签发公钥，为未来计划中的轮换做准备。
+> **v0.16.0 新增**：目录交付检查可检查顶层 PyInstaller 可执行文件，并按可执行文件及成员路径定位发现项。无法验证的冻结 L3 交付会给出警告。
 
 > 历史版本更新见[变更日志](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md)。
 

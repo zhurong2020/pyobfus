@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-02
+
 ### Security
 
 - Add server-side licence Worker retention: remove device audit entries older
