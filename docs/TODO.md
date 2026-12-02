@@ -31,6 +31,12 @@
 
 T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-11-16.md)，不再列为未来任务。
 
+### 12-02 发版前优先事项
+
+- [ ] 审阅 [#267](https://github.com/zhurong2020/pyobfus/pull/267) 的扩展开发依赖修复，确认托管检查并批准合并。
+- [ ] 确认 [main 定时 CI 重跑](https://github.com/zhurong2020/pyobfus/actions/runs/46747758833) 的完整矩阵结果。
+- [ ] 排查自然备份的 KV 网络超时与目标路径错误；整体云镜像完成标记仍停在 11-21。
+
 ### 当前首项：政策审定与自然备份观察（12-01）
 
 - [ ] 审定 [#252 最新待审稿](https://github.com/zhurong2020/pyobfus/pull/252)（`99b9a72`）与私有通知稿；
@@ -49,7 +55,7 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
    PyInstaller 可执行文件、两处交付检查误报修复、`delivery.l3_unverified_frozen`；README 首例修正
    与购买路径文案随版本进入 PyPI 页面。发版时按清单同步 Agent 文档、Glama Build steps 与 CITATION。
 4. **T6（12-01～05，部分完成）**：已留 12 题 Web API 检索与公开页面检查证据；隔离模型测量待明确允许启动，
-   OpenSEO 已安装且 CLI OAuth 成功，先在新会话按私有 `OPENSEO_RESTART_HANDOFF_2026-12-01.md` 核验工具、免费账号／项目读取与 GSC 绑定；
+   OpenSEO 已安装且 CLI OAuth 成功，免费账号／项目与 Pages GSC 读取已核验，ReadTheDocs 尚无独立绑定；
    Bing 后台仍需只读访问或新导出。约 12-04 完成 Core 0.12.0 T+30d，不能提前认定完成；
    此后逐版本观察并入周检，完整 T6 后再决定独立域名。
 

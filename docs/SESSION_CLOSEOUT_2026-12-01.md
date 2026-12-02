@@ -1,5 +1,13 @@
 # 会话收尾 — 2026-12-01
 
+## 12-02 发版前接续
+
+- 定时 CI 的 macOS/Python 3.10 因托管 runner 容量不足未启动；已发起[失败任务重跑](https://github.com/zhurong2020/pyobfus/actions/runs/46747758833)，待确认完整矩阵结果。
+- Dependabot 的 minimatch 更新失败；[修复草稿 #267](https://github.com/zhurong2020/pyobfus/pull/267)只更新扩展锁文件。本地 npm audit 零告警，扩展 53 项测试通过，使用缓存的 VS Code 主机。
+- 12-02 自然备份的 KV 导出网络超时，且有本地目标路径错误；整体云镜像完成标记仍停在 11-21。本轮验收未通过。
+- 私有记录确认 OpenSEO 免费账号、项目及 Pages GSC 查询已通过。ReadTheDocs 尚无独立绑定；Bing、可比模型测量及 12-04 观察待接续。
+- #252 仍为草稿，旧候选日期已过。按实际通知日重算生效日，正式文本、发信和合并仍待分别批准。
+
 ## 最终状态与接续
 
 - 已按维护者本次明确批准合并 [#265](https://github.com/zhurong2020/pyobfus/pull/265)（`82351e1`）与
