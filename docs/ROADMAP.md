@@ -112,7 +112,7 @@ authorize product changes or release work.
 | Item | Edition | Trigger / acceptance | Stop condition | Status |
 |---|---|---|---|---|
 | Agent workflow interoperability | Community | Reproduce an issue in CLI/MCP JSON, protocol or Skill guidance using public fixtures and a real supported client; preserve least privilege and explicit write actions | No reproducible workflow failure; avoid model-specific autonomous orchestration | Candidate; CLI remains canonical, MCP reusable, Skills instructional; editor-local tools only for editor context |
-| Own-canary bytecode recovery study | Community / Pro | Time-boxed study on owned/public fixtures; pin Python and tool versions; separate compilation, AST shape, semantic behavior, strings/constants and mapping leakage | Stop at evidence report; no customer artifacts, anti-debug/anti-VM/AV evasion, or assumption that a tool claim equals verified recovery | Proposed research; scope to be selected |
+| Own-canary bytecode recovery study | Community / Pro | [Evaluation plan](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md): time-boxed study on owned/public fixtures; pin Python and tool versions; separate compilation, AST shape, semantic behavior, strings/constants and mapping leakage | Stop at evidence report; no customer artifacts, anti-debug/anti-VM/AV evasion, or assumption that a tool claim equals verified recovery | Plan ready; sample manifest and tool provenance are next; no run yet |
 
 ## Demand triggers
 

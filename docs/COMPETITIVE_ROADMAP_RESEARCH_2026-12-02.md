@@ -91,3 +91,5 @@ VS Code 当前官方扩展指引将 agent plugin（可捆绑 Skills、MCP server
 - 仓库内：[2026-11-15 竞品研究](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)、[0.16.0 发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)、[执行台账](ROADMAP_EXECUTION_2026-11-16.md)、[用户承诺原则](PUBLIC_COMMITMENTS_POLICY.md)。
 
 本次未下载或执行第三方反编译器，未测量第三方保护器的实际恢复率，也未把小样本搜索数据解释成产品市场契合。下一步应先执行授权 canary 研究，再据证据决定是否补充 `COMPARISON.md` 或公开保护边界。
+
+研究执行的具体样本、控制条件、环境锁定与指标已拆成[独立评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)；该方案尚未运行。
