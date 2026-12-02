@@ -1,9 +1,7 @@
 # Terms of Service and End User License Agreement (EULA)
 
-**Draft for maintainer review**
-
-**Effective Date: [to be set — at least 30 days after existing customers are notified]**
-**Last Updated**: 2026-12-01
+**Effective Date: January 1, 2027**
+**Last Updated**: 2026-12-02
 
 This End User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, "Licensee" or "You") and Rong Zhu ("Licensor", "We", "Us") for the use of pyobfus Professional Edition software ("Software").
 

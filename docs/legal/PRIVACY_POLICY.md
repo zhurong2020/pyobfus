@@ -1,9 +1,7 @@
 # Privacy Policy
 
-**Draft for maintainer review**
-
-**Effective Date: [to be set — at least 30 days after existing customers are notified]**
-**Last Updated**: 2026-12-01
+**Effective Date: January 1, 2027**
+**Last Updated**: 2026-12-02
 
 pyobfus Professional Edition is provided by Rong Zhu, who is responsible for the processing described here. This Privacy Policy describes how pyobfus ("we", "us", or "our") collects, uses, and shares your personal information when you purchase and use pyobfus Professional Edition or register an optional email trial.
 
@@ -116,7 +114,7 @@ The 90-day and 180-day limits apply from November 16, 2026, when the retention s
 
 **Email Delivery and Payment Records**: Resend retains email delivery records under its policy. Stripe holds payment records under its privacy policy and legal requirements. Purchaser email addresses in our Cloudflare license records follow the license-record retention above; optional trial emails follow the trial-record retention above.
 
-**Deletion Requests**: Contact zhurong0525@gmail.com to request deletion of your personal data, including optional email trial data or its deduplication record. We may request information reasonably necessary to verify your identity and locate the relevant records. We respond and act on requests without undue delay and within the deadlines required by applicable law, including any permitted extensions. Where deletion is required, we delete the relevant data; where applicable law permits or requires retention, we explain the reason for retaining it. This policy does not limit your statutory rights or extend any applicable legal deadline. If you purchased a license before [EFFECTIVE DATE], we will remove your personal data from our live records within 30 days after verifying your deletion request, subject to the legal retention exceptions above; backup copies are handled as described below.
+**Deletion Requests**: Contact zhurong0525@gmail.com to request deletion of your personal data, including optional email trial data or its deduplication record. We may request information reasonably necessary to verify your identity and locate the relevant records. We respond and act on requests without undue delay and within the deadlines required by applicable law, including any permitted extensions. Where deletion is required, we delete the relevant data; where applicable law permits or requires retention, we explain the reason for retaining it. This policy does not limit your statutory rights or extend any applicable legal deadline. If you purchased a license before January 1, 2027, we will remove your personal data from our live records within 30 days after verifying your deletion request, subject to the legal retention exceptions above; backup copies are handled as described below.
 
 **Backup Copies**: Daily exports of license and trial records are kept on a maintainer-controlled computer (the most recent 14 exports). An encrypted copy of each export is stored in Google Drive and deleted after 7 days. Backups are not edited individually; data deleted from live records leaves the backups as older copies roll off. If a backup is restored, we re-apply the deletion requests received since that backup was made. We do not promise that deleting a live record immediately erases every historical backup.
 
@@ -281,7 +279,7 @@ Please contact us. We're happy to explain our practices in detail.
 **pyobfus Professional Edition**
 Copyright (c) 2025 Rong Zhu
 
-Last Updated: 2026-12-01
+Last Updated: 2026-12-02
 
 ## Summary of changes
 
