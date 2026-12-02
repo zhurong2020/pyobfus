@@ -5,10 +5,12 @@ delivery**. Its four pillars are **Protect** (local, framework-aware multi-file
 protection), **Verify** (build/coverage reports, delivery checks and supply-chain
 evidence), **Debug** (private mappings and traceback recovery), and **Deliver**
 (validated packaging, CI and offline licensing). The
-[2026-11-15 review](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md) prioritizes a
-repeatable delivery workflow before adding transforms.
+[2026-11-15 review](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md) and
+[2026-12-02 calibration](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md) prioritize
+evidence-backed delivery and debugging before adding transforms. The December
+review also proposes authorized canary measurement for bytecode recovery claims.
 
-Baseline: Core **0.15.0** / MCP **0.3.17** / runtime **0.1.1** /
+Baseline: Core **0.16.0** / MCP **0.3.17** / runtime **0.1.1** /
 VS Code extension **0.4.3** / Action **v1.1.0**.
 Implementation, release, Worker deployment and licence issuance are separate
 maintainer gates; a roadmap row authorizes none of them. Each merge also needs
@@ -43,16 +45,25 @@ Community; stronger protection and distribution control belong in Pro.
 - Pro purchase path copy published (T7, #250); documentation audit fixes
   merged (T8, #251/#253/#254); maintainer pre-commit hooks run on Bash 3.2 (#258).
 - Licence Worker data retention (#255) deployed as Worker version `39d425d7`;
-  the matching privacy-policy update (#252) follows a customer notice.
+  the matching privacy-policy update was merged in #252 on 2026-12-02 after
+  customer notice. Later changes follow the published prospective effective
+  date and applicable mandatory rights.
 - Weekly check 2026-11-19: no demand trigger met (no `delivery-blocker` issue,
   no blocked-delivery support request).
 
 ## Next 6–12 months
 
+Core **0.16.0 shipped on 2026-12-02**; see the [release verification](CORE_0_16_0_RELEASE_2026-12-02.md).
 These are evidence-driven candidates, not release commitments. T IDs refer to
 [the execution tracker](ROADMAP_EXECUTION_2026-11-16.md); keep one product item
 active at a time. No defect means no release; no Core release is planned before
-mid-December 2026. Acceptance/stop criteria below bound any later approved work.
+another evidence-backed scope is accepted. Acceptance/stop criteria below bound
+any later approved work.
+
+The new [research calibration](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)
+updates Agent integration options and reverse-engineering evidence without
+changing existing demand gates. The canary study is research only and does not
+authorize product changes or release work.
 
 ### Correctness
 
@@ -67,7 +78,7 @@ mid-December 2026. Acceptance/stop criteria below bound any later approved work.
 
 | Item | Edition (Community/Pro) | Trigger / evidence needed | Acceptance | Stop condition | Status |
 |---|---|---|---|---|---|
-| Reference app PyInstaller onedir/onefile (T3) | Community | Reuse public app with Core 0.15.0; fixed tool versions and artifact hashes | Run after hiding source; restore traceback; actually inspect CArchive top-level members, explicitly leave PYZ uninspected; no false clean. Correct the stale Windows workflow v4.6.2 comment during maintenance | Baseline/toolchain failure or sensitive artifact; code changes only for a demonstrated defect; no automatic matrix expansion | Done 2026-11-16: PR #244 merged (`4c00a7c`), packaging lane green with PyInstaller 6.22.3 |
+| Reference app PyInstaller onedir/onefile (T3) | Community | Reuse public app with Core 0.16.0; fixed tool versions and artifact hashes | Run after hiding source; restore traceback; inspect bounded CArchive top-level members, explicitly leave PYZ uninspected; no false clean | Baseline/toolchain failure or sensitive artifact; code changes only for a demonstrated defect; no automatic matrix expansion | Done 2026-11-16: PR #244 merged (`4c00a7c`); 0.16.0 extends bounded directory scan |
 | Pro stage C frozen delivery (T5) | Pro | Isolated local trial (no licence issued) | Same app L3: correct key matches baseline, missing/wrong key fail closed, truthful coverage and mapped traces; isolate HOME/state | Real keys/state required or unsafe artifacts | Done 2026-11-16: PR #248 merged (`39503ac`), Linux local trial; unreleased fix for frozen L3 directory checks |
 | Directory scan applies the CArchive check to executables inside an onedir output | Community | T3 evidence (2026-11-16): scanning the onedir directory reports the bootloader as `found=1, inspected=0`, while checking the executable directly inspects its CArchive | Directory scan reports the same per-executable inspection as the single-file path; bounded by the existing limits; unknown stays unknown | No safe reuse of the existing bounded reader | Done 2026-11-16: PR #247 merged (`397584b`); unreleased |
 | Second frozen format / Nuitka payload parsing | Community | [Second frozen format / Nuitka payload inspection demand trigger](#demand-triggers) | Documented format, bounded non-executing inspection; checked/unknown/tool-missing/truncated distinguished | No demand, no safe parser, exceeded limits; never call uninspected payload clean | Demand-gated; unscheduled |
@@ -92,9 +103,16 @@ mid-December 2026. Acceptance/stop criteria below bound any later approved work.
 |---|---|---|---|---|---|
 | COMPARISON refresh (T2) | Community / Pro | 11-15 review; recheck changeable facts before publication | Dated official version/price sources, PyLocket coverage and honest strengths/limits under the comparison policy | Unverifiable claim; no Core release for docs | Merged 2026-11-16 via #246 (`6a0aeef`); key facts rechecked that day |
 | Demand intake and thresholds (T4) | Community / Pro | [Delivery-blocker/frozen-format issue template](../.github/ISSUE_TEMPLATE/delivery_blocker.md) and reference-app feedback | Three signals and explicit [demand triggers](#demand-triggers) referenced by the corresponding table rows | No trigger met; demand-gated work stays unscheduled | Intake and thresholds defined; review weekly |
-| Search / AI visibility (T6) | Community / Pro | December first-week observation; Core 0.12.0 T+30d around 12-04 | Comparable search/AI observations; later per-version observations join weekly review | Missing data stays unknown; release spikes are not growth | Scheduled 2026-12-01–05 |
+| Search / AI visibility (T6) | Community / Pro | Complete the 12-04 Core 0.12.0 T+30d observation; compare like-for-like query, locale, engine/model and time windows | Keep search impressions, referrals and AI answer citations separate; note sample size and collection method | Missing data stays unknown; release spikes are not growth; no channel spend/domain decision from tiny samples | In progress; partial data only |
 | Pro purchase path (T7) | Pro | Explain self-managed, verifiable delivery using reference-app evidence | Buyer can understand protection, private debugging, key ownership and delivery-check limits | Unsupported protection claims or hosted commerce expansion | Done 2026-11-16: #250 merged (`b250c1e`); landing page verified live |
-| Own domain for the product site | Community / Pro | Decide after T6: start only if search/AI observations show users cannot find the official site or confuse it with another product | Custom domain via Cloudflare DNS in front of the existing GitHub Pages site; 301 from the old URL; sitemap, IndexNow and Search Console re-verified; ReadTheDocs stays the documentation host | No T6 evidence; any plan needing a self-hosted server, shared personal/medical hosts, hosted downloads or a store | Not started; no self-hosted site (decided 2026-11-19) |
+| Own domain for the product site | Community / Pro | Reassess only after comparable T6 data shows findability or identity confusion is material | Custom domain via Cloudflare DNS in front of existing GitHub Pages; redirects and indexing rechecked; ReadTheDocs stays the documentation host | Current low-volume data is inconclusive; no self-hosting, hosted downloads or store | Deferred; no evidence-triggered decision |
+
+### Agent and reverse-engineering evidence (research candidates)
+
+| Item | Edition | Trigger / acceptance | Stop condition | Status |
+|---|---|---|---|---|
+| Agent workflow interoperability | Community | Reproduce an issue in CLI/MCP JSON, protocol or Skill guidance using public fixtures and a real supported client; preserve least privilege and explicit write actions | No reproducible workflow failure; avoid model-specific autonomous orchestration | Candidate; CLI remains canonical, MCP reusable, Skills instructional; editor-local tools only for editor context |
+| Own-canary bytecode recovery study | Community / Pro | Time-boxed study on owned/public fixtures; pin Python and tool versions; separate compilation, AST shape, semantic behavior, strings/constants and mapping leakage | Stop at evidence report; no customer artifacts, anti-debug/anti-VM/AV evasion, or assumption that a tool claim equals verified recovery | Proposed research; scope to be selected |
 
 ## Demand triggers
 
