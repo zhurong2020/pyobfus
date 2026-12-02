@@ -205,7 +205,10 @@ cloudflare-worker/  # Pro license verification Worker
   every change retroactive. Legal wording cannot substitute for operational controls.
   Apply [`docs/PUBLIC_COMMITMENTS_POLICY.md`](docs/PUBLIC_COMMITMENTS_POLICY.md).
   The 2026-11-25 legal drafts were independently reviewed and the maintainer
-  has decided the open points (awaiting sync to #252); the private review is `docs/internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md`.
+  decisions were synchronized in #252, merged 2026-12-02; the stated effective
+  date is 2027-01-01. Continue monitoring replies without storing customer
+  details in this public repository. The private review is
+  `docs/internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md`.
 - **Stable JSON contracts are mode-specific.** With `--json`, build/dry-run,
   `--init`, `--validate-config`, `--verify-provenance-manifest` and `--check-delivery`
   return `status` and `ai_hint`. Completed `--check` reports have `ai_hint` and
@@ -275,8 +278,9 @@ current planning and `docs/POST_V0.4_TODO.md` for historical patent/release cont
 
 - **Current work**: [execution tracker](docs/ROADMAP_EXECUTION_2026-11-16.md) →
   [TODO](docs/TODO.md) (next-work order) → [current plan](docs/CURRENT_PLAN_ZH.md)
-  (operational facts and open decisions). The latest [session closeout](docs/SESSION_CLOSEOUT_2026-11-26.md)
-  opens with the final state of that session; the tracker owns subsequent progress.
+  (operational facts and open decisions). The latest [session closeout](docs/SESSION_CLOSEOUT_2026-12-02.md)
+  records the 0.16.0 release and the current reverse-recovery evaluation; the
+  tracker owns subsequent progress.
 - **Architecture / repository ownership**: [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 - **Community / Pro product boundary**: [`docs/EDITION_BOUNDARY_POLICY.md`](docs/EDITION_BOUNDARY_POLICY.md).
 - **Active 6–12 month roadmap**: [`docs/ROADMAP.md`](docs/ROADMAP.md).

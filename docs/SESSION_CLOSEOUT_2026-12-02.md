@@ -14,6 +14,7 @@
 - 新增[产品、Agent 与逆向工程路线研究](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)：重申 Protect／Verify／Debug／Deliver 主轴；将 Agent 路线校准为 CLI 原语、MCP 跨客户端工具、Skills 流程指导，编辑器工具以真实 editor-local 需求为前提。
 - 纳入 pycdc-rs 对 Python 3.15 支持和高恢复率的项目方自述作为风险信号；没有把自述冒充独立测试。提出只用自有／公开 canary，分别测编译、AST、语义、常量与映射泄漏的时间盒研究。
 - 已将自有 canary 研究方法写成[独立评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)，并只读核对 3 组首轮 fixtures、行为合同和源码 SHA-256；尚未下载／运行工具或执行评估。
+- 后续运行前核验：pycdc v0.8.4 许可／签名状态与 x86_64 Linux 发布摘要已查；本机可用 Python 3.10.19、3.12.3、3.13.11、3.14.3、3.15.0，无 3.9／3.11。仓库 `venv/` 的包元数据仍报告 0.15.0，不能作为 0.16.0 发版样本来源；评估需使用隔离环境中的 0.16.0 公布 wheel。工具尚未下载或运行。
 - 更新 `ROADMAP.md`、`TODO.md`、`CURRENT_PLAN_ZH.md` 与 `MAINTAINER_ACTIONS.md` 的当前版本、#252 状态、发布后队列和需求门槛；旧 12-01 接续仍保留为历史快照。
 
 ## 当前 To-do 顺序

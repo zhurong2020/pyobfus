@@ -182,7 +182,7 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 - 下一次自然 Google Drive 备份和整体镜像验收仍未通过／完成：12-02 KV 导出超时，暂存 I/O 报错，标记仍停在 11-21。运维项与 Core 发布互不构成 gate。
 - T6 部分完成：已查询 GSC，但当期量级为 7 clicks / 48 impressions；Bing、可比模型测量和 12-04 Core 0.12.0 T+30d 观察仍待完成。不能从小样本推导增长或域名决策。
 - 公开 GitHub 主仓核验时无开放 issue／PR；这是“未见登记请求”，不是无用户需求证明。
-- 12-02 路线研究见 [产品、Agent 与逆向工程校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。核心方向未反转；补入 CLI + MCP + Skills／插件的分层 Agent 策略，并将 pycdc-rs 3.15 反编译声称作为有待复现的风险信号。独立[canary 评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)及首轮源码摘要已记录，尚未下载／运行第三方反编译器；研究完成前不建产品功能、不阻断发版。
+- 12-02 路线研究见 [产品、Agent 与逆向工程校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。核心方向未反转；补入 CLI + MCP + Skills／插件的分层 Agent 策略，并将 pycdc-rs 3.15 反编译声称作为有待复现的风险信号。独立[canary 评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)及首轮源码摘要已记录，v0.8.4 版本与来源已核。运行前发现本机无 Python 3.9／3.11 且仓库 venv 元数据仍为 Core 0.15.0；因此先用隔离的 0.16.0 公布 wheel，并将 3.9 限制标为 unavailable，不以其他版本替代。
 - 发布后发现 `CITATION.cff` 仍标 0.15.0；已在当前文档修订中更新 v0.16.0 与 Zenodo record 24735712，未提交。
 
 当前顺序：政策通知回信跟踪 → 下次自然备份验收 → T6 到期及可比性复核 → 限时 canary 研究 → 观察 0.16.0 的有归因交付反馈。实现、合并、Worker 部署和后续发版仍为分别 gate。
