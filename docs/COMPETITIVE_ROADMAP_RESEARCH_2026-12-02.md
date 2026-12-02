@@ -69,7 +69,7 @@ VS Code 当前官方扩展指引将 agent plugin（可捆绑 Skills、MCP server
 | P0 运维 | Google Drive 自然备份验收 | 需自然运行完成 KV 导出、本地暂存、上传及整体镜像新鲜度证据；旧 OneDrive 命名路径不改变目的地判断 | 待下一次成功自然运行；非发版 gate |
 | P1 调研 | T6 搜索／AI 可见性 | 12-04 到期复核 Core 0.12.0 T+30d；统一查询、市场、locale、时间、模型／搜索源与截取规则；GSC 小样本只作可见性线索 | 部分完成；模型/Bing/连接后期间数据未全 |
 | P1 研究 | pycdc canary 恢复性复现 | [首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)：CPython 3.10/3.12/3.15 上 21/21 条件样本可编译、行为向量全部通过；3.9 与第二独立工具未测 | 首轮完成；只在用户需求或明确问题出现时补测，不预设产品变更 |
-| P1 范围评估 | 敏感资源／原始资产交付检查 | [范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)：核清现有 mapping／key／精确源码 hash 检查与 T3 unknown payload gap，提出 opt-in 精确资产指纹检查 | T3 证据满足范围评审触发；先评审 manifest、隐私与 unknown 合同，尚未批准实现 |
+| P1 范围评估 | 敏感资源／原始资产交付检查 | [范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)和[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)：核清现有 mapping／key／精确源码 hash 检查与 T3 unknown payload gap，提出 opt-in 精确资产指纹检查 | T3 证据满足范围评审触发；设计草案待审 manifest、隐私与 unknown/JSON 合同，尚未批准实现 |
 | P2 兼容 | MCP／Agent 客户端互通 | 对当前协议与一两个实际客户端跑公开 fixtures；从工具描述、输入错误和下一工具指引找真实缺陷 | 研究候选；暂不加客户端矩阵或功能 |
 | P2 质量 | 0.16.0 使用／交付观察 | 搜集有归因的安装、支持和 delivery-blocker 反馈；重点核目录检查结果是否可理解、是否出现误报 | 等真实数据；无缺陷不发版 |
 | P3 条件项 | 资源检查、L3 descriptors/closures、第二冻结格式、3.15t | 原 demand trigger、语义前置条件和真实解释器要求继续有效 | 不排期 |

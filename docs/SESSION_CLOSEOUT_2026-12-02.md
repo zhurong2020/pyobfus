@@ -22,13 +22,13 @@
 1. 每周检查政策通知回信；有需处理的内容按私有支持流程记录。
 2. 验证下一次自然备份：KV 导出、本地暂存、Google Drive 上传及整体镜像标记。
 3. 完成 T6 同口径 12-04 观察；缺失项明确记为 unknown。
-4. 评审[敏感资源／原始资产泄漏检查范围](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)：T3 unknown payload 证据满足 ROADMAP 的范围评估触发器；当前只建议用户 opt-in 资产指纹 + 精确 hash 匹配，并保持未知载荷为 unknown。此项进入评审，不代表实现获批。
+4. 评审[敏感资源／原始资产检查范围与设计](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)：T3 unknown payload 证据满足范围评估触发器；目前建议用户 opt-in 资产指纹 + 精确 hash 匹配，并保持未知载荷为 unknown。实现设计草案已准备，评审 manifest、hash 隐私及 JSON 合同；实现未获批准。
 5. 收集 0.16.0 交付检查的有归因反馈；仅在可复现缺陷或触发门槛时提产品项。
 
 ## 未做事项与边界
 
 - 未改产品代码或新增功能。反编译器只在隔离环境中处理冻结的自有／公开 canary；未测试客户制品。
-- 本轮文档修改尚待分类提交；未推送、未发新邮件、未部署 Worker、未签发许可。
+- 后续接续另行记录；未发新邮件、未部署 Worker、未签发许可。
 - 发布后 21-cell 全矩阵适用于后续最终发布修订；本次按当时发布记录确认 47/47 主矩阵与 packaging lane。
 
 ## 接续记录（2026-12-02）
@@ -36,3 +36,9 @@
 - 用户确认继续讨论路线优先级后，检查了现有 `delivery_check.py`、Core 0.16.0 `--check-delivery` 的能力、T3/Nuitka 验收和 edition policy。当前已检测 mapping、私钥、provenance 支持的精确原始源码 hash、未登记 Python 输出及部分冻结包成员；普通资源没有通用敏感性判断，PYZ／marshal 等载荷明确为 unknown。
 - T3 acceptance 的 `D9=unknown` 证明一个格式覆盖缺口，不证明真实资产泄漏或客户阻塞。ROADMAP 明确允许维护者自己的 T3 gap 触发范围评估；因此新增[范围评估文档](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)，仅建议 opt-in 精确资产指纹检查，并列出正／负／unknown 验收合同与隐私问题。
 - ROADMAP、TODO、CURRENT_PLAN_ZH、AGENTS 与本接续记录已同步：下一项是评审 manifest 与隐私边界；实现仍需独立维护者决定。逆向恢复评估保持已完成状态；Python 3.9 与第二工具是可选后续。尚未改代码、运行新测试或增加发布 gate。
+
+## 接续记录（推送与设计，2026-12-02）
+
+- 用户要求推送并继续后续任务。分支 `docs/policy-notice-followup-20261202` 已推送并跟踪 `origin/docs/policy-notice-followup-20261202`；当时包含 11 个本地提交，push hook 执行 `scripts/check.sh all` 并通过。
+- 根据范围评估继续准备[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)：拟议输入为显式 opt-in 的受限资产 ID + SHA-256 manifest；只对目录、wheel、现有 PyInstaller CArchive 可见成员作精确字节匹配；不匹配仅说明已检查字节未见精确副本，opaque payload 保持 unknown。草案列出 manifest 隐私、CLI、JSON 版本兼容、输出路径和测试合同等待决项。
+- 设计文档及 ROADMAP／TODO／当前计划等状态文件尚待本轮分类提交并推送。产品代码与测试未改／未运行；实现、合并和发布仍需各自 gate。

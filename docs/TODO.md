@@ -37,7 +37,7 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
 - [ ] **跟踪已发送邮件的回信**：每周检查 Gmail；实质性回复只在私有支持记录处理，公开记录只记匿名工程主题。不得主动发送第二封，除非另行确认。
 - [ ] **验证下一次自然备份**：确认 KV 导出、本地暂存、上传到 Google Drive 与整体镜像完成标记。12-02 自然运行失败；旧的 OneDrive 暂存目录名不代表 OneDrive 是云目的地。这是运维任务，不是 Core 发版 gate。
 - [ ] **完成 T6 到期观察**：12-04 前后核对 Core 0.12.0 T+30d；按同一查询、地区、locale、引擎／模型和时间窗比较。GSC 当前仅 7 clicks / 48 impressions，不据小样本作增长、域名或营销投入决定；Bing 和可比模型数据缺失要标 unknown。
-- [ ] **评审敏感资源／原始资产泄漏检查范围**：[范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)基于现有 `--check-delivery` 与 T3 unknown 证据，建议使用用户明确声明的资产指纹做精确匹配，并对不透明内容保持 unknown。先评审 manifest 与隐私边界；这只推进到实现设计评审，不代表已批准开发。Python 3.9 及第二反编译工具属于逆向评估的可选后续，不阻塞该评审。
+- [ ] **评审敏感资源／原始资产检查设计**：[范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)已准备。当前候选是用户 opt-in 的资产 SHA-256 精确匹配，仅覆盖现有有界扫描可见字节；评审 manifest 隐私、unknown 语义和 JSON version 合同。T3 只触发范围准备；实现仍需独立维护者批准。Python 3.9 和第二反编译工具是逆向研究的可选后续，不阻塞本项。
 
 ### 其余接续队列
 
