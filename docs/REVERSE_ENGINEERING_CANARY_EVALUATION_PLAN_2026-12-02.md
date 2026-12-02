@@ -73,9 +73,22 @@ Luhn／price-rule 源码各自作为单模块；dogfood canary 为一个四模�
 
 **排除首轮：** Pro L3（Selective Opacity、Vault）、PyInstaller／Nuitka 容器解包、二进制反汇编、运行时内存、跨设备授权、anti-debug／anti-VM。它们需要不同的攻击面、许可证和验证条件，应另立范围；不能由 `.pyc` 研究外推。
 
+### 已知版本风险的定向样本
+
+pycdc v0.8.3 release notes 记录：3.10–3.15 的若干混合短路 guard 已修复，而 3.9 及更早使用不同 `JUMP_IF_*_OR_POP` 布局，混合短路仍可能被错误重建。现有冻结样本含单独的 `and`／`or`，但不含该精确形状。运行前应将下面的无副作用合成函数加入临时 manifest，至少在 CPython 3.9 与 3.10 对照；临时源按文中的代码逐字 materialize 并计算 SHA-256。若未加该形状，则报告须明确 3.9 混合短路覆盖缺失。
+
+```python
+def mixed_guard(flag, cached, matches):
+    if not flag or (cached and matches):
+        return "skip"
+    return "process"
+```
+
+对三个参数枚举全部 8 种 bool 组合，行为预期为 `not flag or (cached and matches)` 时返回 `"skip"`，否则返回 `"process"`。此定向样本专门用于检验公开版本说明所指的边界，不代表客户代码或一般保护效果。
+
 ## 反编译器选择与环境锁定
 
-- 首轮候选工具：研究开始日核对后的 `ejfkdev/pycdc` release；本次资料检索见 [项目仓库](https://github.com/ejfkdev/pycdc) 和 [releases](https://github.com/ejfkdev/pycdc/releases)。在运行前独立核验版本 tag、release 文件 SHA-256、签名／来源和许可证；固定后记录在 manifest。不得仅凭 README 中“100%”等说法作为验收。
+- 首轮候选工具：`ejfkdev/pycdc` v0.8.4（2026-11-29 发布；截至 2026-12-02 的 latest）。Release 标注 tag 已验证签名，说明二进制与 v0.8.3 相同且没有反编译器代码变化；官方仓库 `LICENSE` 为 MIT。Linux x86_64 主程序 release SHA-256 为 `7582aa9a3c86baafaf6524c8ee612f5b7869454b2596a55ef1588dd69cdb0941`。资料见 [v0.8.4 release](https://github.com/ejfkdev/pycdc/releases/tag/v0.8.4)、[release 索引与资产摘要](https://github.com/ejfkdev/pycdc/releases)、[LICENSE](https://github.com/ejfkdev/pycdc/blob/main/LICENSE)。运行前再次核验 tag、下载摘要、签名／来源和许可证；固定后记录在 manifest。由于 0.8.4 无反编译器代码变化，行为结论应标明代码基线与 release packaging tag，避免误把 0.8.4 当作算法变化。
 - 可选第二工具：仅选一个有可获得正式版本、明确支持被测 Python 版本的工具作异源对照。兼容范围不明或必须从任意分支编译时，先不加入首轮。
 - CPython：首轮建议覆盖 Core 支持范围的低端、当前主流和新字节码端各一版，例如 3.9、3.12、3.15。开跑时锁定准确补丁版本、发行构建摘要及操作系统；某解释器或工具版本不可用就记录 unavailable，不用相邻版本冒充。
 - 无网络执行：下载与摘要验证在运行前完成；实际反编译和验证放在隔离、无网的临时目录。工具崩溃、超时、非零退出、未生成文件分别记录，不能将其混成“成功反编译”。

@@ -6,7 +6,7 @@
 
 1. **产品主轴仍成立。** pyobfus 的区分点不是“让代码无法还原”，而是把本地保护、可验证交付、私有映射和可恢复调试连成一个可审计工作流。Core 0.16.0 已发布；下一步先观察这条工作流是否解决真实交付问题，不因版本发布自动扩展变换器。
 2. **Agent 接入叙事需要扩宽。** MCP 仍是跨客户端、可复用的机器接口；Skills／agent plugins 负责提供可复用任务流程；IDE 扩展工具只用于需要编辑器 API 或活动编辑器状态的功能。当前没有证据支持建设自主 Agent 或远程处理用户源码。
-3. **逆向风险需要重新取样。** 新的 pycdc-rs 项目宣称兼容 CPython 2.0–3.15，并宣称 622 模块语义等价、768/768 行为通过；这些是项目自述，尚非 pyobfus 独立复现。CPython 文档也明确字节码不是稳定跨版本接口。由此应做有边界的授权 canary 评估、修正公开保护预期，不应把它转成“反反编译”功能承诺。
+3. **逆向风险需要重新取样。** 当前最新 pycdc-rs v0.8.4 于 11-29 发布，注明与 v0.8.3 二进制相同、没有反编译器代码变化；项目宣称兼容 CPython 2.0–3.15，并宣称 622 模块语义等价、768/768 行为通过。这些是项目自述，尚非 pyobfus 独立复现。其发布说明也披露 3.9 及更早版本对混合短路表达式仍有已知限制。CPython 文档明确字节码不是稳定跨版本接口。由此应做有边界的授权 canary 评估、修正公开保护预期，不应把它转成“反反编译”功能承诺。
 4. **当前产品需求证据仍薄。** 截至当日 GitHub 主仓没有开放 Issue／PR。OpenSEO 所见 GSC 期间数据只有 7 次点击、48 次展示；样本量不足以支持增长、转化或定位结论。无用户阻塞证据时，保留既有需求门槛和停止规则。
 5. **路线状态须从 0.15.0／发版前切换到 0.16.0／发布后。** 用户回信跟踪、自然 Google Drive 备份验收和 T6 到期观察是运维待办；不应伪装成产品发布阻塞，也不应因调研直接生成下个版本范围。
 
@@ -49,7 +49,7 @@ VS Code 当前官方扩展指引将 agent plugin（可捆绑 Skills、MCP server
 
 ## 逆向工程与可验证的保护边界
 
-新兴参考：[`ejfkdev/pycdc`](https://github.com/ejfkdev/pycdc) 当前宣称支持 Python 2.0–3.15，给出 622 模块 corpus、768 个行为用例及广泛重编译结果。其 README 同时列出严格 AST 相同数明显低于可重编译数；可重编译不等于源码完全恢复，也不等于在 pyobfus 输出上的结果。它是值得验证的信号，不是已独立审计的事实。CPython 官方 [`dis` 文档](https://docs.python.org/3.15/library/dis.html) 明确 bytecode 是实现细节，可能随版本或 VM 改变；这既说明维护反编译器的成本，也不构成保护保证。
+新兴参考：[`ejfkdev/pycdc`](https://github.com/ejfkdev/pycdc) 的 v0.8.4 是截至 2026-12-02 的最新发布，项目说明它只改 binstall 元数据，二进制与 v0.8.3 相同。README 宣称支持 Python 2.0–3.15，给出 622 模块 corpus、768 个行为用例及广泛重编译结果；严格 AST 相同数明显低于可重编译数。项目自己的 v0.8.3 发布记录还指出，3.9 及更早版本的短路表达式使用不同字节码布局，混合 and/or 形状可能仍被错误重建。可重编译不等于源码完全恢复，也不等于在 pyobfus 输出上的结果。这些均是项目方声明与限制，尚非 pyobfus 独立复现。CPython 官方 [`dis` 文档](https://docs.python.org/3.15/library/dis.html)明确 bytecode 是实现细节，可能随版本或 VM 改变；这既说明维护反编译器的成本，也不构成保护保证。
 
 **建议新增一个有时间盒的“自有 canary 可恢复性评估”研究任务，作为审计而非产品 gate：**
 
@@ -84,7 +84,7 @@ VS Code 当前官方扩展指引将 agent plugin（可捆绑 Skills、MCP server
 - [VS Code Language Model Tools](https://code.visualstudio.com/api/extension-guides/ai/tools)：编辑器内扩展工具说明。
 - [OWASP Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) 与 [Prompt Injection](https://genai.owasp.org/glossary/prompt-injection/)：Agent 权限、自动调用与不可信输入风险参考。
 - [Python 3.15 `dis`](https://docs.python.org/3.15/library/dis.html)：CPython 字节码边界说明。
-- [pycdc-rs README](https://github.com/ejfkdev/pycdc)：项目方兼容性与语义测试声明；尚未由 pyobfus 独立复现。
+- [pycdc-rs v0.8.4 release](https://github.com/ejfkdev/pycdc/releases/tag/v0.8.4)、[README](https://github.com/ejfkdev/pycdc) 与 [MIT license](https://github.com/ejfkdev/pycdc/blob/main/LICENSE)：版本、资产摘要、兼容性声明与项目方测试结果；尚未由 pyobfus 独立复现。
 - [PyArmor 9.3.1 on PyPI](https://pypi.org/project/pyarmor/9.3.1/) 与 [PyArmor 文档](https://pyarmor.readthedocs.io/en/latest/)。包版本是可变事实，不能替代逐项能力测试。
 - [PyLocket](https://pylocket.com/) / [官方文档](https://docs.pylocket.com/part-1-tutorials/getting-started/)：产品叙述参照，价格与兼容范围发布前重核。
 - [Nuitka Commercial](https://nuitka.net/doc/commercial.html)：官方商业能力说明。
