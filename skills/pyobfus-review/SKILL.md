@@ -100,6 +100,8 @@ unsigned fallback. The license server serves the signed endpoint; older clients
 keep using the legacy endpoint. This review and workstation/offline use are unchanged.
 Signed endpoint denials disable caching and hide internal inactive-state values;
 do not treat a denial as permission to bypass verification.
+Since Core 0.16.0, directory delivery checks inspect detected top-level PyInstaller executables. A frozen delivery with an L3 build report may return `delivery.l3_unverified_frozen`; report the warning when reviewing the artifact.
+
 Since 0.15.0, clients trust a standby issuer key ahead of future rotation and
 report an upgrade hint for unknown issuer keys while still denying the build.
 

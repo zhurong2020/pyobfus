@@ -39,7 +39,7 @@ inspection could not complete (unsafe or duplicate paths, symlinks leaving the
 root, malformed evidence, resource limits; since 0.11.1). Exit 2 is not a clean
 result. Bytecode-origin evidence is bounded. Since 0.15.0, PyInstaller CArchive
 top-level members receive bounded checks; embedded PYZ and unknown members remain
-uninspected. Unreleased: directory scans also inspect detected top-level
+uninspected. Since Core 0.16.0, directory scans also inspect detected top-level
 PyInstaller executables. Inspect JSON warnings even on exit 0. For unproved
 project module accesses, the opt-in
 `--preserve-unproved-module-attributes` preserves recognized export names at
