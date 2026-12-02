@@ -39,7 +39,24 @@
 2. 现有公开 `benchmarks/llm_resistance/corpus/` 中挑选 2–3 个不同结构的微型样本（例如分支、闭包／异常、字符串与常量）；不复制任何客户代码。
 3. 如现有样本没有覆盖 Python 3.12+ 的新语法，可新增纯合成 fixture：comprehension、match、类型参数或 t-string。新增 fixture 需独立 review，保持短小、确定性、无网络／文件／环境副作用。
 
-第一轮最多 8 个模块，覆盖多文件导入与至少 4 类语法结构；不要声称这是有统计代表性的真实项目 corpus。样本、源文件摘要和每个样本的预期行为向量固定后再开始运行。输入不得含真实密钥、客户数据、私人映射或付费用户制品；字符串泄漏检查使用无害的合成 sentinel，结果中说明它是测试标记。
+第一轮最多 8 个模块，覆盖多文件导入与至少 4 类语法结构；不要声称这是有统计代表性的真实项目 corpus。首轮的三个 fixture 已选定，下面记录当前源摘要；开跑时必须确认哈希一致，并把预期行为向量一并锁定。输入不得含真实密钥、客户数据、私人映射或付费用户制品；字符串泄漏检查使用无害的合成 sentinel，结果中说明它是测试标记。
+
+### 首轮冻结候选（源摘要）
+
+核对依据：当前 checkout 提交 `7235557`；SHA-256 为源码文件的逐文件摘要。代码源文件共 6 个模块（其中包含 `__init__.py`）和 2 个 JSON 行为向量文件。运行前再次核对全部哈希，若任意一项变化则更新 manifest／记录，不能静默替换。
+
+| Fixture | 文件 | SHA-256 | 预期合同 |
+|---|---|---|---|
+| dogfood multi-file canary | `dogfood/canary/app.py` | `33f4158f007754a482d964e5ab32c311bdfb9da08ff0e042362ec95d252b933c` | `python app.py` exit 0，stdout 为 `25`；四个模块验证 package re-export、跨文件导入与入口 |
+| dogfood multi-file canary | `dogfood/canary/mathpkg/__init__.py` | `25eb8131bfd47b27e2de564a1970a178fb5c5732f8b1570e6d86acba53292bbf` | `__all__` 公开名与 re-export |
+| dogfood multi-file canary | `dogfood/canary/mathpkg/core.py` | `f56237b89ace898649e1efa0826b618d6bb7f35eab671e3a3ee82721a82e1f85` | 跨文件 consumer；输入 6 时输出链路结果 25 |
+| dogfood multi-file canary | `dogfood/canary/mathpkg/helpers.py` | `e6408254483e4bafc83ea2b92f0d752947424ce78363ad336c5a794f72c18d3a` | leaf import、局部名与整数运算 |
+| Luhn synthetic vector fixture | `benchmarks/llm_resistance/corpus/luhn.py` | `12fed675467dd69f62e7eb6906396bd32e3032bc8c8f64d72b027e15e3969376` | loop、comprehension、分支；现有 vectors 见下行 |
+| Luhn synthetic vector fixture | `benchmarks/llm_resistance/corpus/luhn.json` | `4868a70b3f560c2ef47c57ddbc2fbb365438060677faea360ba06d1c6eb7b9e9` | 6 个固定输入／输出向量；原 corpus 标 `public_knowledge: true`，仅用于解析／行为 smoke，不作为抗源码重建证据 |
+| tiered price synthetic fixture | `benchmarks/llm_resistance/corpus/price_rules.py` | `f9fc4e51d6b1edd3f419023d18bc06fbc8996a9b48c4f0d778f200d0f8802100` | 多层分支、浮点／round 与两个合成 coupon 字符串 |
+| tiered price synthetic fixture | `benchmarks/llm_resistance/corpus/price_rules.json` | `116dce82c47c0dd0be9a9a15b1aac96c5943b987b03c28755412abe0fb9cf5b5` | 7 个固定输入／输出向量 |
+
+Luhn／price-rule 源码各自作为单模块；dogfood canary 为一个四模块项目。dogfood 合同来自其 README 与 `tests/test_dogfood_canary.py` 的现存断言，本轮只读核对过文件和摘要，没有运行 fixture。Luhn 的向量含公开测试号码，属于既有合成 benchmark 数据，不是客户数据；报告里不需要复印原始号码。
 
 ### 比较条件
 

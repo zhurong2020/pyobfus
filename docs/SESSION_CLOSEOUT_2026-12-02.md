@@ -13,7 +13,7 @@
 
 - 新增[产品、Agent 与逆向工程路线研究](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)：重申 Protect／Verify／Debug／Deliver 主轴；将 Agent 路线校准为 CLI 原语、MCP 跨客户端工具、Skills 流程指导，编辑器工具以真实 editor-local 需求为前提。
 - 纳入 pycdc-rs 对 Python 3.15 支持和高恢复率的项目方自述作为风险信号；没有把自述冒充独立测试。提出只用自有／公开 canary，分别测编译、AST、语义、常量与映射泄漏的时间盒研究。
-- 已将自有 canary 研究方法写成[独立评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)；尚未核冻结样本清单、下载／运行工具或执行评估。
+- 已将自有 canary 研究方法写成[独立评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)，并只读核对 3 组首轮 fixtures、行为合同和源码 SHA-256；尚未下载／运行工具或执行评估。
 - 更新 `ROADMAP.md`、`TODO.md`、`CURRENT_PLAN_ZH.md` 与 `MAINTAINER_ACTIONS.md` 的当前版本、#252 状态、发布后队列和需求门槛；旧 12-01 接续仍保留为历史快照。
 
 ## 当前 To-do 顺序
@@ -21,7 +21,7 @@
 1. 每周检查政策通知回信；有需处理的内容按私有支持流程记录。
 2. 验证下一次自然备份：KV 导出、本地暂存、Google Drive 上传及整体镜像标记。
 3. 完成 T6 同口径 12-04 观察；缺失项明确记为 unknown。
-4. 按[评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)冻结样本与工具来源摘要，再执行自有／公开 fixtures 的 pycdc canary 研究；先产出证据报告，不自动触发产品实现。
+4. 按[评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)开跑前复核样本摘要，固定解释器与工具来源／版本／许可，再执行自有／公开 fixtures 的 pycdc canary 研究；先产出证据报告，不自动触发产品实现。
 5. 收集 0.16.0 交付检查的有归因反馈；仅在可复现缺陷或触发门槛时提产品项。
 
 ## 未做事项与边界
