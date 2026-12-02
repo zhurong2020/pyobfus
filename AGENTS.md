@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-12-02 发布后校准](docs/SESSION_CLOSEOUT_2026-12-02.md)；Core 0.16.0 已发布，#252 已合并且通知已发，继续跟踪回信；12-02 自然 Google Drive 备份失败，待观察下次自然运行；T6 未完成。产品／Agent／逆向工程校准见[研究记录](docs/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)；自有 canary 评估[方案](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。
+最新接续：[2026-12-02 发布后校准](docs/SESSION_CLOSEOUT_2026-12-02.md)；Core 0.16.0 已发布，#252 已合并且通知已发，继续跟踪回信；12-02 自然 Google Drive 备份失败，待观察下次自然运行；T6 未完成。产品／Agent／逆向工程校准见[研究记录](docs/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)；自有 canary 评估[方案](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)；敏感资源交付检查[范围评估](docs/RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)待评审。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
