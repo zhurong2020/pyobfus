@@ -13,8 +13,8 @@
 
 - 新增[产品、Agent 与逆向工程路线研究](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)：重申 Protect／Verify／Debug／Deliver 主轴；将 Agent 路线校准为 CLI 原语、MCP 跨客户端工具、Skills 流程指导，编辑器工具以真实 editor-local 需求为前提。
 - 纳入 pycdc-rs 对 Python 3.15 支持和高恢复率的项目方自述作为风险信号；没有把自述冒充独立测试。提出只用自有／公开 canary，分别测编译、AST、语义、常量与映射泄漏的时间盒研究。
-- 已将自有 canary 研究方法写成[独立评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)，并只读核对 3 组首轮 fixtures、行为合同和源码 SHA-256；尚未下载／运行工具或执行评估。
-- 后续运行前核验：pycdc v0.8.4 许可／签名状态与 x86_64 Linux 发布摘要已查；本机可用 Python 3.10.19、3.12.3、3.13.11、3.14.3、3.15.0，无 3.9／3.11。仓库 `venv/` 的包元数据仍报告 0.15.0，不能作为 0.16.0 发版样本来源；评估需使用隔离环境中的 0.16.0 公布 wheel。工具尚未下载或运行。
+- 已按[独立评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)完成首轮自有／公开 canary 评估，结果见[报告](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)：在 CPython 3.10.19、3.12.3、3.15.0 与 pycdc v0.8.4 下，每版 21/21 输出可编译且与对应输入 AST 完全一致；行为向量全部通过；36/36 重复解码组结果一致。结果说明该工具能在这些样本上恢复可运行结构，不构成全源码或通用恢复率结论。
+- 实验使用 PyPI 0.16.0 公布 wheel 的隔离安装；准备时发现发布核验文档中的 wheel／sdist 摘要与 PyPI 官方 JSON 不同，已按官方 JSON 修正。仓库 `venv/` 的元数据仍为 0.15.0。Python 3.9／3.11 未安装；3.9 的旧版混合短路边界仍未测。
 - 更新 `ROADMAP.md`、`TODO.md`、`CURRENT_PLAN_ZH.md` 与 `MAINTAINER_ACTIONS.md` 的当前版本、#252 状态、发布后队列和需求门槛；旧 12-01 接续仍保留为历史快照。
 
 ## 当前 To-do 顺序
@@ -22,11 +22,11 @@
 1. 每周检查政策通知回信；有需处理的内容按私有支持流程记录。
 2. 验证下一次自然备份：KV 导出、本地暂存、Google Drive 上传及整体镜像标记。
 3. 完成 T6 同口径 12-04 观察；缺失项明确记为 unknown。
-4. 按[评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)开跑前复核样本摘要，固定解释器与工具来源／版本／许可，再执行自有／公开 fixtures 的 pycdc canary 研究；先产出证据报告，不自动触发产品实现。
+4. 逆向恢复研究首轮已完成；仅在要验证 Python 3.9 混合短路限制或需要第二工具独立对照时，再按[评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)补充隔离评估。当前没有产品实现项。
 5. 收集 0.16.0 交付检查的有归因反馈；仅在可复现缺陷或触发门槛时提产品项。
 
 ## 未做事项与边界
 
-- 未改产品代码、未新增功能、未运行或安装第三方反编译器、未测试客户制品。
-- 本轮文档修改未提交或推送；未发新邮件、未部署 Worker、未签发许可。
+- 未改产品代码或新增功能。反编译器只在隔离环境中处理冻结的自有／公开 canary；未测试客户制品。
+- 本轮文档修改尚待分类提交；未推送、未发新邮件、未部署 Worker、未签发许可。
 - 发布后 21-cell 全矩阵适用于后续最终发布修订；本次按当时发布记录确认 47/47 主矩阵与 packaging lane。

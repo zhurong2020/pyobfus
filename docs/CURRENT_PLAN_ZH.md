@@ -58,7 +58,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
   #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
   回信跟踪、自然备份观察和 T6 到期复核。产品／Agent／逆向校准见
   [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)及尚未执行的
-  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)。
+  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
 - 同时只推进一个产品项；无复现缺陷或需求触发不发版。
   资源 key provider、L3 方法／嵌套、3.15t、Nuitka 载荷解析与第二冻结格式仍按
