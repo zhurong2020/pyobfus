@@ -41,4 +41,4 @@
 
 - 用户要求推送并继续后续任务。分支 `docs/policy-notice-followup-20261202` 已推送并跟踪 `origin/docs/policy-notice-followup-20261202`；当时包含 11 个本地提交，push hook 执行 `scripts/check.sh all` 并通过。
 - 根据范围评估继续准备[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)：拟议输入为显式 opt-in 的受限资产 ID + SHA-256 manifest；只对目录、wheel、现有 PyInstaller CArchive 可见成员作精确字节匹配；不匹配仅说明已检查字节未见精确副本，opaque payload 保持 unknown。草案列出 manifest 隐私、CLI、JSON 版本兼容、输出路径和测试合同等待决项。
-- 设计文档及 ROADMAP／TODO／当前计划等状态文件尚待本轮分类提交并推送。产品代码与测试未改／未运行；实现、合并和发布仍需各自 gate。
+- 设计草案及 ROADMAP／TODO／当前计划等状态文件已同步；分支 `docs/policy-notice-followup-20261202` 已推送至 `origin`，最新推送提交为 `628b86d`。本次 session closeout 更新随后分类提交。产品代码与测试未改／未运行；实现、合并和发布仍需各自 gate。
