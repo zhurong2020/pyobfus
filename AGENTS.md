@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-12-02 发布后校准](docs/SESSION_CLOSEOUT_2026-12-02.md)；Core 0.16.0 已发布，#252 已合并且通知已发，继续跟踪回信；12-02 自然 Google Drive 备份失败，待观察下次自然运行；T6 未完成。产品／Agent／逆向工程校准见[研究记录](docs/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)；自有 canary 评估[方案](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](docs/REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)；敏感资源交付检查[范围](docs/RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[设计草案](docs/RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)待评审。
+最新接续：[2026-12-03 会话收尾](docs/SESSION_CLOSEOUT_2026-12-03.md)；#269 已合并（0.16.0 发布证据、研究、canary 评估、敏感资产检查设计），自然备份 12-03 已恢复（含 Google Drive 上传），敏感资产检查设计已评审、实现待批准；12-04 做 T6 到期观察。12-02 研究与设计入口见[12-02 收尾](docs/SESSION_CLOSEOUT_2026-12-02.md)。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
@@ -278,9 +278,9 @@ current planning and `docs/POST_V0.4_TODO.md` for historical patent/release cont
 
 - **Current work**: [execution tracker](docs/ROADMAP_EXECUTION_2026-11-16.md) →
   [TODO](docs/TODO.md) (next-work order) → [current plan](docs/CURRENT_PLAN_ZH.md)
-  (operational facts and open decisions). The latest [session closeout](docs/SESSION_CLOSEOUT_2026-12-02.md)
-  records the 0.16.0 release and the current reverse-recovery evaluation; the
-  tracker owns subsequent progress.
+  (operational facts and open decisions). The latest [session closeout](docs/SESSION_CLOSEOUT_2026-12-03.md)
+  records the #269 merge, the restored natural backup and the asset-check design
+  review; the tracker owns subsequent progress.
 - **Architecture / repository ownership**: [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 - **Community / Pro product boundary**: [`docs/EDITION_BOUNDARY_POLICY.md`](docs/EDITION_BOUNDARY_POLICY.md).
 - **Active 6–12 month roadmap**: [`docs/ROADMAP.md`](docs/ROADMAP.md).

@@ -183,6 +183,8 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 - T6 部分完成：已查询 GSC，但当期量级为 7 clicks / 48 impressions；Bing、可比模型测量和 12-04 Core 0.12.0 T+30d 观察仍待完成。不能从小样本推导增长或域名决策。
 - 公开 GitHub 主仓核验时无开放 issue／PR；这是“未见登记请求”，不是无用户需求证明。
 - 12-02 路线研究见 [产品、Agent 与逆向工程校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。核心方向未反转；补入 CLI + MCP + Skills／插件的分层 Agent 策略，并将 pycdc-rs 3.15 反编译声称作为有待复现的风险信号。独立[canary 评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)首轮已完成：pyobfus 0.16.0、pycdc v0.8.4、CPython 3.10/3.12/3.15；21/21 个产物每版均可编译且与各条件输入 AST 完全一致，行为向量全通过，36/36 重复解码组输出相同。详见[结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。3.9 和第二独立工具未测，不作外推；无产品代码改动依据。
-- 发布后发现 `CITATION.cff` 仍标 0.15.0；已在当前文档修订中更新 v0.16.0 与 Zenodo record 24735712，未提交。
+- 发布后发现 `CITATION.cff` 仍标 0.15.0；已更新 v0.16.0 与 Zenodo record 24735712，随 #269 于 12-03 合并。
 
-当前顺序：政策通知回信跟踪 → 下次自然备份验收 → T6 到期及可比性复核 → 限时 canary 研究 → 观察 0.16.0 的有归因交付反馈。实现、合并、Worker 部署和后续发版仍为分别 gate。
+12-03：#269 合并；12-03 自然备份含 Google Drive 上传已成功（备份验收关闭）；canary 研究已完成；敏感资产检查设计已评审，实现待批准。
+
+当前顺序：T6 到期及可比性复核（12-04）→ 政策通知回信跟踪 → 敏感资产检查实现决定 → 观察 0.16.0 的有归因交付反馈。实现、合并、Worker 部署和后续发版仍为分别 gate。
