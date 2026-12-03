@@ -84,4 +84,27 @@ pyobfus --check-delivery dist/ --sensitive-assets-manifest private-assets.json -
 4. 新增 JSON finding 与 summary 字段采取兼容扩展还是 version bump；需由下游消费者兼容性审查决定。
 5. 是否把 T3 的 Nuitka unknown 继续只作提示；目前设计明确不解析 Nuitka，以免将一次范围评估扩成格式支持承诺。
 
+## 评审意见（2026-12-03，对照 `pyobfus/core/delivery_check.py` 与 MCP server）
+
+核实成立的前提：目录／wheel 与 CArchive 成员在现有分类中已计算 `hashlib.sha256(entry.data)`（独立成员与目录分类两处），可直接查表复用，不需二次读取；CArchive 成员先按现有上限解压，因此比较的是成员原始字节，与用户对原文件计算的 hash 一致。报告已有 `format`、`version`（`DELIVERY_CHECK_VERSION = 1`）与 `inputs` 字段，仓库既有设计惯例是 JSON 只做 additive 新增。
+
+需在设计中补齐的点：
+
+1. **空文件 hash 必须拒绝。** 现有原始源码检查用 `entry.data.strip()` 跳过空内容；若 manifest 收录空文件的 SHA-256（`e3b0c442…b855`），交付中每个空文件（如 `__init__.py`、`py.typed`）都会命中 high。manifest 校验应把空字节 hash 视为无效输入（exit 2），并为此加测试。
+2. **与既有 findings 的关系要独立。** `_check_frozen_members()` 等处用 `if mapping / elif private key / elif original source` 链，同一 entry 只产生一条 finding。资产匹配应作为独立判定，不进入 `elif` 链；同一 entry 同时是 mapping 且是声明资产时两条都报，或明确规定去重优先级并测试。资产命中也不应因该 bytes 恰好记录为 build output（`_output_hashes` 的豁免）而被豁免——用户显式声明的禁止交付优先。
+3. **MCP 工具是否同步要明确。** MCP `check_delivery` 当前签名为 `(path, build_report, provenance_manifest)`。建议首版 CLI 与 MCP 同时增加可选 `sensitive_assets_manifest`，复用 MCP 现有路径校验，否则 Agent 用户拿不到同一能力；若首版只做 CLI，需在 MCP 工具描述与 `llms-full.txt` 写明。
+4. **JSON 合同建议选兼容扩展（选项 1）。** 保持 `version: 1`，新增 `inputs.sensitive_assets_manifest: bool`、`summary.sensitive_assets`（仅在传入 manifest 时出现：`declared`／`matched`／`checked_entries`）与 finding code `delivery.sensitive_asset`；未传 manifest 时输出逐字节不变，用快照测试锁定。不 bump version。
+
+对“尚待评审”各项的建议：
+
+| # | 建议 |
+|---|---|
+| 1 | 首版接受 `id + sha256` 最小字段；文档写明 hash 不是保密手段、manifest 不得随交付物发布，并在 manifest 被发现位于检查目标内时额外报 medium |
+| 2 | checked 数文本与 JSON 都显示；文案固定为“在 N 个已检查条目中未见精确副本”，存在 unknown 时同行提示“另有 M 处未检查” |
+| 3 | delivery-relative path + manifest `id` 已足够定位，首版不加匿名映射 |
+| 4 | 兼容扩展，不 bump version（见上第 4 点） |
+| 5 | Nuitka 继续只作 unknown 提示，不在本项内加解析 |
+
+结论：设计方向可接受，补齐上面 1–3 点后可进入实现授权评审；实现仍需维护者单独批准。
+
 **退出条件：**如果维护者不接受 manifest／隐私合同，或现有 `--check-delivery` 的 bounded unknown 告知已足以满足该需求，停止此项、不实现。否则，接受设计后再单独授权实施。
