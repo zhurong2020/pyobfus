@@ -17,8 +17,8 @@ authors:
     given-names: Rong
     orcid: "https://orcid.org/0009-0008-6087-0581"
     affiliation: "Independent Researcher, Shanghai, China"
-version: 0.15.0
-date-released: "2026-11-15"
+version: 0.16.0
+date-released: "2026-12-02"
 license: Apache-2.0
 repository-code: "https://github.com/zhurong2020/pyobfus"
 url: "https://github.com/zhurong2020/pyobfus"
@@ -34,6 +34,6 @@ keywords:
   - stack-trace mapping
   - AI-assisted debugging
 # Zenodo concept DOI (all versions — always resolves to the latest archive).
-# Verified v0.15.0 archive: 10.5281/zenodo.24248676 (2026-11-15).
+# Verified v0.16.0 archive: 10.5281/zenodo.24735712 (2026-12-02).
 # Concept DOI resolves to this Core archive at the verification date.
 doi: 10.5281/zenodo.20846053

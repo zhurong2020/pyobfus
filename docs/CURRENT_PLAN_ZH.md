@@ -1,14 +1,13 @@
 # pyobfus 当前计划
 
-最新接续：[2026-12-01 会话收尾](SESSION_CLOSEOUT_2026-12-01.md)；#265、#262 已合并，main CI 已绿；旧明文清理及复核通过；#252 最新待审稿已同步，正式日期／通知／合并待批准。OpenSEO 安装与 CLI OAuth 成功，重启后先按私有接续文档做免费验证；T6 接续。
+最新接续：[2026-12-02 发布后校准](SESSION_CLOSEOUT_2026-12-02.md)；Core 0.16.0 已发布；#252 已合并，生效日 2027-01-01，维护者已手工发送通知；后续跟踪回信。自然 Google Drive 备份的 12-02 运行失败，须观察下次自然运行；T6 与产品／Agent／逆向研究见[路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)。
 
 
-**当前状态（2026-11-16）**：Core 0.15.0 发布后收口完成；当天后续 T1–T5/T3b
-已合并，产品修订仍为 **Unreleased**。本文件保留运维事实、开放决定与规则；
+**当前状态（2026-12-02）**：Core 0.16.0 已发布；本文件保留运维事实、开放决定与规则；
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
-[ROADMAP](ROADMAP.md) 是活跃的五类、6–12 个月路线图。
-最新[会话收尾](SESSION_CLOSEOUT_2026-12-01.md)记录本次状态；[运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)
+[ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
+最新[会话收尾](SESSION_CLOSEOUT_2026-12-02.md)记录本次状态；[运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)
 是当天早段快照。路线进度以台账为准，不能据旧交接重开已完成任务。
 
 历史逐字节迁至 [CURRENT_PLAN_HISTORY_2026-11-16.md](CURRENT_PLAN_HISTORY_2026-11-16.md)；其中的旧版本、待办和授权不作为当前指令。
@@ -17,30 +16,30 @@
 
 | 组件 | 当前公开状态 | 证据 / 边界 |
 |---|---|---|
-| Core | **0.15.0**（2026-11-15） | [发布核验](CORE_0_15_0_RELEASE_2026-11-15.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
+| Core | **0.16.0**（2026-12-02） | [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
 | MCP | **0.3.17**，九个工具（七 Community + 两个 tier/trial guidance） | [包元数据](../pyobfus_mcp/pyproject.toml)、[工具清单](../pyobfus_mcp/pyobfus_mcp/tool_manifest.json)；Python ≥3.10 |
 | runtime / VS Code / Action | **0.1.1 / 0.4.3 / v1.1.0** | Action 移动 `v1` 指向 `3237e16`；各组件独立发布，不随 Core 自动升版 |
-| Glama | 渠道 **0.14.1**；安装 Core **0.15.0** / MCP **0.3.17** | 渠道标签独立递增；构建、握手与九工具发现已核，不代表九工具逐项业务调用 |
+| Glama | 渠道 **0.14.1**；安装版本应在下次渠道巡检确认 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用 |
 | 许可 Worker | **`39d425d7`**（2026-11-16，#255 数据保留），回滚 **`209eb969`** | 生产签发 `ci-2026-11`；备用 `ci-2026-11b` 已由 Core 0.15.0 预分发信任，未配 Worker；每周一 03:17 UTC 清扫（设备审计记录 90 天、试用记录到期 180 天后转去重记录） |
-| CITATION / Zenodo | **0.15.0**，2026-11-15，record **24248676** | [CITATION](../CITATION.cff)；concept DOI `10.5281/zenodo.20846053` |
+| CITATION / Zenodo | **0.16.0**，2026-12-02，record **24735712** | Concept DOI [10.5281/zenodo.20846053](https://doi.org/10.5281/zenodo.20846053)；本轮已将 `CITATION.cff` 校正到该 record |
 
 Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次性**、终身更新、
 最多三台设备、30 天退款、免注册五天试用（`pyobfus-trial start`）、邮件支持。
 [edition 边界](EDITION_BOUNDARY_POLICY.md)不变：正确性、安全、兼容与基础本地验证／调试不收费。
 
-## 当天路线进度与未发布边界
+## 既有路线改动及当前版本功能边界
 
 - **#243**：T0 运维收口；**#244**：T3 公开参考应用 PyInstaller onedir/onefile 验收及
   Windows workflow 注释修正；**#245**：T1 路线／TODO 重定基线与 T4 需求入口／门槛；
   **#246**：T2 竞品比较刷新；**#247**：T3b 目录内可执行文件检查；**#248**：T5 纯本地
   隔离试用的 Pro 阶段 C（未签发许可）；**#249**：进度台账收口。提交和验收见[台账](ROADMAP_EXECUTION_2026-11-16.md)。
-- **已发布 0.15.0**：单个可执行文件的有界 PyInstaller CArchive 顶层成员检查；嵌入
+- **已发布 0.16.0**：目录扫描检查其中的顶层 PyInstaller 可执行文件，并复用有界 CArchive 顶层成员检查；嵌入
   PYZ／marshalled code／未知成员明确 uninspected、warn，不得写成 clean；JSON 有
   `members_total` / `members_checked` / `unknown_members`；畸形／超限 exit 2，高风险 exit 1。
-- **Unreleased / 下次自然版本**：目录扫描也检查其中顶层 PyInstaller 可执行文件，成员路径
-  为 `<exe>!<member>`，聚合计数、最多 32 个 reader、共享预算；可执行成员的输出与输入
-  字节相同不再误报泄漏；带 L3 build report 的冻结目录报 medium
-  `delivery.l3_unverified_frozen`，保持 warn。见 [CHANGELOG Unreleased](../CHANGELOG.md#unreleased)。
+- 原 0.16.0 改动范围：成员路径为 `<exe>!<member>`，聚合计数、最多 32 个 reader、共享预算；
+  可执行成员的输出与输入字节相同不再误报泄漏；带 L3 build report 的冻结目录报 medium
+  `delivery.l3_unverified_frozen`，保持 warn。PYZ／marshal 内容仍未检查，不能报告 clean。
+  详细边界见 [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)。
 - T5 的 Linux 本地试用证据不替代 Windows Pro 验收。Windows Nuitka 单格仍为
   D1–D8 pass、D9 unknown、总体 partial；不能声称干净目标机或更广平台矩阵已验证。
   参考应用与范围见 [验收记录](DELIVERY_REFERENCE_APP_ACCEPTANCE_2026-11-15.md)及
@@ -48,15 +47,20 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
 
 ## 接下来与开放决定
 
+- **#252 已合并**：维护者确认客户通知已于 2026-12-02 手工发送，政策与条款的生效日为 2027-01-01；
+  继续按[承诺起草原则](PUBLIC_COMMITMENTS_POLICY.md)处理适用法律权利，不将通知解释为追溯变更。
+  回信跟踪列在维护者动作与 TODO；客户身份及邮件内容仅在私有支持记录。
 - **11-25 对外承诺原则已确定**：按[承诺起草原则](PUBLIC_COMMITMENTS_POLICY.md)控制新增保证和责任，
   不新增统一 30 天删除保证，按适用法律期限、核验和例外处理；不把强制权利写成可任意排除。
-  #252 本地政策／条款／通知已修订，远端草稿和公开法律文件尚未更新。11-25 已完成独立复核并修正本地稿，
-  结论 `internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md`；仍有维护者决定与需专业判断项，不能据此认定法律审核完成。
-- **T7 已完成**（#250，购买路径文案经维护者审定上线）。接下来：**隐私政策更新**（#255 Worker 数据保留
-  → 已部署／生产状态比对 → 独立复核、审定 #252 与客户通知 → 通知日合并 #252，生效日为通知后 30 天，见
-  [台账](ROADMAP_EXECUTION_2026-11-16.md)）→ **T6 十二月观察**。具体队列见 [TODO 当前执行顺序](TODO.md#当前执行顺序2026-11-16-收口)。
+  #252 已同步并合并，公开法律文件已更新。11-25 已完成独立复核并修正本地稿，
+  私有记录 `docs/internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md` 仅作为审阅轨迹；工程复核不等同于法律意见，后续条款变化按新事实单独评估。
+- **T7 已完成**（#250，购买路径文案经维护者审定上线）。**隐私政策更新**已通过 #252 合并；
+  #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
+  回信跟踪、自然备份观察和 T6 到期复核。产品／Agent／逆向校准见
+  [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
+  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。下一候选为[敏感资源泄漏范围](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)，等待设计评审，不含代码实施批准。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
-- 同时只推进一个产品项；无缺陷不发版，12 月中旬前不计划 Core 发版。
+- 同时只推进一个产品项；无复现缺陷或需求触发不发版。
   资源 key provider、L3 方法／嵌套、3.15t、Nuitka 载荷解析与第二冻结格式仍按
   [需求门槛](ROADMAP.md#demand-triggers)触发；参数改名、复杂 import／H B2/B3、mapping 自动选择、
   私有下游 Y-1 与更广打包组合按 [增强路线 gate](TODO.md#增强路线复核2026-10-12--实施前-gate)另定范围。

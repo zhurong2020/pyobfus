@@ -168,6 +168,7 @@ docs/internal/
 output/
 obfuscated/
 benchmarks/llm_resistance/results/
+benchmarks/recovery_assessment/results/
 
 # Local testing documentation (author's personal use)
 .local-testing/
