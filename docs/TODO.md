@@ -35,7 +35,7 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
 ### 当前待办
 
 - [ ] **跟踪已发送邮件的回信**：每周检查 Gmail；实质性回复只在私有支持记录处理，公开记录只记匿名工程主题。不得主动发送第二封，除非另行确认。
-- [ ] **Glama Build steps 升到 Core 0.16.0**（维护者在后台操作）：12-04 Auto-Release 已发渠道 0.16.0，但仍安装 `pyobfus==0.15.0`；改为 `pyobfus-mcp==0.3.17 pyobfus==0.16.0` 后点「Build & Release」，再核对测试通过与 `CURRENT_PLAN_ZH.md` 渠道行。
+- [x] **Glama Build steps 升到 Core 0.16.0**：12-04 Auto-Release 的渠道 0.16.0 仍装 Core 0.15.0；12-06 维护者改为 `pyobfus-mcp==0.3.17 pyobfus==0.16.0` 并 Build & Release，渠道 0.16.1 测试成功、九工具发现通过。以后发 Core 后仍须手工改 Build steps（Auto-Release 不改依赖版本）。
 - [x] **完成 T6 到期观察**（12-06 补记，见 [观察表](CORE_012_POST_RELEASE_OBSERVATION.md)；Bing／可比模型记 unknown）：12-04 前后核对 Core 0.12.0 T+30d；按同一查询、地区、locale、引擎／模型和时间窗比较。GSC 当前仅 7 clicks / 48 impressions，不据小样本作增长、域名或营销投入决定；Bing 和可比模型数据缺失要标 unknown。
 - [ ] **评审敏感资源／原始资产检查设计**：[范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)已准备。当前候选是用户 opt-in 的资产 SHA-256 精确匹配，仅覆盖现有有界扫描可见字节；12-03 已完成对照代码的评审（见设计文档「评审意见」）：方向可接受，建议兼容扩展不 bump version，须补空文件 hash 拒绝、与既有 findings 独立判定、MCP 同步三点。T3 只触发范围准备；实现仍需独立维护者批准。Python 3.9 和第二反编译工具是逆向研究的可选后续，不阻塞本项。
 
