@@ -34,6 +34,8 @@ pyobfus --check-delivery dist/ --json   # since 0.7.1: check for mappings, keys 
 # success JSON includes name_verification; review skipped modules when coverage_complete is false
 ```
 
+Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
+
 `--check-delivery` exits 0 for ok or warnings, 1 for high findings and 2 when
 inspection could not complete (unsafe or duplicate paths, symlinks leaving the
 root, malformed evidence, resource limits; since 0.11.1). Exit 2 is not a clean

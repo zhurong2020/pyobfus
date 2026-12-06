@@ -41,6 +41,7 @@ of re-parsing the prose hint each hop.
 from __future__ import annotations
 
 import importlib.util
+import inspect
 import json
 import os
 import re
@@ -640,11 +641,12 @@ def unmap_stack_trace(trace: str, mapping_path: str) -> Dict[str, Any]:
     }
 
 
-@secure_tool()
+@secure_tool(redact_params={"sensitive_assets_manifest"})
 def check_delivery(
     path: str,
     build_report: Optional[str] = None,
     provenance_manifest: Optional[str] = None,
+    sensitive_assets_manifest: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Check an output directory or wheel before it is shipped.
 
@@ -655,7 +657,8 @@ def check_delivery(
     never returned.
 
     Args:
-        path: Output directory or .whl to check.
+        path: Output directory, wheel or executable to check.
+        sensitive_assets_manifest: Private JSON declaring exact copies to flag by SHA-256.
         build_report: Optional JSON written by `--build-report` for this build.
         provenance_manifest: Optional JSON written by `--provenance-manifest`
             for this build (enables the original-source check).
@@ -683,12 +686,46 @@ def check_delivery(
     except FileNotFoundError as e:
         return _error("NotFound", str(e), "Pass an existing directory, .whl or JSON file.")
     try:
-        result = _check(target, build_report=report, provenance_manifest=manifest)
+        assets = (
+            validate_path(sensitive_assets_manifest, must_exist=True)
+            if sensitive_assets_manifest is not None
+            else None
+        )
+    except PathScopeError:
+        return _error(
+            "PathScopeError",
+            "Sensitive-assets manifest is outside the project root.",
+            "Use paths inside PYOBFUS_MCP_PROJECT_ROOT.",
+        )
+    except FileNotFoundError:
+        return _error(
+            "NotFound", "Sensitive-assets manifest does not exist.", "Pass an existing JSON file."
+        )
+    try:
+        if assets is None:
+            result = _check(target, build_report=report, provenance_manifest=manifest)
+        elif "sensitive_assets_manifest" in inspect.signature(_check).parameters:
+            result = _check(
+                target,
+                build_report=report,
+                provenance_manifest=manifest,
+                sensitive_assets_manifest=assets,
+            )
+        else:
+            return _error(
+                "FeatureUnavailable",
+                "The installed pyobfus does not support sensitive-assets manifests.",
+                "Upgrade pyobfus to a release supporting --sensitive-assets-manifest.",
+            )
     except (OSError, ValueError, TypeError, AttributeError, zipfile.BadZipFile) as e:
         return _error(
             "InvalidInput",
             str(e),
-            "Pass an output directory or a .whl, and JSON files written by the build.",
+            getattr(
+                e,
+                "ai_hint",
+                "Pass an output directory or a .whl, and JSON files written by the build.",
+            ),
         )
     if result["status"] == "fail":
         follow_up = (

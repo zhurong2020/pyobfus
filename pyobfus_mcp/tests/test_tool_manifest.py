@@ -21,6 +21,10 @@ class TestComputeLiveManifest:
         names = [t["name"] for t in manifest["tools"]]
         assert len(names) == 9
         assert names == sorted(names), "tools must be sorted by name"
+        delivery = next(tool for tool in manifest["tools"] if tool["name"] == "check_delivery")
+        schema = delivery["input_schema"]
+        assert "sensitive_assets_manifest" in schema["properties"]
+        assert "sensitive_assets_manifest" not in schema["required"]
         assert "protect_project" in names
         assert "check_obfuscation_risks" in names
 

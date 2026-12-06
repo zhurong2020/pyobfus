@@ -75,3 +75,64 @@ def test_malformed_nested_report_returns_mcp_error(root):
     assert result["status"] == "error"
     assert result["error_type"] == "InvalidInput"
     assert result["ai_hint"] and "next_tool" in result
+
+
+def test_asset_scope(root, tmp_path_factory):
+    outside = tmp_path_factory.mktemp("outside") / "assets.json"
+    outside.write_text("{}")
+    result = check_delivery(str(root / "dist"), sensitive_assets_manifest=str(outside))
+    assert result["error_type"] == "PathScopeError"
+
+
+def test_asset_old_core(root, monkeypatch):
+    import pyobfus.core.delivery_check as core
+
+    original = core.check_delivery
+
+    def old_core(target, *, build_report, provenance_manifest):
+        return original(target, build_report=build_report, provenance_manifest=provenance_manifest)
+
+    monkeypatch.setattr(core, "check_delivery", old_core)
+    assert check_delivery(str(root / "dist"), sensitive_assets_manifest=None)["status"] == "ok"
+    manifest = root / "assets.json"
+    manifest.write_text("{}")
+    result = check_delivery(str(root / "dist"), sensitive_assets_manifest=str(manifest))
+    assert result["error_type"] == "FeatureUnavailable"
+    assert "Upgrade" in result["ai_hint"]
+
+
+def test_asset_match(root):
+    import hashlib
+    import inspect
+    from pyobfus.core.delivery_check import check_delivery as core_check
+
+    if "sensitive_assets_manifest" not in inspect.signature(core_check).parameters:
+        pytest.skip("Installed Core predates sensitive-assets manifests")
+    manifest = root / "assets.json"
+    digest = hashlib.sha256((root / "dist/app.py").read_bytes()).hexdigest()
+    manifest.write_text(
+        json.dumps(
+            {
+                "format": "pyobfus-sensitive-assets",
+                "version": 1,
+                "assets": [{"id": "app", "sha256": digest}],
+            }
+        )
+    )
+    result = check_delivery(str(root / "dist"), sensitive_assets_manifest=str(manifest))
+    assert (
+        result["status"] == "fail" and result["findings"][0]["code"] == "delivery.sensitive_asset"
+    )
+
+
+def test_invalid_asset_manifest_hint(root):
+    import inspect
+    from pyobfus.core.delivery_check import check_delivery as core_check
+
+    if "sensitive_assets_manifest" not in inspect.signature(core_check).parameters:
+        pytest.skip("Installed Core predates sensitive-assets manifests")
+    manifest = root / "assets.json"
+    manifest.write_text("{}")
+    result = check_delivery(str(root / "dist"), sensitive_assets_manifest=str(manifest))
+    assert result["error_type"] == "InvalidInput"
+    assert "pyobfus-sensitive-assets" in result["ai_hint"]

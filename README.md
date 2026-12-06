@@ -68,6 +68,16 @@ without execution. Success JSON reports partial coverage explicitly; see
 for usage and limits. Check the final directory or wheel with
 `pyobfus --check-delivery dist/ --json` before shipping.
 
+Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
+
+Create the manifest with the following structure, replacing the placeholder with the 64 lowercase hex digits for your file.
+
+```json
+{"format":"pyobfus-sensitive-assets","version":1,"assets":[{"id":"pricing-rules","sha256":"<lowercase SHA-256>"}]}
+```
+
+Compute the digest with `sha256sum rules.json` (Linux), `shasum -a 256 rules.json` (macOS), or `(Get-FileHash rules.json -Algorithm SHA256).Hash.ToLowerInvariant()` (PowerShell).
+
 For framework presets, configuration discovery, packaging and verification,
 start at the [task-oriented documentation](https://pyobfus.readthedocs.io/).
 

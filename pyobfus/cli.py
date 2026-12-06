@@ -421,6 +421,10 @@ def _echo_pro_import_hint() -> None:
     "Exit code 0=safe, 1=high-risk findings, 2=parse errors.",
 )
 @click.option(
+    "--sensitive-assets-manifest",
+    help="With --check-delivery, compare exact file bytes with declared SHA-256 values. Keep the manifest private and outside the release tree: low-entropy files can be guessed. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.",
+)
+@click.option(
     "--check-delivery",
     "check_delivery_path",
     type=click.Path(exists=True),
@@ -597,6 +601,7 @@ def main(
     jobs: int,
     check_mode: bool,
     check_delivery_path: Optional[str],
+    sensitive_assets_manifest: Optional[str],
     json_output: bool,
     offline: bool,
     sarif_path: Optional[str],
@@ -630,9 +635,12 @@ def main(
       pyobfus --validate-config pyobfus.yaml
       pyobfus --verify-provenance-manifest provenance.json
     """
+    if sensitive_assets_manifest is not None and check_delivery_path is None:
+        raise click.UsageError("--sensitive-assets-manifest requires --check-delivery.")
     if check_delivery_path is not None:
         _handle_check_delivery(
             Path(check_delivery_path),
+            sensitive_assets_manifest=sensitive_assets_manifest,
             build_report=build_report_path,
             provenance_manifest=provenance_manifest_path,
             json_output=json_output,
@@ -2534,6 +2542,7 @@ _PROTECTION_STAT_PREFIX = "l3_"
 def _handle_check_delivery(
     target: Path,
     *,
+    sensitive_assets_manifest: Optional[str],
     build_report: Optional[str],
     provenance_manifest: Optional[str],
     json_output: bool,
@@ -2546,10 +2555,14 @@ def _handle_check_delivery(
     import zipfile
 
     from pyobfus.core.delivery_check import check_delivery, format_text
+    from pyobfus.core.sensitive_assets import SensitiveAssetsManifestError
 
     try:
         result = check_delivery(
             target,
+            sensitive_assets_manifest=(
+                Path(sensitive_assets_manifest) if sensitive_assets_manifest is not None else None
+            ),
             build_report=Path(build_report) if build_report else None,
             provenance_manifest=Path(provenance_manifest) if provenance_manifest else None,
         )
@@ -2559,8 +2572,12 @@ def _handle_check_delivery(
                 json.dumps(
                     {
                         "status": "error",
-                        "ai_hint": "Pass an output directory, .whl or executable, and readable JSON "
-                        "build report / provenance manifest files.",
+                        "ai_hint": (
+                            exc.ai_hint
+                            if isinstance(exc, SensitiveAssetsManifestError)
+                            else "Pass an output directory, .whl or executable, and readable JSON "
+                            "build report / provenance manifest files."
+                        ),
                         "error": str(exc),
                     }
                 )

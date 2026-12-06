@@ -1,0 +1,4 @@
+Delivery check: app (executable, 1 files)
+Status: OK
+Next: No known delivery mistakes found (not a security guarantee). Pass --build-report and --provenance-manifest from the build to also check outputs and originals.
+Limits: Finds known pyobfus mistakes only; an empty result does not mean the delivery is safe. Does not look for credentials in strings; use gitleaks or TruffleHog. Original source is recognised only by exact hash, and only with --provenance-manifest. Files are read and hashed, never imported or executed. PyInstaller CArchive top-level members are checked with bounds; embedded PYZ and bytecode are never unmarshalled. Unsafe paths, special files and resource limits abort inspection, never produce a clean result.

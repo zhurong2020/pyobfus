@@ -45,6 +45,8 @@ inspect `pyobfus --check-delivery dist/ --json`. Keep mapping and reports
 outside the delivery tree. CLI dependency scans contact PyPI by default;
 use `--offline` for private/offline work. MCP dependency lookups are opt-in.
 
+Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
+
 ## Preset selection heuristic
 
 Read the `frameworks` field from `--check --json` output, then:
