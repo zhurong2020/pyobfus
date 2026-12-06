@@ -89,6 +89,8 @@ python -m compileall -q dist/        # must exit 0 (syntactic integrity)
 pyobfus --check-delivery dist/ --json   # 0 ok/warnings, 1 high findings, 2 incomplete inspection
 ```
 
+Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
+
 Treat exit 2 from `--check-delivery` as "not checked", never as clean, and
 read its JSON warnings even on exit 0.
 Since 0.15.0, pyobfus performs bounded checks of ordinary top-level

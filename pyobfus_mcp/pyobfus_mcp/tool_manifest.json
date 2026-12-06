@@ -1,8 +1,8 @@
 {
-  "digest": "765499ebc866211a2417b14774f17a6da1e2fee7a2764907a51c77b1a8188e48",
+  "digest": "2846fffe2858dc2bcc6073d3f8578009426136739a2817c8fd28f3b0a97c32da",
   "tools": [
     {
-      "description": "Check an output directory or .whl right before shipping: fails on a pyobfus mapping file, a private key or an original source file inside it, and warns about Python files the build did not produce or Pro options the build skipped. Pass the build's --build-report and --provenance-manifest JSON for the full check. Read-only: files are hashed, never imported or executed, and contents are not returned.",
+      "description": "Check an output directory or .whl right before shipping: fails on a pyobfus mapping file, a private key or an original source file inside it, and warns about Python files the build did not produce or Pro options the build skipped. Pass the build's --build-report and --provenance-manifest JSON for build checks. Pass sensitive_assets_manifest to flag exact copies of declared private assets. Opaque payloads remain unknown. Read-only: files are hashed, never imported or executed, and contents are not returned.",
       "input_schema": {
         "properties": {
           "build_report": {
@@ -32,6 +32,18 @@
             ],
             "default": null,
             "title": "Provenance Manifest"
+          },
+          "sensitive_assets_manifest": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sensitive Assets Manifest"
           }
         },
         "required": [

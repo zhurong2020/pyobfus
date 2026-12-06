@@ -1,0 +1,48 @@
+{
+  "ai_hint": "No known delivery mistakes found (not a security guarantee). Pass --build-report and --provenance-manifest from the build to also check outputs and originals.",
+  "findings": [],
+  "format": "pyobfus-delivery-check",
+  "inputs": {
+    "build_report": false,
+    "provenance_manifest": false
+  },
+  "inspection": {
+    "bytecode": {
+      "matched_adjacent_source": 0,
+      "matched_recorded_output": 0,
+      "sample": [],
+      "unknown": 0
+    },
+    "frozen_executables": {
+      "format": "pyinstaller-carchive",
+      "found": 1,
+      "inspected": 1,
+      "members_checked": 1,
+      "members_total": 1,
+      "unknown_members": 0
+    }
+  },
+  "limitations": [
+    "Finds known pyobfus mistakes only; an empty result does not mean the delivery is safe.",
+    "Does not look for credentials in strings; use gitleaks or TruffleHog.",
+    "Original source is recognised only by exact hash, and only with --provenance-manifest.",
+    "Files are read and hashed, never imported or executed.",
+    "PyInstaller CArchive top-level members are checked with bounds; embedded PYZ and bytecode are never unmarshalled.",
+    "Unsafe paths, special files and resource limits abort inspection, never produce a clean result."
+  ],
+  "status": "ok",
+  "summary": {
+    "bytecode_files": 0,
+    "high": 0,
+    "info": 0,
+    "matched_build_outputs": 0,
+    "medium": 0,
+    "python_files": 0
+  },
+  "target": {
+    "files": 1,
+    "kind": "executable",
+    "name": "app"
+  },
+  "version": 1
+}

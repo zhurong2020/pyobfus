@@ -267,7 +267,8 @@ def _build_server() -> Any:
             "pyobfus mapping file, a private key or an original source file inside "
             "it, and warns about Python files the build did not produce or Pro "
             "options the build skipped. Pass the build's --build-report and "
-            "--provenance-manifest JSON for the full check. Read-only: files are "
+            "--provenance-manifest JSON for build checks. Pass sensitive_assets_manifest "
+            "to flag exact copies of declared private assets. Opaque payloads remain unknown. Read-only: files are "
             "hashed, never imported or executed, and contents are not returned."
         ),
         meta=dict(_META_COMMUNITY),
@@ -276,8 +277,9 @@ def _build_server() -> Any:
         path: str,
         build_report: Optional[str] = None,
         provenance_manifest: Optional[str] = None,
+        sensitive_assets_manifest: Optional[str] = None,
     ) -> Dict[str, Any]:
-        return check_delivery(path, build_report, provenance_manifest)
+        return check_delivery(path, build_report, provenance_manifest, sensitive_assets_manifest)
 
     @app.tool(
         name="list_presets",

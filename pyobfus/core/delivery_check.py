@@ -35,6 +35,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, BinaryIO, Dict, Iterator, List, Optional, Tuple
 
+from .sensitive_assets import SensitiveAssets
+
 DELIVERY_CHECK_FORMAT = "pyobfus-delivery-check"
 DELIVERY_CHECK_VERSION = 1
 
@@ -476,11 +478,12 @@ def _frozen_file_result(
     binary_kind: str,
     report: Optional[Dict[str, Any]],
     manifest: Optional[Dict[str, Any]],
+    assets: Optional[SensitiveAssets],
 ) -> Dict[str, Any]:
     with target.open("rb") as stream:
         archive = _inspect_pyinstaller_carchive(stream, target.stat().st_size, _FrozenBudget())
     if archive is not None:
-        return _pyinstaller_file_result(target, binary_kind, report, manifest, archive)
+        return _pyinstaller_file_result(target, binary_kind, report, manifest, archive, assets)
     finding = Finding(
         FROZEN_UNINSPECTED,
         "medium",
@@ -665,16 +668,43 @@ def _output_hashes(report: Optional[Dict[str, Any]]) -> Dict[str, str]:
     return hashes
 
 
+def _check_asset(assets: SensitiveAssets, digest: str, path: str, findings: List[Finding]) -> None:
+    assets.checked_entries += 1
+    if digest in assets.by_digest:
+        assets.matched += 1
+        findings.append(
+            Finding(
+                "delivery.sensitive_asset",
+                "high",
+                path,
+                f"Exact copy of declared asset {assets.by_digest[digest]}.",
+            )
+        )
+    if digest == assets.manifest_digest:
+        findings.append(
+            Finding(
+                "delivery.sensitive_assets_manifest",
+                "medium",
+                path,
+                "The sensitive-assets manifest itself is inside the delivery; keep it outside the release tree.",
+            )
+        )
+
+
 def _check_frozen_members(
     entries: List[_Entry],
     input_hashes: Dict[str, str],
     path_prefix: str = "",
     output_hashes: Optional[Dict[str, str]] = None,
+    assets: Optional[SensitiveAssets] = None,
 ) -> List[Finding]:
     """Apply the same leak checks to standalone and directory CArchive members."""
     findings: List[Finding] = []
     for entry in entries:
         path = path_prefix + entry.path
+        digest = hashlib.sha256(entry.data).hexdigest()
+        if assets is not None:
+            _check_asset(assets, digest, path, findings)
         if _is_mapping(entry):
             findings.append(
                 Finding(
@@ -689,7 +719,7 @@ def _check_frozen_members(
                 Finding(PRIVATE_KEY, "high", path, "Private key embedded in the executable.")
             )
         elif entry.data.strip() and _is_unprotected_original(
-            hashlib.sha256(entry.data).hexdigest(), input_hashes, output_hashes or {}
+            digest, input_hashes, output_hashes or {}
         ):
             findings.append(
                 Finding(
@@ -708,6 +738,7 @@ def _pyinstaller_file_result(
     report: Optional[Dict[str, Any]],
     manifest: Optional[Dict[str, Any]],
     archive: Dict[str, Any],
+    assets: Optional[SensitiveAssets],
 ) -> Dict[str, Any]:
     input_hashes: Dict[str, str] = {}
     if manifest is not None:
@@ -715,7 +746,7 @@ def _pyinstaller_file_result(
             if isinstance(record, dict) and record.get("input_sha256"):
                 input_hashes[record["input_sha256"]] = str(record.get("relative_path", ""))
     findings = _check_frozen_members(
-        archive["entries"], input_hashes, output_hashes=_output_hashes(report)
+        archive["entries"], input_hashes, output_hashes=_output_hashes(report), assets=assets
     )
     unknown = int(archive["unknown"])
     if unknown:
@@ -773,8 +804,31 @@ def check_delivery(
     *,
     build_report: Optional[Path] = None,
     provenance_manifest: Optional[Path] = None,
+    sensitive_assets_manifest: Optional[Path] = None,
 ) -> Dict[str, Any]:
     """Return the delivery-check result as a JSON-serialisable dict."""
+    assets = (
+        SensitiveAssets.load(sensitive_assets_manifest)
+        if sensitive_assets_manifest is not None
+        else None
+    )
+    result = _inspect_delivery(target, build_report, provenance_manifest, assets)
+    if assets is not None:
+        result["inputs"]["sensitive_assets_manifest"] = True
+        result["summary"]["sensitive_assets"] = {
+            "declared": len(assets.by_digest),
+            "matched": assets.matched,
+            "checked_entries": assets.checked_entries,
+        }
+    return result
+
+
+def _inspect_delivery(
+    target: Path,
+    build_report: Optional[Path],
+    provenance_manifest: Optional[Path],
+    assets: Optional[SensitiveAssets],
+) -> Dict[str, Any]:
     report = _load_json(build_report)
     manifest = _load_json(provenance_manifest)
     _validate_evidence(report, manifest)
@@ -788,6 +842,7 @@ def check_delivery(
             binary_kind,
             report,
             manifest,
+            assets,
         )
     kind = "wheel" if target.is_file() and target.suffix == ".whl" else "directory"
     if kind == "directory" and not target.is_dir():
@@ -833,6 +888,7 @@ def check_delivery(
                                 input_hashes,
                                 entry.path + "!",
                                 output_hashes,
+                                assets,
                             )
                         )
                         frozen_inspection["inspected"] += 1
@@ -850,9 +906,14 @@ def check_delivery(
                         first_frozen_gap = entry.path
                 elif not first_frozen_gap:
                     first_frozen_gap = entry.path
-        if kind == "wheel" and entry.path.endswith(_WHEEL_METADATA_SUFFIXES):
+        metadata = kind == "wheel" and entry.path.endswith(_WHEEL_METADATA_SUFFIXES)
+        if metadata and assets is None:
             continue
         digest = hashlib.sha256(entry.data).hexdigest()
+        if assets is not None:
+            _check_asset(assets, digest, entry.path, findings)
+        if metadata:
+            continue
         if entry.path == ".pyobfus-release.json":
             try:
                 decoded = json.loads(entry.data)
@@ -1142,6 +1203,20 @@ def format_text(result: Dict[str, Any]) -> str:
     for finding in result["findings"]:
         where = f" {finding['path']}" if finding["path"] else ""
         lines.append(f"  [{finding['severity']}] {finding['code']}{where}: {finding['message']}")
+    assets = result["summary"].get("sensitive_assets")
+    if assets is not None and not assets["matched"]:
+        inspection = result["inspection"]
+        frozen = inspection["frozen_executables"]
+        unknown = (
+            inspection["bytecode"]["unknown"]
+            + frozen["found"]
+            - frozen["inspected"]
+            + frozen.get("unknown_members", 0)
+        )
+        line = f"Sensitive assets: no exact copy found among {assets['checked_entries']} entries compared byte-for-byte."
+        if unknown:
+            line += f" {unknown} opaque location(s) could not be inspected inside."
+        lines.append(line)
     lines.append(f"Next: {result['ai_hint']}")
     lines.append("Limits: " + " ".join(result["limitations"]))
     return "\n".join(lines)

@@ -829,3 +829,227 @@ def test_l3_report_against_frozen_delivery(tmp_path, case):
     else:
         assert dc.L3_BUILD_MISMATCH in codes and dc.L3_UNVERIFIED_FROZEN not in codes
         assert result["status"] == "fail"
+
+
+def _resource_delivery(root, kind, data):
+    target = root / {"directory": "dist", "wheel": "dist.whl", "frozen": "app"}[kind]
+    if kind == "directory":
+        target.mkdir()
+        (target / "renamed.bin").write_bytes(data)
+    elif kind == "wheel":
+        with zipfile.ZipFile(target, "w") as wheel:
+            wheel.writestr("renamed.bin", data)
+    else:
+        _pyinstaller_executable(target, [("renamed.bin", data, "x", True)])
+    return target
+
+
+@pytest.mark.parametrize("kind", ["directory", "wheel", "frozen"])
+def test_delivery_without_asset_manifest_snapshot(tmp_path, kind):
+    target = _resource_delivery(tmp_path, kind, b"example")
+    for opts, suffix in [([], "txt"), (["--json"], "json")]:
+        result = CliRunner().invoke(main, ["--check-delivery", str(target), *opts])
+        assert result.exit_code == 0
+        snapshot = Path(__file__).parent / "fixtures" / "delivery_reports" / f"{kind}.{suffix}"
+        # Click writes platform line endings (CRLF on Windows); compare content, not EOL style.
+        assert result.stdout_bytes.replace(b"\r\n", b"\n") == snapshot.read_text(
+            encoding="utf-8"
+        ).encode("utf-8")
+
+
+def _asset_doc(data=b"private resource"):
+    return {
+        "format": "pyobfus-sensitive-assets",
+        "version": 1,
+        "assets": [{"id": "pricing-rules", "sha256": hashlib.sha256(data).hexdigest()}],
+    }
+
+
+@pytest.mark.parametrize("kind", ["directory", "wheel", "frozen"])
+@pytest.mark.parametrize("matches", [False, True])
+def test_sensitive_assets_exact_bytes(tmp_path, kind, matches):
+    target = _resource_delivery(
+        tmp_path, kind, b"private resource" if matches else b"public resource"
+    )
+    manifest = tmp_path / "assets.json"
+    manifest.write_text(json.dumps(_asset_doc()))
+    args = ["--check-delivery", str(target), "--sensitive-assets-manifest", str(manifest)]
+    runner = CliRunner()
+    machine = runner.invoke(main, args + ["--json"])
+    human = runner.invoke(main, args)
+    assert machine.exit_code == human.exit_code == int(matches)
+    report = json.loads(machine.output)
+    assert report["inputs"]["sensitive_assets_manifest"] is True
+    assert report["summary"]["sensitive_assets"] == {
+        "declared": 1,
+        "matched": int(matches),
+        "checked_entries": 1,
+    }
+    assert _codes(report) == (["delivery.sensitive_asset"] if matches else [])
+    assert human.output == dc.format_text(report) + "\n"
+    if matches:
+        assert (
+            "delivery.sensitive_asset renamed.bin" in human.output
+            and "pricing-rules" in human.output
+        )
+    else:
+        assert (
+            "Sensitive assets: no exact copy found among 1 entries compared byte-for-byte."
+            in human.output
+        )
+    for private in (str(tmp_path), "private resource", _asset_doc()["assets"][0]["sha256"]):
+        assert private not in human.output + machine.output
+
+
+def test_independent_asset_findings(build):
+    dist = build / "dist"
+    mapping = build / "private" / "mapping.json"
+    (dist / "names.json").write_bytes(mapping.read_bytes())
+    manifest = build / "assets.json"
+    doc = _asset_doc(mapping.read_bytes())
+    output = (dist / "shapes.py").read_bytes()
+    doc["assets"].append({"id": "built", "sha256": hashlib.sha256(output).hexdigest()})
+    manifest.write_text(json.dumps(doc))
+    (dist / "copy.txt").write_bytes(manifest.read_bytes())
+    result = _check(build, dist, sensitive_assets_manifest=manifest)
+    findings = {(f["code"], f["path"], f["severity"]) for f in result["findings"]}
+    assert findings == {
+        (dc.MAPPING_FILE, "names.json", "high"),
+        ("delivery.sensitive_asset", "names.json", "high"),
+        ("delivery.sensitive_asset", "shapes.py", "high"),
+        ("delivery.sensitive_assets_manifest", "copy.txt", "medium"),
+    }
+
+
+def test_opaque_sensitive_asset_unknown(tmp_path):
+    binary = tmp_path / "app"
+    _pyinstaller_executable(binary, [("inner.pyz", b"prefix-private resource", "z", True)])
+    manifest = tmp_path / "assets.json"
+    manifest.write_text(json.dumps(_asset_doc()))
+    result = dc.check_delivery(binary, sensitive_assets_manifest=manifest)
+    assert result["status"] == "warn" and _codes(result) == [dc.FROZEN_UNINSPECTED]
+    assert (
+        "no exact copy found among 1 entries compared byte-for-byte."
+        " 1 opaque location(s) could not be inspected inside." in dc.format_text(result)
+    )
+
+
+def test_sensitive_assets_option_requires_delivery():
+    res = CliRunner().invoke(main, ["--sensitive-assets-manifest", "private.json"])
+    assert res.exit_code == 2 and "requires --check-delivery" in res.output
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda d: [],
+        lambda d: {**d, "extra": 1},
+        lambda d: {**d, "format": "other"},
+        lambda d: {**d, "version": True},
+        lambda d: {**d, "version": 2},
+        lambda d: {**d, "version": 1.0},
+        lambda d: {**d, "assets": []},
+        lambda d: {**d, "assets": {}},
+        lambda d: {**d, "assets": [0] * 10001},
+        lambda d: {**d, "assets": [None]},
+        lambda d: {**d, "assets": [{"id": "x"}]},
+        lambda d: {**d, "assets": [dict(d["assets"][0], path="private")]},
+        lambda d: {**d, "assets": d["assets"] + [dict(d["assets"][0], sha256="1" * 64)]},
+        lambda d: {**d, "assets": d["assets"] + [dict(d["assets"][0], id="other")]},
+    ],
+)
+def test_invalid_asset_schema(tmp_path, change):
+    _reject_asset_manifest(tmp_path, json.dumps(change(_asset_doc())).encode())
+
+
+@pytest.mark.parametrize(
+    "key,value",
+    [
+        ("id", ""),
+        ("id", "x" * 65),
+        ("id", "a/b"),
+        ("id", "a b"),
+        ("id", "-a"),
+        ("id", "x\n"),
+        ("id", None),
+        ("sha256", "A" * 64),
+        ("sha256", "0" * 63),
+        ("sha256", "g" * 64),
+        ("sha256", None),
+        ("sha256", hashlib.sha256(b"").hexdigest()),
+    ],
+)
+def test_invalid_asset_field(tmp_path, key, value):
+    doc = _asset_doc()
+    doc["assets"][0][key] = value
+    _reject_asset_manifest(tmp_path, json.dumps(doc).encode())
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"{",
+        b" " * (1024 * 1024 + 1),
+        json.dumps(_asset_doc()).replace('"version": 1', '"version": 0, "version": 1').encode(),
+        json.dumps(_asset_doc()).replace('"id":', '"id": "discarded", "id":').encode(),
+    ],
+    # Explicit ids: the oversize case would otherwise put 1 MiB into the test id and
+    # PYTEST_CURRENT_TEST, which exceeds the Windows environment-variable limit.
+    ids=["malformed", "oversize", "duplicate-top-level-key", "duplicate-item-key"],
+)
+def test_invalid_asset_bytes(tmp_path, raw):
+    _reject_asset_manifest(tmp_path, raw)
+
+
+def _reject_asset_manifest(tmp_path, raw):
+    manifest = tmp_path / "assets.json"
+    manifest.write_bytes(raw)
+    args = ["--check-delivery", str(tmp_path), "--sensitive-assets-manifest", str(manifest)]
+    for flags in ([], ["--json"]):
+        result = CliRunner().invoke(main, args + flags)
+        assert result.exit_code == 2
+        if flags:
+            assert json.loads(result.output)["status"] == "error"
+            assert "pyobfus-sensitive-assets" in json.loads(result.output)["ai_hint"]
+        assert str(tmp_path) not in result.output
+        assert _asset_doc()["assets"][0]["sha256"] not in result.output
+
+
+def test_asset_manifest_limits_and_relative_resolution(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    target = _resource_delivery(tmp_path, "directory", b"resource")
+    manifest = Path("assets.json")
+    doc = _asset_doc()
+    doc["assets"] = [{"id": str(i), "sha256": f"{i:064x}"} for i in range(10000)]
+    doc["assets"][0]["id"] = "X" * 64
+    manifest.write_bytes(json.dumps(doc, separators=(",", ":")).encode().ljust(1024 * 1024))
+    result = dc.check_delivery(target, sensitive_assets_manifest=manifest)
+    assert result["summary"]["sensitive_assets"] == {
+        "declared": 10000,
+        "matched": 0,
+        "checked_entries": 1,
+    }
+    manifest.rename(target / manifest)
+    with pytest.raises(ValueError, match="readable"):
+        dc.check_delivery(target, sensitive_assets_manifest=manifest)
+
+
+def test_assets_include_wheel_metadata_and_onedir_members(tmp_path):
+    data = b"private resource"
+    manifest = tmp_path / "assets.json"
+    manifest.write_text(json.dumps(_asset_doc(data)))
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    _pyinstaller_executable(dist / "app", [("foo", data, "x", True), ("bar", data, "x", False)])
+    result = dc.check_delivery(dist, sensitive_assets_manifest=manifest)
+    assert [f["path"] for f in result["findings"]] == ["app!foo", "app!bar"]
+    assert result["summary"]["sensitive_assets"] == {
+        "declared": 1,
+        "matched": 2,
+        "checked_entries": 3,
+    }
+    wheel = tmp_path / "app.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("pkg.dist-info/METADATA", data)
+    result = dc.check_delivery(wheel, sensitive_assets_manifest=manifest)
+    assert _codes(result) == ["delivery.sensitive_asset"]
