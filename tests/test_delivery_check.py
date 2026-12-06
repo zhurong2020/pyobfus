@@ -851,7 +851,10 @@ def test_delivery_without_asset_manifest_snapshot(tmp_path, kind):
         result = CliRunner().invoke(main, ["--check-delivery", str(target), *opts])
         assert result.exit_code == 0
         snapshot = Path(__file__).parent / "fixtures" / "delivery_reports" / f"{kind}.{suffix}"
-        assert result.stdout_bytes == snapshot.read_text(encoding="utf-8").encode("utf-8")
+        # Click writes platform line endings (CRLF on Windows); compare content, not EOL style.
+        assert result.stdout_bytes.replace(b"\r\n", b"\n") == snapshot.read_text(
+            encoding="utf-8"
+        ).encode("utf-8")
 
 
 def _asset_doc(data=b"private resource"):
