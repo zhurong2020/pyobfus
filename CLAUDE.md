@@ -1,6 +1,6 @@
 # pyobfus 开发约定
 
-最新接续：[2026-12-03 会话收尾](docs/SESSION_CLOSEOUT_2026-12-03.md)；#269 已合并（0.16.0 发布证据、研究、canary 评估、敏感资产检查设计），自然备份 12-03 已恢复（含 Google Drive 上传），敏感资产检查设计已评审、实现待批准；12-04 做 T6 到期观察。12-02 研究与设计入口见[12-02 收尾](docs/SESSION_CLOSEOUT_2026-12-02.md)。
+最新接续：[2026-12-06 会话收尾](docs/SESSION_CLOSEOUT_2026-12-06.md)；#271、#272 已合并（T6 关闭、Glama 0.16.1、敏感资产检查未发版），#273（产品站迁至 pyobfus.dev）待合并；路线 12-06 起改为自定优先级、约每月一个次版本，下一步改写 ROADMAP 并做 P1。
 
 
 Modern Python Code Obfuscator - 基于 AST 的 Python 代码混淆器。
@@ -76,7 +76,7 @@ Modern Python Code Obfuscator - 基于 AST 的 Python 代码混淆器。
 - **技术栈**: Python 3.9-3.15, AST, setuptools
 - **PyPI 主包**: https://pypi.org/project/pyobfus/ (**latest v0.15.0，2026-11-15 发布**；完整版本历史见 `CHANGELOG.md`）
 - **Smithery**: 已下线——Smithery 并入 Arcade 后技能目录取消，2026-11-07 核实原技能页 404；`smithery.yaml` 已删除。**mcp.so**: 已收录
-- **Glama Listing**: https://glama.ai/mcp/servers/zhurong2020/pyobfus — 渠道 release **0.14.1**（11-15 23:06 北京时间，维护者手工 Build & Release，安装 Core 0.15.0；Glama 标签自动递增，与 Core 版本号无关；后台已开 Auto-Release；test `01a1dfbc-345a-79cf-95ba-581e06887151`；此前 0.14.0／test `01a1d155`），Build steps 为 `pyobfus-mcp==0.3.17 pyobfus==0.15.0`；发 Core 或 MCP 后须手工改：Admin → Dockerfile → Build steps，点「Build & Release」（另一按钮「Build」只测试不发布）。checkout 与 Python 实装边界见 `docs/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md`。
+- **Glama Listing**: https://glama.ai/mcp/servers/zhurong2020/pyobfus — 渠道 release **0.16.1**（2026-12-06 维护者手工 Build & Release，test `01a24917-19fc-73be-8086-4fd473e301b0`），Build steps 为 `pyobfus-mcp==0.3.17 pyobfus==0.16.0`。Auto-Release 已开但**不改依赖版本**（12-04 自动发的 0.16.0 仍装 Core 0.15.0）：发 Core 或 MCP 后须手工改 Admin → Dockerfile → Build steps，点「Build & Release」（「Build」只测试不发布）。
 
 - **GitHub Action**: https://github.com/zhurong2020/pyobfus-action (**v1.1.0**，2026-11-04 发布，移动 `v1` 同指 `3237e16`，Marketplace 最新版本已核：<https://github.com/marketplace/actions/pyobfus-scan-and-build>)。独立仓库**是硬性要求**——Marketplace 要求 `action.yml` 在仓库根目录且一仓一 action；另外 action 的移动 `v1` tag 会与 Core 的 `v*` 命名空间冲突并重新触发 `release.yml`。⚠️ 两个只会在上架页面才暴露的限制：**listing 名不能与已有 GitHub 用户重名**（`github.com/pyobfus` 是第三方账号，故名为 `pyobfus scan and build`；GitHub **不因不活跃释放用户名**，只受理商标投诉，此事已定论），以及 **description 上限 125 字符**（首版 151 被拒 → v1.0.1）。两条现均由该仓库 CI 断言拦截。**归因查询**（本 action 存在的理由，周期性复盘时与下载量一起看）：<https://github.com/search?q=%22zhurong2020%2Fpyobfus-action%22+path%3A.github%2Fworkflows&type=code>
 - **GitHub**: https://github.com/zhurong2020/pyobfus (public)
