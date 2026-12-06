@@ -993,6 +993,9 @@ def test_invalid_asset_field(tmp_path, key, value):
         json.dumps(_asset_doc()).replace('"version": 1', '"version": 0, "version": 1').encode(),
         json.dumps(_asset_doc()).replace('"id":', '"id": "discarded", "id":').encode(),
     ],
+    # Explicit ids: the oversize case would otherwise put 1 MiB into the test id and
+    # PYTEST_CURRENT_TEST, which exceeds the Windows environment-variable limit.
+    ids=["malformed", "oversize", "duplicate-top-level-key", "duplicate-item-key"],
 )
 def test_invalid_asset_bytes(tmp_path, raw):
     _reject_asset_manifest(tmp_path, raw)
