@@ -19,7 +19,7 @@
 | Core | **0.16.0**（2026-12-02） | [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
 | MCP | **0.3.17**，九个工具（七 Community + 两个 tier/trial guidance） | [包元数据](../pyobfus_mcp/pyproject.toml)、[工具清单](../pyobfus_mcp/pyobfus_mcp/tool_manifest.json)；Python ≥3.10 |
 | runtime / VS Code / Action | **0.1.1 / 0.4.3 / v1.1.0** | Action 移动 `v1` 指向 `3237e16`；各组件独立发布，不随 Core 自动升版 |
-| Glama | 渠道 **0.14.1**；安装版本应在下次渠道巡检确认 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用 |
+| Glama | 渠道 **0.16.1**（2026-12-06 手工 Build & Release，test `01a24917-19fc-73be-8086-4fd473e301b0` 成功）；Build steps `pyobfus-mcp==0.3.17 pyobfus==0.16.0`，安装日志确认 Core 0.16.0 / runtime 0.1.1，握手与九工具发现通过 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用 |
 | 许可 Worker | **`39d425d7`**（2026-11-16，#255 数据保留），回滚 **`209eb969`** | 生产签发 `ci-2026-11`；备用 `ci-2026-11b` 已由 Core 0.15.0 预分发信任，未配 Worker；每周一 03:17 UTC 清扫（设备审计记录 90 天、试用记录到期 180 天后转去重记录） |
 | CITATION / Zenodo | **0.16.0**，2026-12-02，record **24735712** | Concept DOI [10.5281/zenodo.20846053](https://doi.org/10.5281/zenodo.20846053)；本轮已将 `CITATION.cff` 校正到该 record |
 
