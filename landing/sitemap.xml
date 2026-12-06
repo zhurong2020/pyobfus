@@ -3,15 +3,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://zhurong2020.github.io/pyobfus/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurong2020.github.io/pyobfus/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurong2020.github.io/pyobfus/zh-cn/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhurong2020.github.io/pyobfus/"/>
+    <loc>https://pyobfus.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pyobfus.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pyobfus.dev/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pyobfus.dev/"/>
   </url>
   <url>
-    <loc>https://zhurong2020.github.io/pyobfus/zh-cn/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://zhurong2020.github.io/pyobfus/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://zhurong2020.github.io/pyobfus/zh-cn/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://zhurong2020.github.io/pyobfus/"/>
+    <loc>https://pyobfus.dev/zh-cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pyobfus.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://pyobfus.dev/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pyobfus.dev/"/>
   </url>
 </urlset>

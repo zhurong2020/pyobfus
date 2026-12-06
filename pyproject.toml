@@ -91,6 +91,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/zhurong2020/pyobfus"
+Product = "https://pyobfus.dev/"
 Documentation = "https://pyobfus.readthedocs.io/"
 Repository = "https://github.com/zhurong2020/pyobfus"
 "Source Code" = "https://github.com/zhurong2020/pyobfus"

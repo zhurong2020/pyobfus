@@ -103,7 +103,7 @@ pyobfus-trial start
 
 The five-day trial is an honor-system convenience control, not a security
 boundary. For current pricing, purchase details and payment methods, use the
-[product page](https://zhurong2020.github.io/pyobfus/#purchase-professional-edition).
+[product page](https://pyobfus.dev/#purchase-professional-edition).
 After purchase, follow the [license activation guide](LICENSE_ACTIVATION_GUIDE.md).
 
 ## Integrate with your workflow

@@ -119,7 +119,7 @@ Pro is USD 45 once, not a subscription. The five-day trial needs no card: `pyobf
 
 ## Sources of truth
 
-- Product: https://zhurong2020.github.io/pyobfus/
+- Product: https://pyobfus.dev/
 - Documentation: https://pyobfus.readthedocs.io/
 - Edition policy: https://pyobfus.readthedocs.io/en/latest/EDITION_BOUNDARY_POLICY/
 - Changelog: https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md
