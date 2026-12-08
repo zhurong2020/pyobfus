@@ -51,7 +51,8 @@ Added 2026-09-07. The PII scan had no token coverage, so a credential pasted
 into a file would have committed cleanly to this **public** repo.
 
 Recognised shapes (high-signal prefixes only): Open VSX (`ovsxat_`), PyPI,
-GitHub (`ghp_`/`github_pat_`), GitLab, npm, Anthropic, OpenAI, AWS
+GitHub PATs and GitHub App installation tokens in legacy and stateless
+formats, GitLab, npm, Anthropic, OpenAI, AWS
 (`AKIA…`), Slack, Google API keys, and PEM private-key headers.
 
 Deliberately **not** generic entropy matching. This repo ships a secret

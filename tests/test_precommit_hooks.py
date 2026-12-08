@@ -339,3 +339,17 @@ def test_maintainer_hook_clean_or_empty_index(maintainer_hook, files):
     result = run(files)
     assert result.returncode == 0
     assert result.stdout == result.stderr == ""
+
+
+def test_maintainer_blocks_stateless_github_app_token(maintainer_hook):
+    run, _ = maintainer_hook
+    token = "ghs_" + "12345_" + ".".join(["eyJ" + "A" * 20, "B" * 32, "C-_" * 12])
+
+    result = run({"notes.md": f"Authorization: Bearer {token}\n"})
+    assert result.returncode == 1
+    assert "credential material" in result.stderr
+    assert "notes.md:1" in result.stderr
+    assert token not in result.stdout + result.stderr
+
+    example = run({"notes.md": "The token format is ghs_APPID_JWT.\n"})
+    assert example.returncode == 0

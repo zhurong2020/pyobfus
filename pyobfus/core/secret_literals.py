@@ -16,6 +16,7 @@ _SHAPES = [
     ("Open VSX token", r"ovsx[a]t_"),
     ("PyPI token", r"pypi-[A]gEIcHlwaS5vcmc"),
     ("GitHub token", r"(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"),
+    ("GitHub token", r"ghs_[0-9]+_[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}"),
     ("GitLab token", r"glpat-[A-Za-z0-9_-]{15,}"),
     ("npm token", r"npm_[A-Za-z0-9]{30,}"),
     ("Anthropic API key", r"sk-ant-api[0-9]{2}-"),
