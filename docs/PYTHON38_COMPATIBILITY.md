@@ -1,4 +1,4 @@
-# Python 3.8 兼容性指南
+# Python 3.8 兼容性历史记录
 
 > ⚠️ **历史文档（2026-06-18 起）**：Python 3.8 已于 **0.5.0** 移除（EOL 2024-10，`requires-python>=3.9`）。本文记录的 astunparse/3.8 问题已不再适用，仅作历史归档保留。
 
@@ -11,7 +11,7 @@
 
 ## 背景
 
-pyobfus支持Python 3.8-3.14。Python 3.8与3.9+在AST API方面有重要差异：
+这些问题发生在 pyobfus 仍支持 Python 3.8 的时期。现行版本与平台支持见[支持矩阵](SUPPORT_MATRIX.md)。Python 3.8 和 3.9 的 AST API 存在以下差异。
 
 - **Python 3.9+**: 内置 `ast.unparse()` 函数
 - **Python 3.8**: 无 `ast.unparse()`，需要使用 `astunparse` 库

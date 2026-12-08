@@ -21,6 +21,11 @@ exclude_docs: |
   # Unimplemented proposal; reviewed in GitHub before product documentation.
   CROSSFILE_PARAMETER_RENAMING_DESIGN.md
   CROSSFILE_MODULE_ATTRIBUTE_DESIGN.md
+  # Dated design and operational records remain available from the maintainer index.
+  RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_*.md
+  RESOURCE_LEAK_CHECK_SCOPE_*.md
+  LOCAL_ASSET_AUDIT_*.md
+  legal/AFFILIATE_PROGRAM_TERMS_DRAFT.md
   # Maintainer working records, plans, research and release-process evidence
   # (2026-11-07). They stay public on GitHub for transparency but are not
   # product documentation, so they are kept off the site and its sitemap.
@@ -157,7 +162,6 @@ nav:
     - Nuitka / Cython: COMPILED_PACKAGING_COOKBOOK.md
     - Integration testing: INTEGRATION_TESTING.md
     - Remote-debug hardening (Python 3.14): REMOTE_DEBUG_HARDENING.md
-    - Python 3.8 compatibility (historical): PYTHON38_COMPATIBILITY.md
   - Verifying a build:
     - Generated name verification (after 0.7.0): NAME_VERIFICATION.md
     - Verifiable build report: VERIFIABLE_BUILD_REPORT.md
