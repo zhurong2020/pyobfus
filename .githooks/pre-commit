@@ -30,7 +30,7 @@ set -eu
 # entropy matching: this repo ships a secret *detector*, so broad heuristics
 # would fight its own source and fixtures. Verified 2026-09-07 against every
 # tracked file — zero pre-existing matches.
-SECRET_PATTERN='ovsxat_|pypi-AgEIcHlwaS5vcmc|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{15,}|npm_[A-Za-z0-9]{30,}|sk-ant-api[0-9]{2}-|sk-proj-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[0-9A-Za-z-]{10,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+SECRET_PATTERN='ovsxat_|pypi-AgEIcHlwaS5vcmc|gh[pousr]_[A-Za-z0-9]{20,}|ghs_[0-9]+_[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}|github_pat_[A-Za-z0-9_]{20,}|glpat-[A-Za-z0-9_-]{15,}|npm_[A-Za-z0-9]{30,}|sk-ant-api[0-9]{2}-|sk-proj-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[0-9A-Za-z-]{10,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
 
 # Only the files that enumerate the patterns themselves.
 SECRET_ALLOWLIST_RE='\.githooks/pre-commit|\.githooks/README\.md'

@@ -17,6 +17,7 @@ def shapes():
         "ovsx" + "at_" + tail,
         "pypi-" + "AgEIcHlwaS5vcmc" + tail,
         *["gh" + letter + "_" + tail for letter in "pousr"],
+        "ghs_" + "12345_" + ".".join(["eyJ" + tail, tail * 2, tail + "-_"]),
         "github_" + "pat_" + tail,
         "glpat-" + tail,
         "npm_" + tail,
