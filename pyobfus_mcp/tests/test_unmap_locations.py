@@ -9,6 +9,7 @@ import sys
 import pytest
 
 from pyobfus.core.mapping import ObfuscationMapping
+from pyobfus.core import mapping as mapping_module
 from pyobfus_mcp.tools import unmap_stack_trace
 
 
@@ -127,8 +128,11 @@ def test_select_mapping_with_mcp_project_scope(tmp_path, monkeypatch):
 
     selected = unmap_stack_trace(trace, mapping_dir="mappings")
     explicit = unmap_stack_trace(trace, "mappings/build.json")
-    assert selected == explicit
-    assert selected["unmapped_trace"].endswith("original\n")
+    assert explicit["unmapped_trace"].endswith("original\n")
+    if hasattr(mapping_module, "select_trace_mapping"):
+        assert selected == explicit
+    else:
+        assert selected["error_type"] == "CoreUpgradeRequired"
     assert unmap_stack_trace(trace, mapping_dir="..")["error_type"] == "PathScopeError"
     assert unmap_stack_trace(trace, "mappings/build.json", "mappings")["error_type"] == (
         "InvalidMappingSelection"
