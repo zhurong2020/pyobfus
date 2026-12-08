@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-12-06 会话收尾](docs/SESSION_CLOSEOUT_2026-12-06.md)；#271、#272 已合并（T6 关闭、Glama 0.16.1、敏感资产检查未发版），#273（产品站迁至 pyobfus.dev）待合并；路线 12-06 起改为自定优先级、约每月一个次版本，下一步改写 ROADMAP 并做 P1。
+最新接续见 [0.17.0 发版准备](docs/CORE_0_17_0_RELEASE_PREPARATION.md)。#273–#276 已合并，产品站已迁至 pyobfus.dev。P1 候选与验收见 [路线执行台账](docs/ROADMAP_EXECUTION_2026-11-16.md)。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
@@ -278,9 +278,8 @@ current planning and `docs/POST_V0.4_TODO.md` for historical patent/release cont
 
 - **Current work**: [execution tracker](docs/ROADMAP_EXECUTION_2026-11-16.md) →
   [TODO](docs/TODO.md) (next-work order) → [current plan](docs/CURRENT_PLAN_ZH.md)
-  (operational facts and open decisions). The latest [session closeout](docs/SESSION_CLOSEOUT_2026-12-03.md)
-  records the #269 merge, the restored natural backup and the asset-check design
-  review; the tracker owns subsequent progress.
+  (operational facts and open decisions). The [0.17.0 preparation record](docs/CORE_0_17_0_RELEASE_PREPARATION.md)
+  tracks candidate validation and publication.
 - **Architecture / repository ownership**: [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 - **Community / Pro product boundary**: [`docs/EDITION_BOUNDARY_POLICY.md`](docs/EDITION_BOUNDARY_POLICY.md).
 - **Active 6–12 month roadmap**: [`docs/ROADMAP.md`](docs/ROADMAP.md).

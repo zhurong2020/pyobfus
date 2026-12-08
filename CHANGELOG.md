@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] (pending release)
+
 ### Added
+
+- Restore a marked traceback with --mapping-dir DIR. Selection requires one
+  marker ID and one matching saved mapping in the specified directory. An
+  explicit --mapping FILE remains available.
+- The Core wheel has a maintained CPython 3.15t smoke on Linux and macOS for
+  Community build, execution and traceback restoration with the GIL disabled.
+  Cross-file L3 continues to reject free-threaded builds.
 
 - Community CLI and MCP delivery checks accept a private sensitive-assets manifest. Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
 

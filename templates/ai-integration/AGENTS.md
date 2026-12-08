@@ -63,6 +63,8 @@ none of above     -> --preset balanced
 
 ## Recognizing an obfuscated file (auto-unmap)
 
+For marked traces, Core 0.17.0 can select a mapping with --mapping-dir DIR. Supply an explicit mapping when the directory has zero or multiple matches. MCP 0.3.18 accepts mapping_dir inside its project root with Core 0.17.0.
+
 If a traceback points you into a file whose first line is:
 
 ```

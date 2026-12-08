@@ -6,6 +6,15 @@ The main `pyobfus` package changelog lives in the repo root at [CHANGELOG.md](..
 
 ## [Unreleased]
 
+## [0.3.18] (pending release)
+
+### Added
+
+- unmap_stack_trace accepts mapping_dir with Core 0.17.0 for marker-based
+  selection within the MCP project root. Existing mapping_path calls remain supported.
+- check_delivery accepts sensitive_assets_manifest with Core 0.17.0 for exact
+  byte matching of declared private assets.
+
 ## [0.3.17] - 2026-10-30
 
 ### Fixed

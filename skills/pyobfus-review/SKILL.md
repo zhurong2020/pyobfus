@@ -116,6 +116,8 @@ There is also a published GitHub Action that handles the exit-code trap
 correctly (findings and tool errors are separated, so `|| true` is not
 needed): `uses: zhurong2020/pyobfus-action@v1`.
 
+Core 0.17.0 uses --sensitive-assets-manifest for exact copies of declared assets. For debugging a marked traceback, its --mapping-dir option selects one saved mapping from a private directory by marker ID.
+
 ## Honest limits of a review
 
 - A clean `--check` does not promise the build will work. It means the known

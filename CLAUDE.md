@@ -1,6 +1,6 @@
 # pyobfus 开发约定
 
-最新接续：[2026-12-06 会话收尾](docs/SESSION_CLOSEOUT_2026-12-06.md)；#271、#272 已合并（T6 关闭、Glama 0.16.1、敏感资产检查未发版），#273（产品站迁至 pyobfus.dev）待合并；路线 12-06 起改为自定优先级、约每月一个次版本，下一步改写 ROADMAP 并做 P1。
+最新接续见 [0.17.0 发版准备](docs/CORE_0_17_0_RELEASE_PREPARATION.md)。#273–#276 已合并，产品站已迁至 pyobfus.dev。P1 候选与验收见 [路线执行台账](docs/ROADMAP_EXECUTION_2026-11-16.md)。
 
 
 Modern Python Code Obfuscator - 基于 AST 的 Python 代码混淆器。

@@ -509,7 +509,7 @@ def _echo_pro_import_hint() -> None:
     "unmap_mode",
     is_flag=True,
     help="Restore original names and statement locations when the mapping has line tables. Reads from "
-    "--trace FILE (or stdin) and applies --mapping FILE.",
+    "--trace FILE (or stdin) and applies --mapping FILE or --mapping-dir DIR.",
 )
 @click.option(
     "--trace",
@@ -529,6 +529,11 @@ def _echo_pro_import_hint() -> None:
     "mapping_path",
     type=click.Path(),
     help="Path to a mapping.json file produced by --save-mapping (used with --unmap).",
+)
+@click.option(
+    "--mapping-dir",
+    type=click.Path(),
+    help="Select a mapping by trace marker from JSON files directly in this directory (with --unmap).",
 )
 @click.option(
     "--init",
@@ -615,6 +620,7 @@ def main(
     trace_path: Optional[str],
     trace_encoding: str,
     mapping_path: Optional[str],
+    mapping_dir: Optional[str],
     init_mode: bool,
     incremental: bool,
 ) -> None:
@@ -635,6 +641,8 @@ def main(
       pyobfus --validate-config pyobfus.yaml
       pyobfus --verify-provenance-manifest provenance.json
     """
+    if mapping_dir is not None and not unmap_mode:
+        raise click.UsageError("--mapping-dir is only valid with --unmap.")
     if sensitive_assets_manifest is not None and check_delivery_path is None:
         raise click.UsageError("--sensitive-assets-manifest requires --check-delivery.")
     if check_delivery_path is not None:
@@ -720,6 +728,7 @@ def main(
             trace_path=trace_path or input_path,
             trace_encoding=trace_encoding,
             mapping_path=mapping_path,
+            mapping_dir=mapping_dir,
             json_output=json_output,
         )
         return
@@ -2863,6 +2872,7 @@ def _handle_unmap(
     mapping_path: Optional[str],
     json_output: bool = False,
     trace_encoding: str = "utf-8-sig",
+    mapping_dir: Optional[str] = None,
 ) -> None:
     """
     Restore identifiers and available statement locations in a stack trace / error log.
@@ -2871,21 +2881,25 @@ def _handle_unmap(
     produced by --save-mapping. Keeps traceback code excerpts and indicators
     unchanged; prints restored frame names/locations and other log names.
     """
-    from pyobfus.core.mapping import ObfuscationMapping
+    from pyobfus.core.mapping import ObfuscationMapping, select_trace_mapping
 
-    if not mapping_path:
-        click.echo("Error: --unmap requires --mapping PATH.", err=True)
+    if not mapping_path and not mapping_dir:
+        click.echo("Error: --unmap requires --mapping PATH or --mapping-dir DIR.", err=True)
         click.echo("Example: pyobfus --unmap --trace error.log --mapping mapping.json", err=True)
         sys.exit(2)
 
-    try:
-        mapping = ObfuscationMapping.load(Path(mapping_path))
-    except FileNotFoundError as e:
-        click.echo(f"Error: {e}", err=True)
+    if mapping_path and mapping_dir:
+        click.echo("Error: choose either --mapping or --mapping-dir.", err=True)
         sys.exit(2)
-    except (ValueError, json.JSONDecodeError) as e:  # noqa: F821 — json imported below
-        click.echo(f"Error: invalid mapping file: {e}", err=True)
-        sys.exit(2)
+    if mapping_path:
+        try:
+            mapping = ObfuscationMapping.load(Path(mapping_path))
+        except FileNotFoundError as e:
+            click.echo(f"Error: {e}", err=True)
+            sys.exit(2)
+        except ValueError as e:
+            click.echo(f"Error: invalid mapping file: {e}", err=True)
+            sys.exit(2)
 
     try:
         # Validate even when stdin is an already-decoded text-only stream.
@@ -2941,6 +2955,14 @@ def _handle_unmap(
     if not trace_text.strip():
         click.echo("Error: no trace input (empty file or stdin).", err=True)
         sys.exit(2)
+
+    if mapping_dir:
+        try:
+            selected_path, mapping = select_trace_mapping(Path(mapping_dir), trace_text)
+        except (ValueError, OSError) as e:
+            click.echo(f"Error: {e} Supply --mapping PATH to choose it explicitly.", err=True)
+            sys.exit(2)
+        mapping_path = str(selected_path)
 
     restored = mapping.unmap_trace(trace_text)
     rewritten = restored["unmapped_trace"]

@@ -50,6 +50,7 @@ from pyobfus.core.line_map import Location
 
 MAPPING_FORMAT_VERSION = 1
 INDEPENDENT_MAPPING_FORMAT_VERSION = 2
+TRACE_MARKER_ID = re.compile(r"^[ \t|]*# pyobfus:obfuscated id=(\S+)", re.MULTILINE)
 
 
 @dataclass
@@ -536,6 +537,31 @@ class ObfuscationMapping:
                 else len(self.global_map)
             ),
         }
+
+
+def select_trace_mapping(directory: Path, trace: str) -> Tuple[Path, ObfuscationMapping]:
+    """Select a unique saved mapping from a caller-supplied directory by trace marker."""
+    markers = {value.lower() for value in TRACE_MARKER_ID.findall(trace)}
+    if len(markers) != 1 or not re.fullmatch(r"[0-9a-f]{8}", next(iter(markers))):
+        raise ValueError("Automatic selection needs one valid pyobfus trace marker.")
+    marker = markers.pop()
+    match = None
+    for path in directory.iterdir():
+        if path.suffix.lower() != ".json" or path.is_symlink() or not path.is_file():
+            continue
+        try:
+            mapping = ObfuscationMapping.load(path)
+        except (OSError, ValueError, AttributeError, TypeError):
+            # A folder may also contain unrelated JSON and invalid mappings.
+            continue
+        if mapping.marker_id() != marker:
+            continue
+        if match is not None:
+            raise ValueError(f"Multiple mapping files match trace marker {marker}.")
+        match = path, mapping
+    if match is None:
+        raise ValueError(f"No mapping file matches trace marker {marker}.")
+    return match
 
 
 def _path_parts(path: str) -> List[str]:

@@ -2,12 +2,12 @@
 
 **2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T1–T5/T3b 已完成；当前状态以台账为准）。
 
-**当前入口**：[12-03 会话收尾](SESSION_CLOSEOUT_2026-12-03.md) → [12-02 发布后校准](SESSION_CLOSEOUT_2026-12-02.md) →
+**当前入口**：[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md) → [12-02 发布后校准](SESSION_CLOSEOUT_2026-12-02.md) →
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) → [当前计划](CURRENT_PLAN_ZH.md) →
 [产品／Agent／逆向研究](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
 更早的会话收尾与执行进度是当时快照，
 任务进度以台账为准。
-未来 6–12 个月的五类候选、需求门槛及停止条件见 [ROADMAP](ROADMAP.md)；
+未来 6–12 个月的五类候选、目标版本及验收条件见 [ROADMAP](ROADMAP.md)；
 实施、发布、Worker 部署和许可签发分别需要维护者批准。
 
 排期中的任务清单。**当前计划与状态仍以
@@ -28,16 +28,15 @@
   下游是否选择混淆自己的代码由其分发边界决定；公开第三方依赖不因被打包而自动成为
   pyobfus 的处理目标。
 
-## 当前执行顺序（2026-12-02 发布后）
+## 当前执行顺序
 
-T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-11-16.md)，不再列为未来任务。
-
-### 当前待办
-
-- [ ] **跟踪已发送邮件的回信**：每周检查 Gmail；实质性回复只在私有支持记录处理，公开记录只记匿名工程主题。不得主动发送第二封，除非另行确认。
-- [x] **Glama Build steps 升到 Core 0.16.0**：12-04 Auto-Release 的渠道 0.16.0 仍装 Core 0.15.0；12-06 维护者改为 `pyobfus-mcp==0.3.17 pyobfus==0.16.0` 并 Build & Release，渠道 0.16.1 测试成功、九工具发现通过。以后发 Core 后仍须手工改 Build steps（Auto-Release 不改依赖版本）。
-- [x] **完成 T6 到期观察**（12-06 补记，见 [观察表](CORE_012_POST_RELEASE_OBSERVATION.md)；Bing／可比模型记 unknown）：12-04 前后核对 Core 0.12.0 T+30d；按同一查询、地区、locale、引擎／模型和时间窗比较。GSC 当前仅 7 clicks / 48 impressions，不据小样本作增长、域名或营销投入决定；Bing 和可比模型数据缺失要标 unknown。
-- [x] **敏感资源／原始资产检查**：12-06 维护者接受设计（含 12-03 评审意见）并授权实现；`--sensitive-assets-manifest`（CLI＋MCP）已在实现 PR 中完成，合并与发版仍分别待批准。原记录：[范围评估](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)已准备。当前候选是用户 opt-in 的资产 SHA-256 精确匹配，仅覆盖现有有界扫描可见字节；12-03 已完成对照代码的评审（见设计文档「评审意见」）：方向可接受，建议兼容扩展不 bump version，须补空文件 hash 拒绝、与既有 findings 独立判定、MCP 同步三点。T3 只触发范围准备；实现仍需独立维护者批准。Python 3.9 和第二反编译工具是逆向研究的可选后续，不阻塞本项。
+- [ ] **0.17.0 / MCP 0.3.18**。验收最终提交的 21 格常规 CPython 矩阵、
+  Linux／macOS 3.15t wheel、CLI／MCP mapping 选择及资产检查，确认待发版版本和 Agent 文档。
+  正式发版后更新 Glama Build steps 并核查工具发现与 Zenodo。
+- [ ] **域名迁移复查**。线上 robots 与 sitemap 已部署，继续在 Search Console 确认抓取状态。
+- [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
+- [ ] **0.18.0**。先设计 Pro L3 类方法／嵌套函数，增加 Agent 工作流互通测试。
+- [ ] **0.19.0+**。Pro 资源密钥提供器与有限范围的 Nuitka 载荷检查。
 
 ### 其余接续队列
 
@@ -46,7 +45,7 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
 2. **T8 文档审计后续**：审计修复 #251/#253/#254 与 Action #5 已合并；本轮不代表全仓审计永久关闭。
    私有事实表与报告在主 checkout 的 `docs/internal/doc-audit-2026-11-16/`。
    - 个人标识在 git 历史中仍存在：当前文件已清理；是否删库重建（不可逆）由维护者决定，默认不动。
-3. **发布后观察 0.16.0**：搜集有归因的交付检查反馈；只有可复现缺陷或触发需求门槛后，才建立产品范围。无缺陷不发版。
+3. **发布后观察 0.16.0**：搜集有归因的交付检查反馈；用可归因反馈校正范围；按路线图推进次版本。
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
 
 同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
@@ -87,7 +86,7 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
 - 离线应用交付优先；不新增项目规模门槛；每轮先验证已有能力、修缺陷再扩面。
 - 工具型 Agent 还原实验自 **10-12 暂停**，不自动恢复；现有 key-exposure 证据足以支撑决策，
   不因「抗 AI」增加 Community AST 变换。已完成项见 [TODO 历史](TODO_HISTORY_2026-11-16.md)。
-- 资源 embed-data／vault 接应用 key provider、L3 方法／嵌套覆盖等待真实阻塞与 T4 门槛；
+- 资源 embed-data／vault 接应用 key provider 属 P3，L3 方法／嵌套覆盖属 P2；
   descriptor、classmethod/staticmethod、装饰器顺序、`super()`、闭包/nonlocal、继承/override、
   异常映射与覆盖跳过原因先定义；资源契约不直接照搬 L3 provider。
 - 跨文件 L3 继续拒绝 free-threaded；3.15t 必须用真实解释器，在 cryptography/cffi 导入后记录
@@ -96,7 +95,6 @@ T1–T5/T3b 的完成与未发布变更见[执行台账](ROADMAP_EXECUTION_2026-
   `CROSSFILE_PARAMETER_RENAMING_DESIGN.md` 的五步拆分与默认关闭不变。
 - **H B2/B3、复杂 import 环、`__init__` 带体类／执行默认参数**：等真实最小复现再定范围，
   保持保守拒绝与提示；canary 模块属性用例等 N-1 也支持后再加。
-- **mapping 自动选择**：等用户提出多版本调试需求；现有 marker id 与不匹配告警先用。
 - **剩余打包组合**：macOS、Python 3.15、整包 Cython、L3 冻结组合按真实交付目标逐项选择，
   不默认全做；Windows Nuitka 已有单格 partial，不再从零列待做；干净目标机与更广矩阵不作已验证。
   复杂私有下游 Y-1 仍需专项验证，基础 Windows 合同不能替代；只登记去标识工程证据。

@@ -750,3 +750,37 @@ def test_strict_cp1252_stdout_handles_unicode_without_traceback(tmp_path, monkey
         assert result.returncode == 2
         assert result.stdout == b""
         assert b"PYTHONIOENCODING=utf-8" in result.stderr
+
+
+def test_unmap_selects_mapping_by_marker(tmp_path: Path) -> None:
+    from pyobfus.core.mapping import ObfuscationMapping
+
+    mapping = ObfuscationMapping(global_map={"_a": ("app", "original")})
+    mapping.save(tmp_path / "selected.json")
+    ObfuscationMapping(global_map={"_b": ("other", "other")}).save(tmp_path / "other.json")
+    (tmp_path / "unrelated.json").write_text("[]", encoding="utf-8")
+    trace = f"# pyobfus:obfuscated id={mapping.marker_id()} mapping=../../other.json\n_a\n"
+    args = ["--unmap", "--trace", "-", "--mapping-dir", str(tmp_path), "--json"]
+
+    result = CliRunner().invoke(main, args, input=trace)
+    assert result.exit_code == 0, result.output
+    payload = json.loads(result.output)
+    assert payload["mapping"] == str(tmp_path / "selected.json")
+    assert payload["unmapped_trace"].endswith("original\n")
+
+    mapping.save(tmp_path / "duplicate.json")
+    result = CliRunner().invoke(main, args, input=trace)
+    assert result.exit_code == 2
+    assert "Multiple mapping files" in result.output
+
+    result = CliRunner().invoke(main, args, input="trace without a marker\n")
+    assert result.exit_code == 2
+    assert "one valid pyobfus trace marker" in result.output
+
+    result = CliRunner().invoke(main, args, input=trace + "# pyobfus:obfuscated id=ffffffff\n")
+    assert result.exit_code == 2
+    assert "one valid pyobfus trace marker" in result.output
+
+    result = CliRunner().invoke(main, args, input="# pyobfus:obfuscated id=ffffffff\n")
+    assert result.exit_code == 2
+    assert "No mapping file matches" in result.output
