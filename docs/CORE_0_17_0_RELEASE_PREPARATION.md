@@ -41,7 +41,7 @@ free-threaded preflight rejection.
 1. On the approved publication revision, record the actual release date in
    both changelogs and CITATION.cff, and update the README banners for a
    published release. Any final revision change requires CI on that revision.
-2. After published PyPI versions resolve, update the MCP registry metadata
+2. After published PyPI versions resolve, publish the prepared MCP registry metadata
    and Glama Build steps to install `pyobfus-mcp==0.3.18 pyobfus==0.17.0`.
    Run Build & Release in Glama, confirm both package versions and discover
    all nine tools.
