@@ -3,6 +3,41 @@
 从 TODO.md（源提交 `764ead1`）拆出的未完成动作；完成记录不替代发布、部署、签发等各自 gate。
 公开文件只保留工程动作；账号、支持与业务背景见私有记录。
 
+## 维护文档索引
+
+| 要查的内容 | 维护入口 |
+|---|---|
+| 下一项任务和执行顺序 | [TODO](TODO.md) |
+| 目标版本、优先级和验收条件 | [路线图](ROADMAP.md) |
+| 实现、合并、发布和复核证据 | [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) |
+| 已发布版本、部署状态和待决定事项 | [当前计划](CURRENT_PLAN_ZH.md) |
+| 发版候选证据、最终验证和渠道交接 | [0.17.0 发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)、[分发渠道](DISTRIBUTION_CHANNELS.md) |
+| 产品更新与兼容性 | [CHANGELOG](../CHANGELOG.md)、[支持矩阵](SUPPORT_MATRIX.md) |
+
+冷启动先读仓库根目录的 [AGENTS.md](../AGENTS.md)。如果本地有
+`docs/internal/SESSION_STATUS.txt`，再结合 `git status` 核对进行中的分支、PR 和验证状态。
+
+## 历史档案查阅
+
+- **旧工作约定与计划**见 [AGENTS 历史](AGENTS_MD_HISTORY.md)、
+  [Claude 交接历史](CLAUDE_MD_HISTORY.md)、[当前计划历史](CURRENT_PLAN_HISTORY_2026-11-16.md)、
+  [路线图历史](ROADMAP_HISTORY_2026-11-16.md)及 [TODO 历史](TODO_HISTORY_2026-11-16.md)。
+- **按日期找交接和执行证据**时，在 [docs 目录](https://github.com/zhurong2020/pyobfus/tree/main/docs)
+  查找 `SESSION_CLOSEOUT_*`、`SESSION_FUNCTIONAL_CLOSEOUT_*`、`EXECUTION_PROGRESS_*` 和
+  `COLD_START_PROMPT_*`。这些记录中的待办、版本和授权对应其记录日期。
+- **按版本找发版证据**时，在同一目录查找 `CORE_*_RELEASE_*`，或从
+  [GitHub Releases](https://github.com/zhurong2020/pyobfus/releases) 进入具体版本。
+  [Core 0.16.0 发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)
+  包含产物校验、CI、Zenodo 记录和交付边界。
+- **按专题找旧设计或审计**时，使用 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)
+  中的证据链接。供当前用户查用的方案和受支持的行为见
+  [文档站导航](https://pyobfus.readthedocs.io/)。
+
+优先按日期补充索引。历史文件的现有位置供文档、Issue、PR 和外部链接继续引用。
+以后确需移动时，先检查入链、文档导航和 `exclude_docs`，保留必要的旧路径入口，
+再运行 `scripts/check.sh`。MkDocs 排除规则只决定文档站是否发布页面。
+客户、付款、个人标识和其他私有运维资料存入 Git 未跟踪的维护记录。
+
 ## 外部账号与只读核验
 
 - [ ] Claude plugin：等待目录解除锁，解除后用付费账号在 <https://claude.ai/directory/manage> 重提；不反复提交、不换仓库／路径绕过、不必更新仓库+manifest 提交内容。支持详情见私有 `docs/internal/CLAUDE_PLUGIN_RESUBMISSION_2026-09-22.md`；可选致谢草稿仍待维护者决定。
@@ -21,6 +56,8 @@
 - [ ] **下一次自然购买核验**：下一笔真实购买时按「核验新发号流程」复核发号与 Customer 资料。
       过程与原因见私有 `docs/internal/billing/`。
 - 后续核验应只读比对许可记录与 Checkout Session；不符先排查，不在 Dashboard 手工重放事件。
+- Stripe webhook 签名密钥同时用于验签和许可派生。需要轮换时，先评估既有会话重试与发号
+  一致性，再安排迁移和验收。
 
 - [ ] **开启任何延迟到账付款方式前的检查**（规则，长期有效）：Worker 与 webhook 订阅已支持
       `checkout.session.async_payment_succeeded`，但开 ACH / SEPA / 银行转账等之前先确认 endpoint 仍订阅该事件，

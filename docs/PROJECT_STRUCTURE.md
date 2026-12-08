@@ -2,8 +2,9 @@
 
 This document is the durable map of pyobfus's source, distribution, and
 cross-repository boundaries. Current priorities belong in
-[`CURRENT_PLAN_ZH.md`](https://github.com/zhurong2020/pyobfus/blob/main/docs/CURRENT_PLAN_ZH.md); historical implementation detail
-belongs in dated design documents.
+[`CURRENT_PLAN_ZH.md`](https://github.com/zhurong2020/pyobfus/blob/main/docs/CURRENT_PLAN_ZH.md).
+The [maintainer documentation index](https://github.com/zhurong2020/pyobfus/blob/main/docs/MAINTAINER_ACTIONS.md)
+links to dated design, release, and handoff records.
 
 ## Name-verification ownership (since Core 0.7.1)
 
