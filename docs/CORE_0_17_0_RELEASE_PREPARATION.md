@@ -16,6 +16,20 @@ free-threaded preflight rejection.
 - Publication remains pending. Run the full matrix on the final publication
   commit after recording its release date.
 
+## Maintainer handoff
+
+- The documentation changes are in two reviewable pull requests. Review
+  [#279 for current entry points](https://github.com/zhurong2020/pyobfus/pull/279)
+  first, then [#280 for the history index and channel records](https://github.com/zhurong2020/pyobfus/pull/280).
+  Check each PR's current head and required checks before an approved merge.
+- The credential-screening follow-up landed in #278. Historical privacy
+  review remains a separate maintainer decision recorded locally. Dependency
+  PRs can continue through manual review under GitHub's default
+  `pull_request_target` policy.
+- Continue from the publication handoff below once the maintainer approves
+  release. The full candidate run predates the token-screening follow-up and
+  the final publication metadata.
+
 ## Validation
 
 - Run CI on the final revision, with all 21 standard interpreter and OS cells
@@ -53,7 +67,7 @@ free-threaded preflight rejection.
    both changelogs and CITATION.cff, and update the README banners for a
    published release. Any final revision change requires CI on that revision.
 2. After published PyPI versions resolve, publish the prepared MCP registry metadata
-   and Glama Build steps to install `pyobfus-mcp==0.3.18 pyobfus==0.17.0`.
+   and update Glama Build steps to install `pyobfus-mcp==0.3.18 pyobfus==0.17.0`.
    Run Build & Release in Glama, confirm both package versions and discover
    all nine tools.
 3. Check the public artifacts and attestations. Verify the Zenodo concept DOI
