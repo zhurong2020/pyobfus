@@ -1,7 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续见 [0.17.0 发版准备](docs/CORE_0_17_0_RELEASE_PREPARATION.md)。#273–#276 已合并，产品站已迁至 pyobfus.dev。P1 候选与验收见 [路线执行台账](docs/ROADMAP_EXECUTION_2026-11-16.md)。
-
+当前工作见 [TODO](docs/TODO.md)，候选验收见 [0.17.0 发版准备](docs/CORE_0_17_0_RELEASE_PREPARATION.md)。有本地接续记录时，冷启动先查看 `docs/internal/SESSION_STATUS.txt` 和 Git 状态。
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
 the pyobfus codebase. Tool-specific files defer here: `CLAUDE.md` imports this

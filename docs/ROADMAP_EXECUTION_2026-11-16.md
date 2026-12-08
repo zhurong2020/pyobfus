@@ -25,9 +25,9 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
 | T1 | ROADMAP 重定基线（五类 6–12 个月表，历史原样归档）；TODO 清除已完成层，维护者清单拆分 | 11-16 | ✅ 完成 | 链接全部可解析；版本正确；ROADMAP／TODO 行数明显下降；历史原样保存 | [#245](https://github.com/zhurong2020/pyobfus/pull/245) 已合并 `8969a05`：ROADMAP 734→约 140 行、TODO 702→191 行；历史逐字节保存（已 `cmp` 核对） |
 | T2 | 刷新 `COMPARISON.md` 快照（按 11-15 核对的版本／价格，补 PyLocket） | 11-16 | ✅ 完成 | 每条有官方链接与核对日期；对外发布前重查；不发版 | [#246](https://github.com/zhurong2020/pyobfus/pull/246) 已合并 `6a0aeef`：版本与价格 11-16 在线复核；PyLocket 许可失效表述按定价页与计费条款并列 |
 | T3 | 参考应用 PyInstaller onedir/onefile + Core 0.15.0 CArchive 交付检查；修 Windows workflow 旧 v4.6.2 注释 | 11-23～29 | ✅ 完成 | 顶层成员实际被检查；PYZ 明确 uninspected；不得出现假 clean；发现缺陷才改产品代码 | [#244](https://github.com/zhurong2020/pyobfus/pull/244) 已合并 `4c00a7c`，CI 42 项通过（packaging lane 用 PyInstaller 6.22.3）：onefile 29/21/8 → warn；三种植入均 fail／exit 1；traceback 4 帧全还原；本地复跑 9 passed／3 skipped |
-| T3b | 目录扫描对 onedir 内的冻结可执行文件执行 CArchive 检查（T3 发现） | 11-16 | ✅ 完成（未发版） | 目录扫描与单文件路径给出相同的逐文件检查结果；沿用现有边界；unknown 仍为 unknown；不执行载荷 | [#247](https://github.com/zhurong2020/pyobfus/pull/247) 已合并 `397584b`：参考应用 onedir 目录检查 inspected=1；另修可执行成员「输出与输入一致不算泄漏」误报；Windows CRLF 测试问题已修 |
+| T3b | 目录扫描对 onedir 内的冻结可执行文件执行 CArchive 检查（T3 发现） | 11-16 | ✅ 完成（随 Core 0.16.0 发布） | 目录扫描与单文件路径给出相同的逐文件检查结果；沿用现有边界；unknown 仍为 unknown；不执行载荷 | [#247](https://github.com/zhurong2020/pyobfus/pull/247) 已合并 `397584b`：参考应用 onedir 目录检查 inspected=1；另修可执行成员「输出与输入一致不算泄漏」误报；Windows CRLF 测试问题已修 |
 | T4 | 需求入口：交付受阻／冻结格式 issue 模板、参考应用反馈入口、3 个指标与 P1/P2 触发门槛 | 11-16 | ✅ 完成 | 门槛写入 ROADMAP 表 | [#245](https://github.com/zhurong2020/pyobfus/pull/245) 已合并：issue 模板、`delivery-blocker` 标签已建、门槛与 90 天停止规则 |
-| T5 | Pro 阶段 C：补 L3 冻结交付验证（改用纯本地试用，未签发许可） | 11-16 | ✅ 完成（未发版） | 不碰真实密钥；隔离 HOME；缺失／错误密钥失败关闭 | [#248](https://github.com/zhurong2020/pyobfus/pull/248) 已合并 `39503ac`：onefile／onedir 通过；发现并修复冻结目录误报 `l3_build_mismatch` → medium `l3_unverified_frozen`；packaging lane 改为普通安装 runtime |
+| T5 | Pro 阶段 C：补 L3 冻结交付验证（改用纯本地试用，未签发许可） | 11-16 | ✅ 完成（随 Core 0.16.0 发布） | 不碰真实密钥；隔离 HOME；缺失／错误密钥失败关闭 | [#248](https://github.com/zhurong2020/pyobfus/pull/248) 已合并 `39503ac`：onefile／onedir 通过；发现并修复冻结目录误报 `l3_build_mismatch` → medium `l3_unverified_frozen`；packaging lane 改为普通安装 runtime |
 | T6 | 12 月第一周搜索／AI 可见性；约 12-04 Core 0.12.0 T+30d（之后逐版本观察并入周检） | 12-01～05 | 完成（含 unknown） | 不将检索命中当 AI 推荐率，不提前完成 12-04 观察 | 12-01 Web 检索／公开页面已留证；T+30d 于 12-06 补记（[观察表](CORE_012_POST_RELEASE_OBSERVATION.md)）；Bing 与可比模型测量记 unknown，转入周检 |
 | T7 | 以“自管、可验证交付”整理 Pro 购买路径 | 11-16 | ✅ 完成 | 每条主张有可复现证据；不改价格／条款；落地页合并即上线，合并前维护者审最终文案 | [#250](https://github.com/zhurong2020/pyobfus/pull/250) 已合并 `b250c1e`：维护者审定文案（更积极、四类能力全站统一、入口句精简）；中英文落地页线上已核 |
 | T8 | pyobfus 及相关项目文档审计（多个版本后的一致性复核） | 11-16 | ✅ 完成（#252 于 12-02 合并；通知已发送） | 见下方 T8 方案 | 约 96 条发现；修复：#251 隐私、#253 用户文档、#254 内部入口、Action #5、workspace-meta `0346b80`；后续回信按维护者清单跟踪 |
@@ -196,3 +196,7 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 [Pages 部署](https://github.com/zhurong2020/pyobfus/actions/runs/48003954323)
 已发布新域名 robots 与 sitemap，IndexNow 返回 202。GSC 抓取状态待复查。
 P1 验收与后续版本顺序见 [TODO](TODO.md) 和 [路线图](ROADMAP.md)。
+
+12-08 发版准备：#277 合入 P1 候选，#278 合入无状态 GitHub App token 检测。
+候选与主分支 CI 的证据见 [0.17.0 发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)。
+正式发布待维护者批准，最终发版提交须跑完整矩阵。

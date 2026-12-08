@@ -34,7 +34,7 @@ Community; stronger protection and distribution control belong in Pro.
 - The same [release](CORE_0_15_0_RELEASE_2026-11-15.md) pre-distributed standby
   issuer public key `ci-2026-11b`; the Worker still signs with `ci-2026-11`.
 
-## Done in the 2026-11-16 cycle (unreleased unless noted)
+## Done in the 2026-11-16 cycle
 
 - Directory `--check-delivery` scans now inspect PyInstaller executables inside
   an onedir output (T3b, #247), with the reference app covering PyInstaller
@@ -73,8 +73,8 @@ scheduled item.
 | Item | Edition (Community/Pro) | Trigger / evidence needed | Acceptance | Stop condition | Status |
 |---|---|---|---|---|---|
 | Reference app PyInstaller onedir/onefile (T3) | Community | Reuse public app with Core 0.16.0; fixed tool versions and artifact hashes | Run after hiding source; restore traceback; inspect bounded CArchive top-level members, explicitly leave PYZ uninspected; no false clean | Baseline/toolchain failure or sensitive artifact; code changes only for a demonstrated defect; no automatic matrix expansion | Done 2026-11-16: PR #244 merged (`4c00a7c`); 0.16.0 extends bounded directory scan |
-| Pro stage C frozen delivery (T5) | Pro | Isolated local trial (no licence issued) | Same app L3: correct key matches baseline, missing/wrong key fail closed, truthful coverage and mapped traces; isolate HOME/state | Real keys/state required or unsafe artifacts | Done 2026-11-16: PR #248 merged (`39503ac`), Linux local trial; unreleased fix for frozen L3 directory checks |
-| Directory scan applies the CArchive check to executables inside an onedir output | Community | T3 evidence (2026-11-16): scanning the onedir directory reports the bootloader as `found=1, inspected=0`, while checking the executable directly inspects its CArchive | Directory scan reports the same per-executable inspection as the single-file path; bounded by the existing limits; unknown stays unknown | No safe reuse of the existing bounded reader | Done 2026-11-16: PR #247 merged (`397584b`); unreleased |
+| Pro stage C frozen delivery (T5) | Pro | Isolated local trial (no licence issued) | Same app L3: correct key matches baseline, missing/wrong key fail closed, truthful coverage and mapped traces; isolate HOME/state | Real keys/state required or unsafe artifacts | Done 2026-11-16: PR #248 merged (`39503ac`), Linux local trial; frozen L3 directory change shipped in Core 0.16.0 |
+| Directory scan applies the CArchive check to executables inside an onedir output | Community | T3 evidence (2026-11-16): scanning the onedir directory reports the bootloader as `found=1, inspected=0`, while checking the executable directly inspects its CArchive | Directory scan reports the same per-executable inspection as the single-file path; bounded by the existing limits; unknown stays unknown | No safe reuse of the existing bounded reader | Done 2026-11-16: PR #247 merged (`397584b`); shipped in Core 0.16.0 |
 | Second frozen format / Nuitka payload parsing | Community | Limit scope to a documented format | Documented format, bounded non-executing inspection; checked/unknown/tool-missing/truncated distinguished | No demand, no safe parser, exceeded limits; never call uninspected payload clean | P3 / 0.19.0+ |
 
 ### Protection
@@ -97,7 +97,7 @@ scheduled item.
 |---|---|---|---|---|---|
 | COMPARISON refresh (T2) | Community / Pro | 11-15 review; recheck changeable facts before publication | Dated official version/price sources, PyLocket coverage and honest strengths/limits under the comparison policy | Unverifiable claim; no Core release for docs | Merged 2026-11-16 via #246 (`6a0aeef`); key facts rechecked that day |
 | Delivery feedback intake (T4) | Community / Pro | [Delivery-blocker/frozen-format issue template](../.github/ISSUE_TEMPLATE/delivery_blocker.md) and reference-app feedback | Use reproducible cases and support evidence to refine scope | Feedback cannot replace compatibility or acceptance checks | Review weekly |
-| Search / AI visibility (T6) | Community / Pro | Complete the 12-04 Core 0.12.0 T+30d observation; compare like-for-like query, locale, engine/model and time windows | Keep search impressions, referrals and AI answer citations separate; note sample size and collection method | Missing data stays unknown; release spikes are not growth; no channel spend/domain decision from tiny samples | Closed 2026-12-06; Bing and comparable model observations are unknown |
+| Search / AI visibility (T6) | Community / Pro | Core 0.12.0 T+30d observation; compare equivalent queries, locales, engines/models and time windows | Keep search impressions, referrals and AI answer citations separate; note sample size and collection method | Missing data stays unknown; release spikes are not growth; no channel spend/domain decision from tiny samples | Closed 2026-12-06; Bing and comparable model observations are unknown |
 | Pro purchase path (T7) | Pro | Explain self-managed, verifiable delivery using reference-app evidence | Buyer can understand protection, private debugging, key ownership and delivery-check limits | Unsupported protection claims or hosted commerce expansion | Done 2026-11-16: #250 merged (`b250c1e`); landing page verified live |
 | Own domain for the product site | Community / Pro | pyobfus.dev on GitHub Pages | HTTPS, old path redirects, robots, new-domain sitemap and IndexNow | Track search indexing in Search Console | P1; Pages deployed 2026-12-08 |
 
