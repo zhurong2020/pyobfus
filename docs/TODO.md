@@ -2,11 +2,9 @@
 
 **2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T1–T5/T3b 已完成；当前状态以台账为准）。
 
-**当前入口**：[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md) → [12-02 发布后校准](SESSION_CLOSEOUT_2026-12-02.md) →
-[路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) → [当前计划](CURRENT_PLAN_ZH.md) →
-[产品／Agent／逆向研究](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
-更早的会话收尾与执行进度是当时快照，
-任务进度以台账为准。
+**当前入口**：[0.17.0 发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)、
+[路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)和 [当前计划](CURRENT_PLAN_ZH.md)。
+旧会话、发布记录和设计草案见[维护文档索引](MAINTAINER_ACTIONS.md#维护文档索引)。
 未来 6–12 个月的五类候选、目标版本及验收条件见 [ROADMAP](ROADMAP.md)；
 实施、发布、Worker 部署和许可签发分别需要维护者批准。
 
@@ -14,7 +12,7 @@
 [`CURRENT_PLAN_ZH.md`](CURRENT_PLAN_ZH.md) 为准**；本文件只回答「接下来按什么
 顺序做」，不记录已完成历史。
 
-当前版本：Core 0.16.0 / MCP 0.3.17 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
+当前公开版本为 Core 0.16.0 / MCP 0.3.17 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
 最新发布证据见 [Core 0.16.0 核验](CORE_0_16_0_RELEASE_2026-12-02.md)。
 
 ## 状态口径
