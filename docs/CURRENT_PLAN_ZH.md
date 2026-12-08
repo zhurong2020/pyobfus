@@ -1,14 +1,12 @@
 # pyobfus 当前计划
 
-最新接续：[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)及[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。Core 0.16.0 已发布。12-03 自然备份已恢复，T6 于 12-06 结项。
-
+最新接续见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)与[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。公开 Core 为 0.16.0，0.17.0 候选及凭据检测修复已合入。12-03 自然备份恢复，T6 于 12-06 结项。
 
 **当前状态（2026-12-08）**：Core 0.16.0 已发布；本文件保留运维事实、开放决定与规则；
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
 [ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
-最新[会话收尾](SESSION_CLOSEOUT_2026-12-06.md)记录本次状态；[运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)
-是当天早段快照。路线进度以台账为准，不能据旧交接重开已完成任务。
+[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)与[11-16 运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)保留各自日期的状态快照。
 
 历史逐字节迁至 [CURRENT_PLAN_HISTORY_2026-11-16.md](CURRENT_PLAN_HISTORY_2026-11-16.md)；其中的旧版本、待办和授权不作为当前指令。
 

@@ -5,6 +5,17 @@ inspection, marker-based mapping selection and the CPython 3.15t Community
 wheel compatibility lane on Linux and macOS. Cross-file L3 retains its
 free-threaded preflight rejection.
 
+## Candidate evidence
+
+- The [full P1 candidate CI](https://github.com/zhurong2020/pyobfus/actions/runs/48005633802)
+  passed 49 jobs, including 21 standard interpreter and OS cells and both
+  3.15t wheel jobs. The candidate tree merged in #277.
+- The stateless GitHub App token detection follow-up in #278 merged as
+  91508a4. Its [main CI](https://github.com/zhurong2020/pyobfus/actions/runs/48013595923)
+  passed 41 jobs. Packaging, CodeQL and Dogfood also passed.
+- Publication remains pending. Run the full matrix on the final publication
+  commit after recording its release date.
+
 ## Validation
 
 - Run CI on the final revision, with all 21 standard interpreter and OS cells
