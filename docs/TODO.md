@@ -28,9 +28,10 @@
 
 ## 当前执行顺序
 
-- [ ] **0.17.0 / MCP 0.3.18**。验收最终提交的 21 格常规 CPython 矩阵、
-  Linux／macOS 3.15t wheel、CLI／MCP mapping 选择及资产检查，确认待发版版本和 Agent 文档。
-  正式发版后更新 Glama Build steps 并核查工具发现与 Zenodo。
+- [ ] **0.17.0 / MCP 0.3.18（暂缓，发布日期待定）**。恢复时确认维护者批准和实际日期，
+  更新双语 README、两个 CHANGELOG 和 CITATION。对最终提交跑 21 格常规 CPython 矩阵、
+  Linux／macOS 3.15t wheel、打包及 MCP 兼容性检查。正式发布后验收 PyPI 产物和证明，
+  同步 MCP Registry、Glama 并核对 Zenodo。候选证据及顺序见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)。
 - [ ] **域名迁移复查**。线上 robots 与 sitemap 已部署，继续在 Search Console 确认抓取状态。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
 - [ ] **0.18.0**。先设计 Pro L3 类方法／嵌套函数，增加 Agent 工作流互通测试。
@@ -42,9 +43,11 @@
    不重开首次 Cron 验收。政策通知当天不与其他客户邮件同日发送。
 2. **T8 文档审计后续**：审计修复 #251/#253/#254 与 Action #5 已合并；本轮不代表全仓审计永久关闭。
    私有事实表与报告在主 checkout 的 `docs/internal/doc-audit-2026-11-16/`。
+   - 在例行巡检和发版前检查公开仓库、文档站和分发包的公开边界；具体证据记入私有审计记录。
    - 个人标识在 git 历史中仍存在：当前文件已清理；是否删库重建（不可逆）由维护者决定，默认不动。
 3. **发布后观察 0.16.0**：搜集有归因的交付检查反馈；用可归因反馈校正范围；按路线图推进次版本。
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
+5. **Dependabot PR**：人工审查并合并通过必需检查的更新。自动合并工作流的启动限制见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md#maintainer-handoff)。
 
 同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
 周期巡检持续进行；不重复已完成的升级通知，后续支持仅记私有记录。
