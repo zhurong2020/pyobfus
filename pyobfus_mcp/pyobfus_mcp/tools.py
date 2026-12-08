@@ -554,7 +554,9 @@ def generate_pyobfus_config(
 
 
 @secure_tool(redact_params={"trace"})
-def unmap_stack_trace(trace: str, mapping_path: str) -> Dict[str, Any]:
+def unmap_stack_trace(
+    trace: str, mapping_path: Optional[str] = None, mapping_dir: Optional[str] = None
+) -> Dict[str, Any]:
     """Restore names and available statement locations using a mapping.json.
 
     Wraps `pyobfus --unmap`. Accepts the trace as a literal string (most
@@ -570,18 +572,28 @@ def unmap_stack_trace(trace: str, mapping_path: str) -> Dict[str, Any]:
         trace: Obfuscated stack trace or error log as plain text.
         mapping_path: Filesystem path to a mapping.json produced by
             `pyobfus ... --save-mapping PATH`.
+        mapping_dir: Directory of saved mappings to search by the trace marker.
+            Supply exactly one of mapping_path and mapping_dir.
 
     Returns:
         Dict with keys: status, original_trace, unmapped_trace,
         unmatched_names, mapping_stats, frames, line_map, ai_hint.
     """
+    location = mapping_path or mapping_dir
+    if not location or (mapping_path and mapping_dir):
+        return _error(
+            "InvalidMappingSelection",
+            "Supply exactly one of mapping_path and mapping_dir.",
+            "Use mapping_path for a known mapping, or mapping_dir with a marked trace.",
+        )
+
     try:
         from pyobfus.core.mapping import ObfuscationMapping
     except ImportError as e:
         return _error("PyobfusNotInstalled", str(e), "pip install pyobfus")
 
     try:
-        mp = validate_path(mapping_path, must_exist=True)
+        mp = validate_path(location, must_exist=True)
     except PathScopeError as e:
         return _error(
             "PathScopeError",
@@ -595,10 +607,27 @@ def unmap_stack_trace(trace: str, mapping_path: str) -> Dict[str, Any]:
             "Generate one with: pyobfus src/ -o dist/ --save-mapping mapping.json",
         )
 
+    if mapping_dir:
+        try:
+            from pyobfus.core.mapping import select_trace_mapping
+        except ImportError:
+            return _error(
+                "CoreUpgradeRequired",
+                "Automatic mapping selection requires pyobfus >= 0.17.0.",
+                "Upgrade Core or supply an explicit mapping_path.",
+            )
+
     try:
-        mapping = ObfuscationMapping.load(mp)
+        if mapping_dir:
+            _, mapping = select_trace_mapping(mp, trace)
+        else:
+            mapping = ObfuscationMapping.load(mp)
     except (ValueError, OSError) as e:
-        return _error("InvalidMapping", str(e), "Regenerate the mapping file.")
+        return _error(
+            "InvalidMapping",
+            str(e),
+            "Supply an explicit mapping_path." if mapping_dir else "Regenerate the mapping file.",
+        )
 
     # New Core owns frame presentation; older supported Core keeps name-only behavior.
     restorer = getattr(mapping, "unmap_trace", None)

@@ -12,7 +12,7 @@ pyobfus 的普通 `.py` 文件。它不仅转换源码，还提供构建前检�
 
 Community 版本采用 Apache-2.0，不限制文件数和代码行数，也不需要试用。Professional 版本的部分机制已提交专利申请（CN 202610712171X，尚未授权）。
 
-> **v0.16.0 新增**：目录交付检查可检查顶层 PyInstaller 可执行文件，并按可执行文件及成员路径定位发现项。无法验证的冻结 L3 交付会给出警告。
+> **v0.17.0 待发布**。交付检查可识别登记资产的精确副本，按 traceback 标记自动选择私有 mapping，并支持在 Linux 和 macOS 的自由线程 Python 3.15 上使用 Community 构建和调试流程。
 
 > 历史版本更新见[变更日志](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md)。
 

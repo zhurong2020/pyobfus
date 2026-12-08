@@ -28,7 +28,7 @@ your application checks on the output, and restore a traceback. The
 record maintained compatibility and tested limits. Start custom integration
 with configuration or a thin wrapper when these interfaces fit your task.
 
-> **What's new in v0.16.0:** Directory delivery checks inspect top-level PyInstaller executables and identify embedded findings by executable and member path. Frozen L3 deliveries that cannot be verified produce a warning.
+> **Coming in v0.17.0:** Detect exact copies of declared assets in a delivery, select a private mapping by traceback marker, and use the Community build and debugging workflow on free-threaded Python 3.15 on Linux and macOS.
 >
 > Earlier releases: see the [changelog](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md).
 

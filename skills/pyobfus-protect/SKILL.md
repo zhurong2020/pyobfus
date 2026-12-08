@@ -135,6 +135,8 @@ marker as proof of origin — both are plain comments anyone can edit.
 When the user pastes an obfuscated stack trace, reverse the identifiers with
 the saved mapping:
 
+For marked traces, Core 0.17.0 can select a mapping with --mapping-dir DIR. Supply an explicit mapping when the directory has zero or multiple matches. MCP 0.3.18 accepts mapping_dir inside its project root with Core 0.17.0.
+
 - MCP: `unmap_stack_trace(trace="<pasted trace>", mapping_path="dist.mapping.json")`
 - CLI: `pyobfus --unmap --trace error.log --mapping dist.mapping.json --json`
 

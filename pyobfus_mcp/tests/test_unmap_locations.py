@@ -116,3 +116,20 @@ def test_foreign_root_cli_mcp_parity(tmp_path, user_frames):
     if user_frames == 1:
         assert actual["unmapped_trace"] == trace
         assert "Cannot determine the deployment root" in actual["ai_hint"]
+
+
+def test_select_mapping_with_mcp_project_scope(tmp_path, monkeypatch):
+    monkeypatch.setenv("PYOBFUS_MCP_PROJECT_ROOT", str(tmp_path))
+    mappings = tmp_path / "mappings"
+    mapping = ObfuscationMapping(global_map={"_a": ("app", "original")})
+    mapping.save(mappings / "build.json")
+    trace = f"# pyobfus:obfuscated id={mapping.marker_id()}\n_a\n"
+
+    selected = unmap_stack_trace(trace, mapping_dir="mappings")
+    explicit = unmap_stack_trace(trace, "mappings/build.json")
+    assert selected == explicit
+    assert selected["unmapped_trace"].endswith("original\n")
+    assert unmap_stack_trace(trace, mapping_dir="..")["error_type"] == "PathScopeError"
+    assert unmap_stack_trace(trace, "mappings/build.json", "mappings")["error_type"] == (
+        "InvalidMappingSelection"
+    )

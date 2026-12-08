@@ -1,5 +1,5 @@
 {
-  "digest": "2846fffe2858dc2bcc6073d3f8578009426136739a2817c8fd28f3b0a97c32da",
+  "digest": "cdfa359f5b4091ce8cf43b652971caa72d601a3967e88ab2f6798558757f738a",
   "tools": [
     {
       "description": "Check an output directory or .whl right before shipping: fails on a pyobfus mapping file, a private key or an original source file inside it, and warns about Python files the build did not produce or Pro options the build skipped. Pass the build's --build-report and --provenance-manifest JSON for build checks. Pass sensitive_assets_manifest to flag exact copies of declared private assets. Opaque payloads remain unknown. Read-only: files are hashed, never imported or executed, and contents are not returned.",
@@ -266,12 +266,32 @@
       "name": "start_pro_trial"
     },
     {
-      "description": "Reverse obfuscated identifiers in a stack trace using a pyobfus mapping.json. Accepts the trace as plain text and the path to a mapping file produced by --save-mapping.",
+      "description": "Reverse obfuscated identifiers in a stack trace using a pyobfus mapping.json. Accepts the trace as plain text and the path to a mapping file produced by --save-mapping, or a directory of such files to search by trace marker.",
       "input_schema": {
         "properties": {
+          "mapping_dir": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Mapping Dir"
+          },
           "mapping_path": {
-            "title": "Mapping Path",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Mapping Path"
           },
           "trace": {
             "title": "Trace",
@@ -279,8 +299,7 @@
           }
         },
         "required": [
-          "trace",
-          "mapping_path"
+          "trace"
         ],
         "title": "_unmapArguments",
         "type": "object"

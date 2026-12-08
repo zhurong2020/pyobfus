@@ -207,6 +207,13 @@ pyobfus --unmap --trace error.log --mapping mapping.json --json
 pyobfus --unmap --trace error.log --mapping mapping.json --trace-encoding cp1252   # non-UTF-8 logs
 ```
 
+Core 0.17.0 adds --unmap --trace error.log --mapping-dir private-mappings/ for
+a trace that includes a pyobfus trace marker. Search is limited to JSON files
+directly in that directory. A missing or ambiguous match requires an explicit
+--mapping PATH. The marker is a lookup hint, never proof of origin. MCP 0.3.18
+accepts mapping_dir alongside trace as an alternative to mapping_path, with
+Core 0.17.0 and a directory inside the MCP project root.
+
 JSON schema:
 
 ```json
@@ -234,7 +241,7 @@ pyobfus --check-delivery dist/ --build-report report.json --provenance-manifest 
 pyobfus --check-delivery my_app-1.0-py3-none-any.whl --json
 ```
 
-Use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
+Starting with Core 0.17.0, use `--check-delivery dist/ --sensitive-assets-manifest private-assets.json` to flag exact byte copies of declared assets. Keep the manifest private and outside the release tree. Low-entropy files can be guessed from their hashes. Opaque payloads remain unknown. Use gitleaks or TruffleHog for credentials.
 
 Create the manifest with the following structure, replacing the placeholder with the 64 lowercase hex digits for your file.
 
@@ -383,7 +390,7 @@ Tools exposed:
 |---|---|---|
 | `check_obfuscation_risks` | `(path: str, verify_dependencies_online: bool = False, use_project_config: bool = True)` | Config-aware pre-flight scan; opt-in dependency-hallucination advisory |
 | `generate_pyobfus_config` | `(path: str, preset_override?: str, write: bool = False)` | Init project (returns yaml text; writes only when `write=true`) |
-| `unmap_stack_trace` | `(trace: str, mapping_path: str)` | Reverse obfuscated names |
+| `unmap_stack_trace` | `(trace: str, mapping_path?: str, mapping_dir?: str)` | Reverse obfuscated names |
 | `list_presets` | `()` | List every preset, grouped by tier |
 | `explain_preset` | `(name: str)` | Describe a preset's effects vs. balanced |
 | `protect_project` | `(path: str, output_dir="dist", preset?: str, verify=True, verify_cmd?: str, save_mapping=True, trace_marker=True, timeout=120)` | Obfuscate + verify end-to-end in one call |
@@ -434,7 +441,7 @@ an `exit_code` field. Read the process exit code as well as each mode's JSON.
 
 ## Versioning
 
-Current releases: Core 0.15.0, MCP 0.3.17 (nine tools; Python MCP SDK 1.27+
+Public releases: Core 0.16.0, MCP 0.3.17 (nine tools; Python MCP SDK 1.27+
 and 2.x below 3.0), runtime 0.1.1 (the builder's minimum declared runtime).
 Packages are versioned independently. Minimum Core versions for features an
 agent may rely on: 0.7.1 `--verify-names` and `--check-delivery`; 0.8.0

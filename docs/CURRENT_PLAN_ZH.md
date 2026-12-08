@@ -1,13 +1,13 @@
 # pyobfus 当前计划
 
-最新接续：[2026-12-02 发布后校准](SESSION_CLOSEOUT_2026-12-02.md)；Core 0.16.0 已发布；#252 已合并，生效日 2027-01-01，维护者已手工发送通知；后续跟踪回信。自然 Google Drive 备份的 12-02 运行失败，须观察下次自然运行；T6 与产品／Agent／逆向研究见[路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)。
+最新接续：[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)及[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。Core 0.16.0 已发布。12-03 自然备份已恢复，T6 于 12-06 结项。
 
 
-**当前状态（2026-12-02）**：Core 0.16.0 已发布；本文件保留运维事实、开放决定与规则；
+**当前状态（2026-12-08）**：Core 0.16.0 已发布；本文件保留运维事实、开放决定与规则；
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
 [ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
-最新[会话收尾](SESSION_CLOSEOUT_2026-12-02.md)记录本次状态；[运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)
+最新[会话收尾](SESSION_CLOSEOUT_2026-12-06.md)记录本次状态；[运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)
 是当天早段快照。路线进度以台账为准，不能据旧交接重开已完成任务。
 
 历史逐字节迁至 [CURRENT_PLAN_HISTORY_2026-11-16.md](CURRENT_PLAN_HISTORY_2026-11-16.md)；其中的旧版本、待办和授权不作为当前指令。
@@ -58,12 +58,9 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
   #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
   回信跟踪、自然备份观察和 T6 到期复核。产品／Agent／逆向校准见
   [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
-  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。下一候选为[敏感资源泄漏范围](RESOURCE_LEAK_CHECK_SCOPE_2026-12-02.md)与[实现设计草案](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)，12-06 维护者接受设计并授权实现，实现 PR 待审核合并；发版另需批准。
+  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。敏感资产检查已由 #272 合入，计划随 Core 0.17.0 / MCP 0.3.18 发布；P1 同批包含 CPython 3.15t Community 构建与调试和按标记选择 mapping。产品站已迁至 pyobfus.dev。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
-- 同时只推进一个产品项；无复现缺陷或需求触发不发版。
-  资源 key provider、L3 方法／嵌套、3.15t、Nuitka 载荷解析与第二冻结格式仍按
-  [需求门槛](ROADMAP.md#demand-triggers)触发；参数改名、复杂 import／H B2/B3、mapping 自动选择、
-  私有下游 Y-1 与更广打包组合按 [增强路线 gate](TODO.md#增强路线复核2026-10-12--实施前-gate)另定范围。
+- 按 [P1–P3 优先级](ROADMAP.md#priorities-and-target-versions)推进，约每月一个次版本。参数改名、复杂 import／H B2/B3、私有下游 Y-1 和更广打包组合另定范围。
 - **F2 工作站／离线迁移**的兼容与验收仍待决定，必须保留终身授权；CI 首阶段已发布，不能重列待实现。
   **F3 AES-256-GCM** 需新格式与兼容测试，另立范围；**Pro/runtime 专利条款**仍待专业审阅。
   计划内签发 key 切换须信任版本发布满 **180 天**（最早约 **2027-05-14**），且提前

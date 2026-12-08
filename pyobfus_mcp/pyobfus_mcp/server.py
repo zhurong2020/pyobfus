@@ -253,12 +253,15 @@ def _build_server() -> Any:
         description=(
             "Reverse obfuscated identifiers in a stack trace using a "
             "pyobfus mapping.json. Accepts the trace as plain text and the "
-            "path to a mapping file produced by --save-mapping."
+            "path to a mapping file produced by --save-mapping, or a directory "
+            "of such files to search by trace marker."
         ),
         meta=dict(_META_COMMUNITY),
     )
-    def _unmap(trace: str, mapping_path: str) -> Dict[str, Any]:
-        return unmap_stack_trace(trace, mapping_path)
+    def _unmap(
+        trace: str, mapping_path: Optional[str] = None, mapping_dir: Optional[str] = None
+    ) -> Dict[str, Any]:
+        return unmap_stack_trace(trace, mapping_path, mapping_dir)
 
     @app.tool(
         name="check_delivery",

@@ -14,9 +14,7 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
 ## 规则
 
 - 同一时间只推进一个产品项；每项写明用户／证据、验收和停止条件。
-- 无缺陷不发版；12 月中旬前不计划 Core 发版。
-- 需求门槛项（资源 key provider、L3 方法／嵌套、3.15t、Nuitka 载荷解析、第二种冻结
-  格式）在 T4 定义的触发条件满足前不排期。
+- 后续版本遵循 12-06 维护者确认的 P1–P3 优先级与验收条件。
 - 客户、付款与支持细节只进私有 `docs/internal/`。
 
 ## 任务台账
@@ -191,4 +189,10 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 
 12-06：维护者选择实现敏感资产检查（`--sensitive-assets-manifest`，CLI＋MCP，JSON 兼容扩展、不升 version）；无头 Codex 实现两轮，Claude 审核并复跑全部测试根。
 
-当前顺序：政策通知回信跟踪 → 敏感资产检查实现 PR 合并决定 → 观察 0.16.0 的有归因交付反馈。实现、合并、Worker 部署和后续发版仍为分别 gate。
+12-06：#272 已合并至 1c11fe8。T6 已结项。敏感资产检查列入 0.17.0 / MCP 0.3.18。
+[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)记录 P1–P3 排期。
+
+12-08：产品站迁移 #273、接续 #274 和依赖更新 #275/#276 已合并。
+[Pages 部署](https://github.com/zhurong2020/pyobfus/actions/runs/48003954323)
+已发布新域名 robots 与 sitemap，IndexNow 返回 202。GSC 抓取状态待复查。
+P1 验收与后续版本顺序见 [TODO](TODO.md) 和 [路线图](ROADMAP.md)。
