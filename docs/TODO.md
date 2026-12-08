@@ -117,7 +117,7 @@
 - stdio MCP 先准备 MCPB；Smithery 已退役，不再评估投递；Product Hunt 等真实用户信号。
   `pyobfus-review` skill 等实际使用反馈再考虑投递，不为上架而上架。
 - **视频原创保护独立工具（10-23）**：只授权记录；先验证外部创作者需求、平台权益，再定原型。
-  母版／发布记录、水印、疑似搬运比对、人工审核材料见 [调研](VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)；
+  母版／发布记录、水印、疑似搬运比对、人工审核材料见 [调研](archive/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)；
   不承诺副本自动失效，不改变本队列。仓库／许可／收费未定，未授权实现、采购或发布。
 
 ## Affiliate pilot（未授权实现／部署）
