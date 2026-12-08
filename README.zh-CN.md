@@ -1,7 +1,7 @@
 # pyobfus：面向交付的 Python 代码混淆器
 
 [English](https://github.com/zhurong2020/pyobfus/blob/main/README.md) ·
-[中文产品入口](https://zhurong2020.github.io/pyobfus/zh-cn/) ·
+[中文产品入口](https://pyobfus.dev/zh-cn/) ·
 [完整文档](https://pyobfus.readthedocs.io/) ·
 [PyPI](https://pypi.org/project/pyobfus/)
 
@@ -66,7 +66,7 @@ pyobfus-trial start
 ```
 
 购买方式、微信支付和退款说明见
-[产品页面](https://zhurong2020.github.io/pyobfus/#purchase-professional-edition)，
+[产品页面](https://pyobfus.dev/#purchase-professional-edition)，
 购买后参阅[激活指南](https://pyobfus.readthedocs.io/en/latest/LICENSE_ACTIVATION_GUIDE/)。
 
 ## AI Agent、编辑器与 CI

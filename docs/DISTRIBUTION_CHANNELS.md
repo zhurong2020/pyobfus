@@ -47,7 +47,7 @@ submits nothing. Notifications are best effort, not a required check; the fixed
 wait does not guarantee that RTD has finished building.
 
 The public key files are `landing/0f5fb35e631b28ef475c62df09d73cdd.txt`
-(served under `https://zhurong2020.github.io/pyobfus/`) and
+(served at `https://pyobfus.dev/` since 2026-12-06; the old `https://zhurong2020.github.io/pyobfus/` URLs redirect there with 301) and
 `docs/0f5fb35e631b28ef475c62df09d73cdd.txt`
 (served under `https://pyobfus.readthedocs.io/en/latest/`). Each key location
 limits submissions to its host and directory. This notification is CI-only:

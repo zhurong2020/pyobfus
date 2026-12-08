@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Obfuscate Python before you ship it—and still debug what you shipped.</strong></p>
 
-<p align="center"><a href="https://github.com/zhurong2020/pyobfus/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://zhurong2020.github.io/pyobfus/">Product</a> · <a href="https://pyobfus.readthedocs.io/">Documentation</a> · <a href="https://pypi.org/project/pyobfus/">PyPI</a></p>
+<p align="center"><a href="https://github.com/zhurong2020/pyobfus/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://pyobfus.dev/">Product</a> · <a href="https://pyobfus.readthedocs.io/">Documentation</a> · <a href="https://pypi.org/project/pyobfus/">PyPI</a></p>
 
 [![PyPI version](https://img.shields.io/pypi/v/pyobfus.svg)](https://pypi.org/project/pyobfus/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/pyobfus.svg)](https://pypi.org/project/pyobfus/)
@@ -220,7 +220,7 @@ pyobfus-trial start
 ```
 
 The trial is an honor-system convenience control, not a security boundary.
-Visit the [product and purchase page](https://zhurong2020.github.io/pyobfus/#purchase-professional-edition)
+Visit the [product and purchase page](https://pyobfus.dev/#purchase-professional-edition)
 for current payment methods, refund terms and purchase steps. After purchase,
 use the [license activation guide](https://pyobfus.readthedocs.io/en/latest/LICENSE_ACTIVATION_GUIDE/).
 

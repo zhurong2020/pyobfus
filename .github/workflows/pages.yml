@@ -1,4 +1,5 @@
-# Publishes the landing page at https://zhurong2020.github.io/pyobfus/
+# Publishes the landing page at https://pyobfus.dev/ (custom domain since 2026-12-06;
+# the old https://zhurong2020.github.io/pyobfus/ URLs 301 there)
 #
 # GitHub Pages used to build `docs/` with Jekyll while Read the Docs built the
 # same directory with MkDocs. Two generators, one source, two public sites with
@@ -60,9 +61,9 @@ jobs:
         grep -q 'README.zh-CN.md' landing/zh-cn/index.html
         grep -q 'pyobfus#minimal-example' landing/zh-cn/index.html
 
-    # The project sitemap lists exactly the pages in this artifact. The domain
-    # root's robots.txt belongs to another repository; it lists this sitemap
-    # (added 2026-11-08), and Search Console has it submitted as well.
+    # The project sitemap lists exactly the pages in this artifact, and this
+    # artifact's robots.txt (served at the domain root since the move to
+    # pyobfus.dev) points to it.
     - name: Check the sitemap lists every HTML page and parses
       run: |
         python3 -c "import xml.dom.minidom as m; m.parse('landing/sitemap.xml')"
@@ -70,8 +71,8 @@ jobs:
         # word splitting would silently drop.
         (cd landing && find . -name index.html) | sed 's|^\./||; s|index\.html$||' |
           while IFS= read -r page; do
-            grep -q "<loc>https://zhurong2020.github.io/pyobfus/${page}</loc>" landing/sitemap.xml \
-              || { echo "sitemap.xml is missing /pyobfus/${page}"; exit 1; }
+            grep -q "<loc>https://pyobfus.dev/${page}</loc>" landing/sitemap.xml \
+              || { echo "sitemap.xml is missing /${page}"; exit 1; }
           done
 
     # llms.txt has one source of truth. RTD ships the checked-in twin while
@@ -79,6 +80,7 @@ jobs:
     - name: Add the public Agent guide to the Pages artifact
       run: |
         test -f landing/0f5fb35e631b28ef475c62df09d73cdd.txt
+        grep -qx 'Sitemap: https://pyobfus.dev/sitemap.xml' landing/robots.txt
         test -s llms.txt
         cmp --silent llms.txt docs/llms.txt
         cp llms.txt landing/llms.txt
@@ -94,7 +96,7 @@ jobs:
       continue-on-error: true
       run: >-
         python3 scripts/indexnow_submit.py
-        --host zhurong2020.github.io
+        --host pyobfus.dev
         --key 0f5fb35e631b28ef475c62df09d73cdd
-        --key-location https://zhurong2020.github.io/pyobfus/0f5fb35e631b28ef475c62df09d73cdd.txt
+        --key-location https://pyobfus.dev/0f5fb35e631b28ef475c62df09d73cdd.txt
         --from-sitemap landing/sitemap.xml
