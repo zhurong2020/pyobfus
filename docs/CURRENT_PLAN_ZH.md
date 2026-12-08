@@ -56,7 +56,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
   私有记录 `docs/internal/retention-acceptance-2026-11-25/CLAUDE_REVIEW_2026-11-25.md` 仅作为审阅轨迹；工程复核不等同于法律意见，后续条款变化按新事实单独评估。
 - **T7 已完成**（#250，购买路径文案经维护者审定上线）。**隐私政策更新**已通过 #252 合并；
   #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
-  回信跟踪、自然备份观察和 T6 到期复核。产品／Agent／逆向校准见
+  回信和自然备份新鲜度进入周检。产品／Agent／逆向校准见
   [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
   [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。敏感资产检查已由 #272 合入，计划随 Core 0.17.0 / MCP 0.3.18 发布；P1 同批包含 CPython 3.15t Community 构建与调试和按标记选择 mapping。产品站已迁至 pyobfus.dev。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
@@ -101,7 +101,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
   trial、GitHub 来源、Action 归因、Dogfood、KV 导出和自然备份新鲜度。KV 定期导出已建立，
   不再是未闭合缺口；后续自然备份仍需抽核新证据和私有记录包含性。整体 WSL 静态加密另定跨项目策略。
   查进度同时给下载脚本与收件箱状态；本次文档修订未重跑在线巡检。
-- **T6**：12 月第一周搜索／AI 复盘，约 **12-04** Core 0.12.0 T+30d；此后逐版本观察并入周检。
+- **T6** 已于 12-06 结项。Bing 与可比模型数据仍为 unknown；后续逐版本观察纳入周检。
   每月底复盘下载、排障、竞品和已有设计；不恢复静默期。下载尖峰不是增长，runtime 下载含本仓 CI，
   Open VSX 下载与 Marketplace 安装不相加。完整方法与停止条件见 [周期性](TODO.md#周期性)。
 - **内容**：DEV 双周、中文 WP 月度；旧排期须核实际发布状态，不补造完成。

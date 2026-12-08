@@ -95,7 +95,6 @@
   `CROSSFILE_PARAMETER_RENAMING_DESIGN.md` 的五步拆分与默认关闭不变。
 - **H B2/B3、复杂 import 环、`__init__` 带体类／执行默认参数**：等真实最小复现再定范围，
   保持保守拒绝与提示；canary 模块属性用例等 N-1 也支持后再加。
-- **mapping 自动选择**：等用户提出多版本调试需求；现有 marker id 与不匹配告警先用。
 - **剩余打包组合**：macOS、Python 3.15、整包 Cython、L3 冻结组合按真实交付目标逐项选择，
   不默认全做；Windows Nuitka 已有单格 partial，不再从零列待做；干净目标机与更广矩阵不作已验证。
   复杂私有下游 Y-1 仍需专项验证，基础 Windows 合同不能替代；只登记去标识工程证据。
