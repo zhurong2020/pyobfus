@@ -32,6 +32,14 @@
 - **按专题找旧设计或审计**时，使用 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)
   中的证据链接。供当前用户查用的方案和受支持的行为见
   [文档站导航](https://pyobfus.readthedocs.io/)。
+- **已停止支持的解释器与维护资料**见 [Python 3.8 兼容性历史](PYTHON38_COMPATIBILITY.md)、
+  [资产检查历史设计](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)及
+  [本地资产审计](LOCAL_ASSET_AUDIT_2026-11-15.md)。未生效的
+  [Affiliate 条款草案](legal/AFFILIATE_PROGRAM_TERMS_DRAFT.md)供维护者评审。
+
+- **旧版本、通用示例和独立工具调研**见 [Core 0.1.5 发布摘要](archive/CORE_0_1_5_RELEASE_SUMMARY.md)、
+  [Python 包元数据示例](archive/PACKAGE_INSPECTION.md)和
+  [独立视频保护工具调研](archive/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)。
 
 优先按日期补充索引。历史文件的现有位置供文档、Issue、PR 和外部链接继续引用。
 以后确需移动时，先检查入链、文档导航和 `exclude_docs`，保留必要的旧路径入口，

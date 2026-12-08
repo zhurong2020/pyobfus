@@ -45,11 +45,11 @@ class I0:
 **Test Coverage**:
 - 8 new comprehensive tests
 - All patterns verified to work correctly
-- Test files: [tests/test_issue_7_class_attributes.py](tests/test_issue_7_class_attributes.py)
+- Test files: [tests/test_issue_7_class_attributes.py](https://github.com/zhurong2020/pyobfus/blob/66f7e950a56d04c3f40ce5ea2da2fba299cab81a/tests/test_issue_7_class_attributes.py)
 
 **Files Modified**:
-- [pyobfus/core/analyzer.py](pyobfus/core/analyzer.py) - Added class attribute tracking
-- [pyobfus/transformers/name_mangler.py](pyobfus/transformers/name_mangler.py) - Enhanced attribute visitor
+- [pyobfus/core/analyzer.py](https://github.com/zhurong2020/pyobfus/blob/66f7e950a56d04c3f40ce5ea2da2fba299cab81a/pyobfus/core/analyzer.py) - Added class attribute tracking
+- [pyobfus/transformers/name_mangler.py](https://github.com/zhurong2020/pyobfus/blob/66f7e950a56d04c3f40ce5ea2da2fba299cab81a/pyobfus/transformers/name_mangler.py) - Enhanced attribute visitor
 
 ### 🟡 Issue #8: Keyword Argument Limitation (HIGH)
 
@@ -78,7 +78,7 @@ process('./data', './output')  # ✅ Works with positional args
   - Test obfuscated code thoroughly
 
 **Files Modified**:
-- [README.md](README.md) - Added "Limitations" section with keyword arguments warning
+- [README.md](https://github.com/zhurong2020/pyobfus/blob/66f7e950a56d04c3f40ce5ea2da2fba299cab81a/README.md) - Added "Limitations" section with keyword arguments warning
 
 ### 🟢 Issue #9: Pro Features Status Unclear (MEDIUM)
 
@@ -94,7 +94,7 @@ process('./data', './output')  # ✅ Works with positional args
   - v0.3.0: Dead code injection, opaque predicates
 
 **Files Modified**:
-- [README.md](README.md) - Reorganized features section with clear status indicators
+- [README.md](https://github.com/zhurong2020/pyobfus/blob/66f7e950a56d04c3f40ce5ea2da2fba299cab81a/README.md) - Reorganized features section with clear status indicators
 
 ## Technical Changes
 
