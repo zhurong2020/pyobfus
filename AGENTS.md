@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-最新接续：[2026-12-03 会话收尾](docs/SESSION_CLOSEOUT_2026-12-03.md)；#269 已合并（0.16.0 发布证据、研究、canary 评估、敏感资产检查设计），自然备份 12-03 已恢复（含 Google Drive 上传），敏感资产检查设计已评审、实现待批准；12-04 做 T6 到期观察。12-02 研究与设计入口见[12-02 收尾](docs/SESSION_CLOSEOUT_2026-12-02.md)。
+最新接续：[2026-12-06 会话收尾](docs/SESSION_CLOSEOUT_2026-12-06.md)；#271、#272 已合并（T6 关闭、Glama 0.16.1、敏感资产检查未发版），#273（产品站迁至 pyobfus.dev）待合并；路线 12-06 起改为自定优先级、约每月一个次版本，下一步改写 ROADMAP 并做 P1。
 
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
