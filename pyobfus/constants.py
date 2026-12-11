@@ -24,7 +24,7 @@ PRO_PRICE_USD = 45
 # SUPPORT & CONTACT
 # =============================================================================
 
-SUPPORT_EMAIL = "zhurong0525@gmail.com"
+SUPPORT_EMAIL = "license@arong.eu.org"
 GITHUB_REPO = "https://github.com/zhurong2020/pyobfus"
 
 # =============================================================================

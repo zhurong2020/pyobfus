@@ -10,10 +10,10 @@ readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.9"
 license = {text = "Apache-2.0"}
 authors = [
-    {name = "Rong Zhu", email = "zhurong0525@gmail.com"}
+    {name = "Rong Zhu", email = "license@arong.eu.org"}
 ]
 maintainers = [
-    {name = "Rong Zhu", email = "zhurong0525@gmail.com"}
+    {name = "Rong Zhu", email = "license@arong.eu.org"}
 ]
 keywords = [
     "obfuscation", "code-protection", "security", "python", "ast",

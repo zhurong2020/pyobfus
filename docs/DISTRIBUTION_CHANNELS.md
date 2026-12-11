@@ -12,12 +12,12 @@ the evidence date for each row. Earlier observations remain in [History](#histor
 | PyPI MCP | Published: `pyobfus-mcp` 0.3.18 (2026-12-11); nine tools | MCP tag `mcp-v0.3.18` | Update registry and Glama pins on the next MCP release | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | PyPI runtime | Published: `pyobfus-runtime` 0.1.1 | Runtime version, independent of Core | Keep artifact runtime requirement compatible | [Runtime rollout](Y1_RUNTIME_DISTRIBUTION_DESIGN.md) |
 | GitHub Releases / Zenodo | Core 0.17.0, version DOI `10.5281/zenodo.25076576` | Core release archive | Verify the new archive after the next Core release | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
-| GitHub Action / Marketplace | Listed as **pyobfus scan and build**; v1.1.0 | Moving `v1` → `3237e16`; independent of Core | None; use an exact Core version pin when reproducibility matters | [Channel acceptance](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md) |
-| VS Code Marketplace / Open VSX | Published: extension 0.4.3 in both registries | Extension version | Publish to both registries on the next extension release | [0.15.0 component versions](CORE_0_15_0_RELEASE_2026-11-15.md) and retained September publication records below |
+| GitHub Action / Marketplace | Listed as **pyobfus scan and build**; v1.1.0 | Moving `v1` → `3237e16`; independent of Core | None; use an exact Core version pin when reproducibility matters | [Channel acceptance](archive/releases/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md) |
+| VS Code Marketplace / Open VSX | Published: extension 0.4.3 in both registries | Extension version | Publish to both registries on the next extension release | [0.15.0 component versions](archive/releases/CORE_0_15_0_RELEASE_2026-11-15.md) and retained September publication records below |
 | Official MCP Registry | Listed: MCP 0.3.18 (latest) | Registry server version follows MCP | Publish manually on the next MCP release; a PyPI tag alone does not update it. The maintainer runs the device-flow login first | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | Glama | Installs Core 0.17.0 / MCP 0.3.18; nine tools | **0.16.2**, Glama's independent release counter | After the next PyPI publication, update Build steps, run Build & Release, then check installed versions and tools | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | mcp.so | Listed | Directory listing, not a package version | Routine observation only | Existing 2026-11-16 audit fact baseline; no fresh lookup |
-| Smithery | Offline; merged into Arcade; skill page 404 since 2026-11-07 | Retired channel | Do not present it as a live install route | [November 7 handoff](SESSION_CLOSEOUT_2026-11-07.md) |
+| Smithery | Offline; merged into Arcade; skill page 404 since 2026-11-07 | Retired channel | Do not present it as a live install route | [November 7 handoff](archive/sessions/SESSION_CLOSEOUT_2026-11-07.md) |
 | Claude plugin directory | Blocked by an orphan repository/path lock | No approved public listing | Wait for directory-team release of the lock; do not bypass it with another path | Retained [directory lock record](#history) and 2026-11-16 audit fact baseline |
 | Search / IndexNow | Pages serves the new-domain sitemap and IndexNow accepted its URLs | Indexing tracked through Search Console | Recheck sitemap processing | [2026-12-08 site verification](CORE_0_17_0_RELEASE_PREPARATION.md#validation) |
 
@@ -31,7 +31,7 @@ validation happens **at publish time**, not in CI. The current listing name is
 The workflow expands to **11 jobs**, including three OS-specific CI-licensing
 consumers on Ubuntu, macOS and Windows. Coverage includes both modes and
 findings gates, tool errors, version pinning, explicit/inherited licence
-forwarding and denied-build gating. See the [11-job acceptance record](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md).
+forwarding and denied-build gating. See the [11-job acceptance record](archive/releases/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md).
 
 ## Search engine notification (IndexNow)
 
@@ -64,13 +64,13 @@ are historical; use the current status table above for present state.
 **2026-11-06 Glama 渠道 0.12.0**：维护者 11-05 新建渠道 release 0.12.0，关联成功构建
 `01a1ac58-1a8f-7c1c-a73f-fb09f5a9a1e5`，固定 checkout `9c87645`，安装命令不变
 （MCP 0.3.17 / Core 0.12.0）。证据为后台 Dockerfile 页面与 Glama 通知邮件，未取构建日志；
-见[接续验收](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
+见[接续验收](archive/releases/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
 
 **2026-11-04 渠道与内容观察更新**：Action v1.1.0 / `v1`、Marketplace 最新版本已核实；
 Glama 成功构建 `01a1a435-fda7-7745-ab9b-f6be9267c82a` 已关联渠道 release 0.11.3，
 实际安装 Core 0.12.0 / MCP 0.3.17 / runtime 0.1.1，握手和九工具发现通过。
 DEV 一周复盘已完成：SARIF 阅读 <25、反应/评论 0/0、followers 28；LinkedIn 仍待约 11-05 晚复盘。
-完整证据及 Python/checkout 限制见[接续验收](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
+完整证据及 Python/checkout 限制见[接续验收](archive/releases/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
 
 **2026-10-29 DEV 首日观察已补齐**：维护者提供 Dashboard 文本，
 本次记录于 17:37 CST，距 10-28 09:43 发布约 32 小时，非精确 24 小时采样。
@@ -84,12 +84,12 @@ SARIF 文章阅读 **<25**、反应 **0**、评论 **0**；区间不能转换为
 Living reference of where `pyobfus` has a foothold, what each account looks like, and what's pending. Updated when a channel's state changes.
 
 For the **why** behind the channel mix, see [AI_INTEGRATION_STRATEGY.md](AI_INTEGRATION_STRATEGY.md).
-For **historical deltas** per session, see [V0.4_EXECUTION_LOG.md](V0.4_EXECUTION_LOG.md).
+For **historical deltas** per session, see [V0.4_EXECUTION_LOG.md](archive/progress/V0.4_EXECUTION_LOG.md).
 For the frozen post-release evidence and recheck checklist from 2026-08-24, see
-[EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md](EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md).
+[EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md](archive/research/EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md).
 
 **Latest channel update: 2026-11-04.** Core 0.12.0 is published and verified;
-[release evidence](CORE_0_12_0_RELEASE_2026-11-04.md) records PyPI provenance,
+[release evidence](archive/releases/CORE_0_12_0_RELEASE_2026-11-04.md) records PyPI provenance,
 GitHub Release, Zenodo record 23934493 and RTD build 35630172. The concept DOI
 now identifies the Core 0.12.0 archive. Action v1.1.0 and Glama channel 0.11.3
 are verified in the follow-up above; the October 30 image below is historical.
@@ -128,7 +128,7 @@ Core 包版本独立。Build Spec 标记 Python 3.12，但 uv 安装日志显示
 does not measure its effect. The next quiet-day and referral review is pending.
 The fourth DEV post is live with a custom cover, and the maintainer shared it
 on [X](https://x.com/zhurong0525/status/2115269885244944746). Full current
-status: [October 28 closeout](SESSION_CLOSEOUT_2026-10-28.md).
+status: [October 28 closeout](archive/sessions/SESSION_CLOSEOUT_2026-10-28.md).
 
 **October 27 channel snapshot (historical):**
 Core's 30-day quiet-day median is `40` across 11 quiet days. The latest seven
@@ -138,7 +138,7 @@ Marketplace reports `15 installs`; Open VSX reports `776 downloads` (fetches,
 not unique installs). Action attribution is `0` visible repositories.
 GitHub rolling 14-day traffic is `110 views / 65 unique visitors`; DEV/Reddit
 are absent from referrers. The Core 0.10.0 release day is not yet in the PyPI
-series. Full context: [October 25 review](OPS_REVIEW_2026-10-25.md) and the
+series. Full context: [October 25 review](archive/progress/OPS_REVIEW_2026-10-25.md) and the
 [October 27 check](CURRENT_PLAN_ZH.md).
 
 **2026-10-26 MCP release update:** MCP 0.3.16 is live on PyPI (wheel/sdist
@@ -148,7 +148,7 @@ provenance verified) and in the official MCP Registry (`active`,
 stdio contract. A maintainer-supplied Glama admin test on October 26 confirms
 the new package pins, successful image build, 0.3.16 handshake and nine listed
 tools; it does not exercise every tool inside that image.
-See [release evidence](MCP_SDK_2X_RELEASE_PREP_2026-10-26.md).
+See [release evidence](archive/releases/MCP_SDK_2X_RELEASE_PREP_2026-10-26.md).
 
 **2026-10-27 Core release update:** Core 0.10.0 is live on PyPI with the
 opt-in cross-file L3 preview and follow-up fixes. PR #139 merged as
@@ -285,7 +285,7 @@ a release, content campaign, or anomaly warrants an extra checkpoint. The
 re-runnable source of truth for the calculation is
 `scripts/download_snapshot.py`.
 
-> **Note (2026-05-09)**: most of the per-channel facts below are now current as of Session 23. Outside of the launch wave (HN 5-11 / Reddit 5-12 / CN trio 5-8/9), the live state is reflected here. Consult `docs/POST_V0.4_TODO.md` for forward TODO and `docs/V0.4_EXECUTION_LOG.md` for session-by-session deltas.
+> **Note (2026-05-09)**: most of the per-channel facts below are now current as of Session 23. Outside of the launch wave (HN 5-11 / Reddit 5-12 / CN trio 5-8/9), the live state is reflected here. Consult `docs/archive/progress/POST_V0.4_TODO.md` for forward TODO and `docs/archive/progress/V0.4_EXECUTION_LOG.md` for session-by-session deltas.
 
 ---
 
@@ -588,7 +588,7 @@ re-runnable source of truth for the calculation is
 - URL: https://dev.to/zhurong2020
 - Created: 2026-04-22
 - Profile: Rong Zhu · `#f59e08` brand color · bio + 4 "Coding" fields + Work + Pronouns filled
-- **2026-10-28:** Fourth post, [*Stop writing || true before your SARIF upload*](https://dev.to/zhurong2020/stop-writing-true-before-your-sarif-upload-16ih), published at 01:43 UTC using Core 0.10.0 examples; AI disclosure set to `some_ai`. The maintainer added a [custom cover](assets/dev-sarif-workflow-cover.png) at 02:53 UTC and shared the post on [X](https://x.com/zhurong0525/status/2115269885244944746). See [publishing checklist](DEV_PUBLISHING_CHECKLIST.md) and [closeout](SESSION_CLOSEOUT_2026-10-28.md). Audience results await the 24-hour and seven-day reviews.
+- **2026-10-28:** Fourth post, [*Stop writing || true before your SARIF upload*](https://dev.to/zhurong2020/stop-writing-true-before-your-sarif-upload-16ih), published at 01:43 UTC using Core 0.10.0 examples; AI disclosure set to `some_ai`. The maintainer added a [custom cover](assets/dev-sarif-workflow-cover.png) at 02:53 UTC and shared the post on [X](https://x.com/zhurong0525/status/2115269885244944746). See [publishing checklist](DEV_PUBLISHING_CHECKLIST.md) and [closeout](archive/sessions/SESSION_CLOSEOUT_2026-10-28.md). Audience results await the 24-hour and seven-day reviews.
 - Current metrics (start of 2026-05-07 evening · post-publish baseline):
   - **Posts: 1** · Comments: 0 · Followers: 0
   - Following users: 28 (dev.to auto-suggestions from signup flow)
@@ -907,7 +907,7 @@ Note: `@jess` is Jess Lee, dev.to co-founder — useful to keep; `@code42cate` (
   days if silent. Do not embed the F badge or change product behavior merely to
   silence the scanner.
 - Full evidence and the exact recheck sequence:
-  [EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md](EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md).
+  [EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md](archive/research/EXTERNAL_CHANNEL_SNAPSHOT_2026-08-24.md).
 
 #### Claude Plugin Marketplace 🔴 BLOCKED — stale repository lock (2026-09-24)
 - **2026-10-14 support update:** the original submission is under the current account; no material or other account is missing. Only the directory team can release the lock. After release, resubmit at <https://claude.ai/directory/manage> using a paid-plan account; the Console form is no longer supported. Do not change repository/path to bypass the lock.
@@ -922,7 +922,7 @@ Note: `@jess` is Jess Lee, dev.to co-founder — useful to keep; `@code42cate` (
   empty view.
 - **Action taken (2026-09-24): escalation email sent** by the maintainer to `support@anthropic.com` (the form error
   offered no dedicated contact), stating the form error text, both workspaces empty, earlier submission ~2026-08-02,
-  account `zhurong0525@gmail.com`, and requesting the stale lock be released.
+  the maintainer's account email, and requesting the stale lock be released.
 - **2026-09-25: Fin AI (Intercom) auto-replied** that it only knows Claude Code *worktree* locks, not plugin-directory
   submission locks, and that a **human agent** must investigate and release the lock; it offered to connect one. The
   maintainer **replied "yes"** and restated the request. **Now waiting on a human directory-team agent to release the
@@ -1022,7 +1022,7 @@ submitter is normal according to the service FAQ.
 ### 🔵 Planned, not established
 
 #### Hacker News
-- No account yet (if needed, use email `zhurong0525@gmail.com`)
+- No account yet (if needed, use the maintainer's account email)
 - Intended use: **one** Show HN after dev.to article #1 gets social proof (goal: 100+ reactions on dev.to first)
 - AI policy: banned outright; post must be manually written by maintainer
 

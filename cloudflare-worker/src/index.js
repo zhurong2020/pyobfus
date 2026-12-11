@@ -792,7 +792,7 @@ Your license includes:
 Activation guide and troubleshooting:
 https://github.com/zhurong2020/pyobfus/blob/main/docs/LICENSE_ACTIVATION_GUIDE.md
 
-License or billing questions (including invoices): reply to this email or write to zhurong0525@gmail.com
+License or billing questions (including invoices): reply to this email or write to license@arong.eu.org
 Bugs and feature requests: https://github.com/zhurong2020/pyobfus/issues
 
 Thank you for supporting pyobfus!
@@ -827,7 +827,7 @@ async function sendLicenseEmail(apiKey, toEmail, licenseKey) {
       },
       body: JSON.stringify({
         from: 'pyobfus <license@arong.eu.org>',
-        reply_to: 'zhurong0525@gmail.com',  // the email invites replies; send them to the monitored inbox
+        reply_to: 'license@arong.eu.org',  // the email invites replies; the address forwards to the monitored inbox
         to: [toEmail],
         subject: 'Your pyobfus Professional License Key',
         text: emailBody

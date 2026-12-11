@@ -23,7 +23,7 @@ Open a private advisory at <https://github.com/zhurong2020/pyobfus/security/advi
 
 ### Alternative: Email
 
-Send the report to **zhurong0525@gmail.com** with:
+Send the report to **license@arong.eu.org** with:
 
 - A description of the vulnerability
 - Steps to reproduce the issue
