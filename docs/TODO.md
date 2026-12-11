@@ -41,7 +41,8 @@
    私有事实表与报告在主 checkout 的 `docs/internal/doc-audit-2026-11-16/`。
    - 在例行巡检和发版前检查公开仓库、文档站和分发包的公开边界；具体证据记入私有审计记录。
    - 个人标识在 git 历史中仍存在：当前文件已清理；是否删库重建（不可逆）由维护者决定，默认不动。
-3. **发布后观察 0.16.0**：搜集有归因的交付检查反馈；用可归因反馈校正范围；按路线图推进次版本。
+3. **发布后观察 0.17.0**：搜集敏感资产检查、按标记选择 mapping 和 3.15t 流程的有归因反馈，用来校正范围；按路线图推进次版本。
+   下次发版前：清空 Glama 后台的 Pinned commit（仍固定在旧提交 `1c11fe8`，不影响 PyPI 安装）；MCP Registry 发布前由维护者先完成 `mcp-publisher login github` 设备码登录（Registry 不接受 `gh` OAuth token）。
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
 5. **Dependabot PR**：人工审查并合并通过必需检查的更新。自动合并工作流的启动限制见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md#maintainer-handoff)。
 6. **下次 Core／MCP 发版后核对联系邮箱**：#286 已把包元数据作者邮箱改为 `license@arong.eu.org`，
