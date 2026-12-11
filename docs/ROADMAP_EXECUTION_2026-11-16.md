@@ -209,3 +209,11 @@ P1 验收与后续版本顺序见 [TODO](TODO.md) 和 [路线图](ROADMAP.md)。
   Zenodo concept DOI 已解析至 v0.17.0 记录 25076576。最终验证和渠道证据见
   [发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)。
 - Glama 构建测试 `01a262f0-9fb5-7a61-8b68-2b21f7eeea42` 通过（Core 0.17.0 / MCP 0.3.18，九个工具），渠道 0.16.2 于 12-11 发布。
+
+### 2026-12-11 公开联系邮箱与 Worker 部署
+
+- [#286](https://github.com/zhurong2020/pyobfus/pull/286) 经维护者批准合并 `c97f221`：按日期的维护记录移入
+  `docs/archive/`；公开联系邮箱改为 `license@arong.eu.org`（维护者先确认该地址已配置转发并收到测试信）。
+- 经维护者批准部署为 Worker **`f69d29aa`**（回滚 `39d425d7`）。相对上次部署只改许可邮件的联系文字与 `reply_to`；
+  定时清扫 `17 3 * * 1` 随部署保留。线上验证：健康端点 200；伪造许可被拒（`invalid_key`）。
+- PyPI 上 Core／MCP 的作者邮箱随下次发版更新。
