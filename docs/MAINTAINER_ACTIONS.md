@@ -11,7 +11,7 @@
 | 目标版本、优先级和验收条件 | [路线图](ROADMAP.md) |
 | 实现、合并、发布和复核证据 | [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) |
 | 已发布版本、部署状态和待决定事项 | [当前计划](CURRENT_PLAN_ZH.md) |
-| 发版候选证据、最终验证和渠道交接 | [0.17.0 发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)、[分发渠道](DISTRIBUTION_CHANNELS.md) |
+| 最新发布核验和渠道交接 | [0.17.0 发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)、[分发渠道](DISTRIBUTION_CHANNELS.md) |
 | 产品更新与兼容性 | [CHANGELOG](../CHANGELOG.md)、[支持矩阵](SUPPORT_MATRIX.md) |
 
 冷启动先读仓库根目录的 [AGENTS.md](../AGENTS.md)。如果本地有
@@ -27,7 +27,7 @@
   `COLD_START_PROMPT_*`。这些记录中的待办、版本和授权对应其记录日期。
 - **按版本找发版证据**时，在同一目录查找 `CORE_*_RELEASE_*`，或从
   [GitHub Releases](https://github.com/zhurong2020/pyobfus/releases) 进入具体版本。
-  [Core 0.16.0 发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)
+  最新的 [Core 0.17.0 与 MCP 0.3.18 发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)
   包含产物校验、CI、Zenodo 记录和交付边界。
 - **按专题找旧设计或审计**时，使用 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)
   中的证据链接。供当前用户查用的方案和受支持的行为见

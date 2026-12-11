@@ -7,8 +7,8 @@
 - 本地已有接续记录时，先查看 `docs/internal/SESSION_STATUS.txt` 和 `git status`。
 - [TODO](docs/TODO.md) 给出下一项任务，[执行台账](docs/ROADMAP_EXECUTION_2026-11-16.md)
   记录完成状态及证据，[当前计划](docs/CURRENT_PLAN_ZH.md) 记录已经发布的版本和运维状态。
-- Core 0.17.0 与 MCP 0.3.18 已完成候选验证，正式发版暂缓。发布步骤见
-  [发版准备](docs/CORE_0_17_0_RELEASE_PREPARATION.md)。
+- Core 0.17.0 与 MCP 0.3.18 已于 2026-12-11 发布，证据见
+  [发布核验](docs/CORE_0_17_0_RELEASE_2026-12-11.md)。
 - 每次合并和正式发布分别由维护者批准。开发、测试和发布约定见
   [AGENTS.md](AGENTS.md)。
 

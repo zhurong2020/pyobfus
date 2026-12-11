@@ -5,9 +5,10 @@ inspection, marker-based mapping selection and the CPython 3.15t Community
 wheel compatibility lane on Linux and macOS. Cross-file L3 retains its
 free-threaded preflight rejection.
 
-Publication is deferred at the maintainer's request. The public versions are
-Core 0.16.0 and MCP 0.3.17. Resume after the maintainer confirms the release
-date and authorizes publication.
+Core 0.17.0 and MCP 0.3.18 were published on 2026-12-11. The candidate evidence
+and publication checklist below are retained for reference. See the
+[release verification record](CORE_0_17_0_RELEASE_2026-12-11.md) for final checks,
+publication evidence and the Glama channel release.
 
 ## Candidate evidence
 

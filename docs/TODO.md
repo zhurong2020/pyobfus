@@ -2,7 +2,7 @@
 
 **2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T1–T5/T3b 已完成；当前状态以台账为准）。
 
-**当前入口**：[0.17.0 发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)、
+**当前入口**：[0.17.0 发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)、
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)和 [当前计划](CURRENT_PLAN_ZH.md)。
 旧会话、发布记录和设计草案见[维护文档索引](MAINTAINER_ACTIONS.md#维护文档索引)。
 未来 6–12 个月的五类候选、目标版本及验收条件见 [ROADMAP](ROADMAP.md)；
@@ -12,8 +12,8 @@
 [`CURRENT_PLAN_ZH.md`](CURRENT_PLAN_ZH.md) 为准**；本文件只回答「接下来按什么
 顺序做」，不记录已完成历史。
 
-当前公开版本为 Core 0.16.0 / MCP 0.3.17 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
-最新发布证据见 [Core 0.16.0 核验](CORE_0_16_0_RELEASE_2026-12-02.md)。
+当前公开版本为 Core 0.17.0 / MCP 0.3.18 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
+最新发布证据见 [Core 0.17.0 与 MCP 0.3.18 核验](CORE_0_17_0_RELEASE_2026-12-11.md)。
 
 ## 状态口径
 
@@ -28,10 +28,6 @@
 
 ## 当前执行顺序
 
-- [ ] **0.17.0 / MCP 0.3.18（暂缓，发布日期待定）**。恢复时确认维护者批准和实际日期，
-  更新双语 README、两个 CHANGELOG 和 CITATION。对最终提交跑 21 格常规 CPython 矩阵、
-  Linux／macOS 3.15t wheel、打包及 MCP 兼容性检查。正式发布后验收 PyPI 产物和证明，
-  同步 MCP Registry、Glama 并核对 Zenodo。候选证据及顺序见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)。
 - [ ] **域名迁移复查**。线上 robots 与 sitemap 已部署，继续在 Search Console 确认抓取状态。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
 - [ ] **0.18.0**。先设计 Pro L3 类方法／嵌套函数，增加 Agent 工作流互通测试。
