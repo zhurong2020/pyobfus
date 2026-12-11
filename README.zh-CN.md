@@ -12,7 +12,7 @@ pyobfus 的普通 `.py` 文件。它不仅转换源码，还提供构建前检�
 
 Community 版本采用 Apache-2.0，不限制文件数和代码行数，也不需要试用。Professional 版本的部分机制已提交专利申请（CN 202610712171X，尚未授权）。
 
-> **v0.17.0 待发布**。交付检查可识别登记资产的精确副本，按 traceback 标记自动选择私有 mapping，并支持在 Linux 和 macOS 的自由线程 Python 3.15 上使用 Community 构建和调试流程。
+> **v0.17.0 新增**：交付检查可识别登记资产的精确副本，回溯还原可按 traceback 标记自动选择私有 mapping。Linux 和 macOS 上的 wheel 冒烟测试覆盖自由线程 Python 3.15 下的 Community 构建和调试流程。
 
 > 历史版本更新见[变更日志](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md)。
 

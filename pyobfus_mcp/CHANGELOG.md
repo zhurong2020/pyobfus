@@ -6,7 +6,7 @@ The main `pyobfus` package changelog lives in the repo root at [CHANGELOG.md](..
 
 ## [Unreleased]
 
-## [0.3.18] (pending release)
+## [0.3.18] - 2026-12-11
 
 ### Added
 
