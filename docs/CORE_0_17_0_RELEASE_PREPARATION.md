@@ -5,6 +5,10 @@ inspection, marker-based mapping selection and the CPython 3.15t Community
 wheel compatibility lane on Linux and macOS. Cross-file L3 retains its
 free-threaded preflight rejection.
 
+Publication is deferred at the maintainer's request. The public versions are
+Core 0.16.0 and MCP 0.3.17. Resume after the maintainer confirms the release
+date and authorizes publication.
+
 ## Candidate evidence
 
 - The [full P1 candidate CI](https://github.com/zhurong2020/pyobfus/actions/runs/48005633802)
@@ -13,22 +17,27 @@ free-threaded preflight rejection.
 - The stateless GitHub App token detection follow-up in #278 merged as
   91508a4. Its [main CI](https://github.com/zhurong2020/pyobfus/actions/runs/48013595923)
   passed 41 jobs. Packaging, CodeQL and Dogfood also passed.
-- Publication remains pending. Run the full matrix on the final publication
-  commit after recording its release date.
+- Documentation PRs [#279](https://github.com/zhurong2020/pyobfus/pull/279),
+  [#280](https://github.com/zhurong2020/pyobfus/pull/280) and
+  [#281](https://github.com/zhurong2020/pyobfus/pull/281) merged. The
+  [full matrix on main at 1937b32](https://github.com/zhurong2020/pyobfus/actions/runs/48060855418)
+  passed all 49 jobs. The [push CI](https://github.com/zhurong2020/pyobfus/actions/runs/48060770437)
+  passed all 41 jobs after retrying a macOS runner capacity cancellation.
+  [CodeQL](https://github.com/zhurong2020/pyobfus/actions/runs/48060770748),
+  [packaging](https://github.com/zhurong2020/pyobfus/actions/runs/48060856425)
+  and [framework checks](https://github.com/zhurong2020/pyobfus/actions/runs/48061842743) passed.
+- Local suites passed 5,829 tests. Both wheels and source distributions
+  passed strict metadata checks. The installed MCP wheel exposed all nine
+  tools in both SDK 2.3.0 stdio modes. The documentation build passed.
 
 ## Maintainer handoff
 
-- The documentation changes are in two reviewable pull requests. Review
-  [#279 for current entry points](https://github.com/zhurong2020/pyobfus/pull/279)
-  first, then [#280 for the history index and channel records](https://github.com/zhurong2020/pyobfus/pull/280).
-  Check each PR's current head and required checks before an approved merge.
+- Recheck main, target tags and PyPI versions when resuming. Run the full
+  matrix on the final release commit after updating the release metadata.
 - The credential-screening follow-up landed in #278. Historical privacy
-  review remains a separate maintainer decision recorded locally. Dependency
-  PRs can continue through manual review under GitHub's default
-  `pull_request_target` policy.
-- Continue from the publication handoff below once the maintainer approves
-  release. The full candidate run predates the token-screening follow-up and
-  the final publication metadata.
+  review remains a separate maintainer decision recorded locally. Continue
+  reviewing dependency PRs manually under GitHub's default public-repository
+  policy for the automatic workflow's `pull_request_target` trigger.
 
 ## Validation
 
@@ -64,7 +73,7 @@ free-threaded preflight rejection.
 ## Publication handoff
 
 1. On the approved publication revision, record the actual release date in
-   both changelogs and CITATION.cff, and update the README banners for a
+   both changelogs and CITATION.cff, and update both README banners for a
    published release. Any final revision change requires CI on that revision.
 2. After published PyPI versions resolve, publish the prepared MCP registry metadata
    and update Glama Build steps to install `pyobfus-mcp==0.3.18 pyobfus==0.17.0`.
