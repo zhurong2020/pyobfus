@@ -27,8 +27,8 @@ All purchases of pyobfus Professional Edition are subject to these legal terms. 
 
 ## For Contributors
 
-These documents should only be modified with legal review. For questions or suggested changes, please contact zhurong0525@gmail.com.
+These documents should only be modified with legal review. For questions or suggested changes, please contact license@arong.eu.org.
 
 ---
 
-**Last Updated**: 2025-11-12
+**Last Updated**: 2026-12-11

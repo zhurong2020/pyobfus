@@ -10,7 +10,7 @@ file; Cursor / Windsurf / Aider / Codex read `AGENTS.md` natively.
 > [`pyobfus-review`](skills/pyobfus-review/SKILL.md) skill (read-only: should
 > we obfuscate this, and what breaks?), the
 > [`pyobfus-protect`](skills/pyobfus-protect/SKILL.md) skill (do it, and verify
-> the result), and the [`templates/ai-integration/`](templates/ai-integration/)
+> the result), and the [`templates/ai-integration/`](templates/ai-integration)
 > rule files instead.
 
 ## What this project is
@@ -256,6 +256,12 @@ cloudflare-worker/  # Pro license verification Worker
   With few customers, a date plus country plus "company buyer" identifies
   someone even without a name. The pre-commit hook catches some identifiers
   and Stripe IDs, not judgment calls.
+- **Where dated records live.** Session closeouts, cold-start prompts,
+  progress logs, superseded release records and finished research go in
+  `docs/archive/{sessions,progress,releases,research}/` (see
+  `docs/archive/README.md`), not the `docs/` root. Keep only current records
+  (TODO, ROADMAP, current plan, latest release record) and product docs at the
+  top level.
 
 ## 🟢 Patent gate — CLEARED 2026-06-17 (v0.5 Pro mechanisms now releasable)
 
@@ -268,10 +274,10 @@ risks the application.
 
 These mechanisms shipped publicly in **Core 0.5.0**, following the controlled
 Phase 5 merge (deliberate, one-time public disclosure); see
-`docs/V0.5_RELEASE_PLAN.md` and `CHANGELOG.md`. The pre-merge disclosure gate
+`docs/archive/releases/V0.5_RELEASE_PLAN.md` and `CHANGELOG.md`. The pre-merge disclosure gate
 is complete. The permanent rules remain: `pyobfus-legal/` never enters git
 (PII), and Pro/Core source stays separated. See `docs/CURRENT_PLAN_ZH.md` for
-current planning and `docs/POST_V0.4_TODO.md` for historical patent/release context.
+current planning and `docs/archive/progress/POST_V0.4_TODO.md` for historical patent/release context.
 
 ## Where to look next
 
@@ -283,9 +289,9 @@ current planning and `docs/POST_V0.4_TODO.md` for historical patent/release cont
 - **Community / Pro product boundary**: [`docs/EDITION_BOUNDARY_POLICY.md`](docs/EDITION_BOUNDARY_POLICY.md).
 - **Active 6–12 month roadmap**: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **Maintainer-only actions / external waits**: [`docs/MAINTAINER_ACTIONS.md`](docs/MAINTAINER_ACTIONS.md).
-- **Historical detail**: [`docs/AGENTS_MD_HISTORY.md`](docs/AGENTS_MD_HISTORY.md),
-  [`docs/ROADMAP_HISTORY_2026-11-16.md`](docs/ROADMAP_HISTORY_2026-11-16.md) and
-  [`docs/POST_V0.4_TODO.md`](docs/POST_V0.4_TODO.md); these are historical evidence.
+- **Historical detail**: [`docs/archive/progress/AGENTS_MD_HISTORY.md`](docs/archive/progress/AGENTS_MD_HISTORY.md),
+  [`docs/archive/progress/ROADMAP_HISTORY_2026-11-16.md`](docs/archive/progress/ROADMAP_HISTORY_2026-11-16.md) and
+  [`docs/archive/progress/POST_V0.4_TODO.md`](docs/archive/progress/POST_V0.4_TODO.md); these are historical evidence.
 - **Contributing**: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 - **Security policy**: [`SECURITY.md`](SECURITY.md).
 

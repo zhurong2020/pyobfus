@@ -1,7 +1,7 @@
 # Terms of Service and End User License Agreement (EULA)
 
 **Effective Date: January 1, 2027**
-**Last Updated**: 2026-12-02
+**Last Updated**: 2026-12-11
 
 This End User License Agreement ("Agreement") is a legal agreement between you (either an individual or a single entity, "Licensee" or "You") and Rong Zhu ("Licensor", "We", "Us") for the use of pyobfus Professional Edition software ("Software").
 
@@ -104,7 +104,7 @@ You may request a full refund within 30 days if:
 
 ### 5.3 Refund Process
 To request a refund:
-1. Email: zhurong0525@gmail.com
+1. Email: license@arong.eu.org
 2. Subject: "Refund Request - [Your License Key]"
 3. Include your purchase email and reason (optional)
 
@@ -119,7 +119,7 @@ We will process your refund within 2 business days. Refunds are issued to the or
 
 ### 6.1 Email Support
 Professional Edition includes email support:
-- Email: zhurong0525@gmail.com
+- Email: license@arong.eu.org
 - Support is provided without a guaranteed response or resolution time; statutory deadlines remain applicable
 - Support is provided on a best-effort basis
 
@@ -223,13 +223,13 @@ We do not collect your code, build contents, or usage telemetry from obfuscation
 - Support email is handled through Google (Gmail), and encrypted backup copies of license and trial records are kept as described in the Privacy Policy
 
 ### 10.4 Your Rights
-You may contact zhurong0525@gmail.com to request device deactivation, personal-data deletion (including optional trial data or its deduplication record), or access to your license data. Personal-data rights, reasonable identity verification, response deadlines, lawful retention exceptions, and provider/backup handling follow applicable law and the Privacy Policy. A device deactivation request does not itself erase all personal data. No separate universal 30-day deletion guarantee is created by this Agreement.
+You may contact license@arong.eu.org to request device deactivation, personal-data deletion (including optional trial data or its deduplication record), or access to your license data. Personal-data rights, reasonable identity verification, response deadlines, lawful retention exceptions, and provider/backup handling follow applicable law and the Privacy Policy. A device deactivation request does not itself erase all personal data. No separate universal 30-day deletion guarantee is created by this Agreement.
 
 ### 10.5 No Selling of Data
 We do not sell, rent, or share your personal information with third parties for marketing purposes.
 
 ### 10.6 Applicable Data Protection Rights
-Where the GDPR or another data protection law applies to our processing, you retain the rights it provides, subject to its conditions and exceptions. Contact zhurong0525@gmail.com to exercise those rights. This Agreement does not waive them or represent a certification of compliance with every jurisdiction's laws.
+Where the GDPR or another data protection law applies to our processing, you retain the rights it provides, subject to its conditions and exceptions. Contact license@arong.eu.org to exercise those rights. This Agreement does not waive them or represent a certification of compliance with every jurisdiction's laws.
 
 See the [Privacy Policy](PRIVACY_POLICY.md) for details. If this Section 10 and the Privacy Policy differ, the Privacy Policy describes our data practices.
 
@@ -277,7 +277,7 @@ You may not assign this Agreement or your license without our prior written cons
 
 ### 12.7 Contact Information
 For questions about this Agreement:
-- Email: zhurong0525@gmail.com
+- Email: license@arong.eu.org
 - GitHub: https://github.com/zhurong2020/pyobfus
 
 ## 13. Acceptance

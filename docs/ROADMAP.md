@@ -5,8 +5,8 @@ delivery**. Its four pillars are **Protect** (local, framework-aware multi-file
 protection), **Verify** (build/coverage reports, delivery checks and supply-chain
 evidence), **Debug** (private mappings and traceback recovery), and **Deliver**
 (validated packaging, CI and offline licensing). The
-[2026-11-15 review](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md) and
-[2026-12-02 calibration](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md) prioritize
+[2026-11-15 review](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md) and
+[2026-12-02 calibration](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md) prioritize
 evidence-backed delivery and debugging before adding transforms. The December
 review also proposes authorized canary measurement for bytecode recovery claims.
 
@@ -28,10 +28,10 @@ Community; stronger protection and distribution control belong in Pro.
   D9/F is unknown because embedded PE payloads were uninspected; Pro stage C
   is blocked without an isolated licence. The consumer was the builder with
   Python installed, so this is not clean-target or wider-platform evidence.
-- [Core 0.15.0](CORE_0_15_0_RELEASE_2026-11-15.md) shipped bounded PyInstaller
+- [Core 0.15.0](archive/releases/CORE_0_15_0_RELEASE_2026-11-15.md) shipped bounded PyInstaller
   CArchive top-level `--check-delivery` checks. Embedded PYZ/marshalled code and
   unknown members remain explicitly uninspected; no payload is executed.
-- The same [release](CORE_0_15_0_RELEASE_2026-11-15.md) pre-distributed standby
+- The same [release](archive/releases/CORE_0_15_0_RELEASE_2026-11-15.md) pre-distributed standby
   issuer public key `ci-2026-11b`; the Worker still signs with `ci-2026-11`.
 
 ## Done in the 2026-11-16 cycle
@@ -53,8 +53,8 @@ Community; stronger protection and distribution control belong in Pro.
 
 ## Next 6–12 months
 
-Core **0.16.0 shipped on 2026-12-02**; see the [release verification](CORE_0_16_0_RELEASE_2026-12-02.md).
-The [December 6 decision](SESSION_CLOSEOUT_2026-12-06.md) schedules work by
+Core **0.16.0 shipped on 2026-12-02**; see the [release verification](archive/releases/CORE_0_16_0_RELEASE_2026-12-02.md).
+The [December 6 decision](archive/sessions/SESSION_CLOSEOUT_2026-12-06.md) schedules work by
 priority, with approximately one minor release per month. Compatibility and
 semantic fixes can ship as patches. The acceptance criteria below apply to each
 scheduled item.
@@ -139,5 +139,5 @@ reproductions. Keep customer and payment details private.
 - [TODO](TODO.md): what next, in which order.
 - [Execution tracker](ROADMAP_EXECUTION_2026-11-16.md): T0–T7 progress and gates.
 - [Current plan](CURRENT_PLAN_ZH.md): operational truth.
-- [Historical roadmap](ROADMAP_HISTORY_2026-11-16.md): verbatim rationale at
+- [Historical roadmap](archive/progress/ROADMAP_HISTORY_2026-11-16.md): verbatim rationale at
   `764ead1`, including superseded Glama passages; not live status.

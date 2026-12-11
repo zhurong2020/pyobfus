@@ -157,7 +157,7 @@ The server reports that this license is no longer valid. Contact support with yo
 ## Support
 
 For license or billing questions (lost key, invoice, activation problems), email
-**zhurong0525@gmail.com** with the subject "License Activation Issue" and include:
+**license@arong.eu.org** with the subject "License Activation Issue" and include:
 
 - your license key, or the email address used for purchase
 - the exact error message

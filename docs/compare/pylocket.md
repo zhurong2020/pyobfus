@@ -7,7 +7,7 @@ whole job of selling and delivering a Python desktop application
 
 > **Partial refresh — checked 2026-11-15.** New version, protection scope,
 > platform, packaging and pricing facts below use official pages and PyPI
-> metadata from the [2026-11-15 research record](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
+> metadata from the [2026-11-15 research record](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
 > They are vendor descriptions, not new hands-on protection or compatibility
 > tests. Other claims and the retained assessments below keep the
 > **2026-10-02** comparison baseline and were not rechecked in this refresh.
@@ -52,7 +52,7 @@ This is part of the model to evaluate alongside the per-licence price.
 pyobfus’s chosen difference is a local-first workflow with ordinary Python
 Community output, private mapping/traceback restore and verifiable build
 evidence; developers retain control over their source, builds and customer
-relationships ([2026-11-15 assessment](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)).
+relationships ([2026-11-15 assessment](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)).
 
 ## Where PyLocket is genuinely stronger
 

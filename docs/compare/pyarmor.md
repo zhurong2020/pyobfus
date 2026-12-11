@@ -7,7 +7,7 @@ comes back from production.
 
 > **Partial refresh — checked 2026-11-15.** The version, 9.3 script types
 > and environment table below use official documentation and PyPI metadata,
-> as recorded in the [2026-11-15 research](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
+> as recorded in the [2026-11-15 research](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
 > No new protection-strength tests were run. Other claims retain the
 > **2026-10-02** baseline: official 9.2.7 documentation, PyPI metadata and
 > public purchase page, including prices and detailed VMC/ECC behaviour. The free-tier line
@@ -32,7 +32,7 @@ cover native runtime, binding, expiry and packaging paths.
 
 PyArmor offers stronger native/virtualised protection and runtime control than
 pyobfus’s AST approach. That architectural difference is acknowledged in the
-[2026-11-15 assessment](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md),
+[2026-11-15 assessment](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md),
 without claiming a measured reverse-engineering cost.
 
 | Feature | pyobfus | PyArmor |

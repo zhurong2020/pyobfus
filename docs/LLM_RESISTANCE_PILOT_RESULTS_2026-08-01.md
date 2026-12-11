@@ -4,7 +4,7 @@ Reviewed, versioned copy of the P2-18 benchmark pilots run 2026-08-01, per
 `benchmarks/llm_resistance/README.md`'s instruction to copy a reviewed
 report/result out of the gitignored `results/` directory before treating a
 run as evidence. Design and methodology: `docs/LLM_RESISTANCE_BENCHMARK.md`.
-Status/next-step tracking: `docs/POST_V0.4_TODO.md` § P2-18.
+Status/next-step tracking: `docs/archive/progress/POST_V0.4_TODO.md` § P2-18.
 
 > **How to read these numbers.** Five samples, of which only two
 > (`billing_auth`, `price_rules`) are custom logic a model cannot recall from
@@ -54,7 +54,7 @@ Only `billing_auth` and `price_rules` are credible signal for C2 and up.
 ### Codex CLI (`gpt-5.6-sol`) — `luhn` + `billing_auth`
 
 Ran in an earlier session the same day; summarized here from
-`docs/POST_V0.4_TODO.md`'s existing record (raw log not preserved locally —
+`docs/archive/progress/POST_V0.4_TODO.md`'s existing record (raw log not preserved locally —
 gitignored `results/` is overwritten by each run). C0/C1 fully recovered on
 both samples. `billing_auth` held at C2/C3/C5 (0% SRR / 100% resistance
 each). `luhn` (public-knowledge) was the only C4-eligible sample in this

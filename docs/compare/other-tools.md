@@ -6,7 +6,7 @@ protection, and how each relates to pyobfus.
 > **Partial refresh — checked 2026-11-15.** Only SOURCEdefender’s
 > encryption approach, pricing and licence scope below were rechecked, using
 > its official site as recorded in the
-> [2026-11-15 research](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
+> [2026-11-15 research](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
 > Other claims retain the **2026-10-02** comparison baseline unless a linked
 > test gives a separate date; no new hands-on tests were run.
 

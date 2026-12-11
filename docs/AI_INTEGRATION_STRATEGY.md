@@ -2,7 +2,7 @@
 
 **Status**: Strategic plan (2026-04-22)
 **Owner**: Rong Zhu (@zhurong2020)
-**Related docs**: [ROADMAP.md](ROADMAP.md) · [V0.4_EXECUTION_LOG.md](V0.4_EXECUTION_LOG.md) · [COMPARISON.md](COMPARISON.md)
+**Related docs**: [ROADMAP.md](ROADMAP.md) · [V0.4_EXECUTION_LOG.md](archive/progress/V0.4_EXECUTION_LOG.md) · [COMPARISON.md](COMPARISON.md)
 
 ---
 
@@ -215,7 +215,7 @@ All drafts produced with AI assistance are to be **rewritten in the maintainer's
 
 ## 9. Measurement Cadence
 
-Every 2 weeks, append a status block to [V0.4_EXECUTION_LOG.md](V0.4_EXECUTION_LOG.md) with:
+Every 2 weeks, append a status block to [V0.4_EXECUTION_LOG.md](archive/progress/V0.4_EXECUTION_LOG.md) with:
 
 - PyPI downloads (weekly + monthly, separating mirror noise)
 - GitHub stars / issues / forks

@@ -19,9 +19,9 @@
 
 ## 历史档案查阅
 
-- **旧工作约定与计划**见 [AGENTS 历史](AGENTS_MD_HISTORY.md)、
-  [Claude 交接历史](CLAUDE_MD_HISTORY.md)、[当前计划历史](CURRENT_PLAN_HISTORY_2026-11-16.md)、
-  [路线图历史](ROADMAP_HISTORY_2026-11-16.md)及 [TODO 历史](TODO_HISTORY_2026-11-16.md)。
+- **旧工作约定与计划**见 [AGENTS 历史](archive/progress/AGENTS_MD_HISTORY.md)、
+  [Claude 交接历史](archive/progress/CLAUDE_MD_HISTORY.md)、[当前计划历史](archive/progress/CURRENT_PLAN_HISTORY_2026-11-16.md)、
+  [路线图历史](archive/progress/ROADMAP_HISTORY_2026-11-16.md)及 [TODO 历史](archive/progress/TODO_HISTORY_2026-11-16.md)。
 - **按日期找交接和执行证据**时，在 [docs 目录](https://github.com/zhurong2020/pyobfus/tree/main/docs)
   查找 `SESSION_CLOSEOUT_*`、`SESSION_FUNCTIONAL_CLOSEOUT_*`、`EXECUTION_PROGRESS_*` 和
   `COLD_START_PROMPT_*`。这些记录中的待办、版本和授权对应其记录日期。
@@ -34,12 +34,12 @@
   [文档站导航](https://pyobfus.readthedocs.io/)。
 - **已停止支持的解释器与维护资料**见 [Python 3.8 兼容性历史](PYTHON38_COMPATIBILITY.md)、
   [资产检查历史设计](RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_2026-12-02.md)及
-  [本地资产审计](LOCAL_ASSET_AUDIT_2026-11-15.md)。未生效的
+  [本地资产审计](archive/research/LOCAL_ASSET_AUDIT_2026-11-15.md)。未生效的
   [Affiliate 条款草案](legal/AFFILIATE_PROGRAM_TERMS_DRAFT.md)供维护者评审。
 
-- **旧版本、通用示例和独立工具调研**见 [Core 0.1.5 发布摘要](archive/CORE_0_1_5_RELEASE_SUMMARY.md)、
-  [Python 包元数据示例](archive/PACKAGE_INSPECTION.md)和
-  [独立视频保护工具调研](archive/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)。
+- **旧版本、通用示例和独立工具调研**见 [Core 0.1.5 发布摘要](archive/releases/CORE_0_1_5_RELEASE_SUMMARY.md)、
+  [Python 包元数据示例](archive/research/PACKAGE_INSPECTION.md)和
+  [独立视频保护工具调研](archive/research/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)。
 
 优先按日期补充索引。历史文件的现有位置供文档、Issue、PR 和外部链接继续引用。
 以后确需移动时，先检查入链、文档导航和 `exclude_docs`，保留必要的旧路径入口，
@@ -83,7 +83,7 @@
 
 - **2026-12-02 政策通知回信跟踪**：#252 已合并，政策生效日 2027-01-01；维护者已手工发送通知。
   每周一只读检查 Gmail 是否有回复；按需在私有支持记录跟进，不把个人或客户信息写进仓库。
-  不主动重发通知。依据和工程状态见 [12-02 收尾](SESSION_CLOSEOUT_2026-12-02.md)。
+  不主动重发通知。依据和工程状态见 [12-02 收尾](archive/sessions/SESSION_CLOSEOUT_2026-12-02.md)。
 - Open VSX namespace 归属验证：可选，`not verified` 是「未申请」不是「被拒」。
 - **Canopii [`canopii-cli#6`](https://github.com/canopii-dev/canopii-cli/issues/6)
   —— 单次 follow-up 已发，等待上游**。2026-09-23 确认 issue 仍 `OPEN`、0 条上游回复后，

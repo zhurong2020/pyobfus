@@ -25,4 +25,4 @@
 
 - 以 [PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) 为源码和独立发布边界的入口。
   专利材料在仓库外的 `pyobfus-legal/`，早期开发证据在只读归档 `pyobfus-pro-dev/`。
-- 旧的 Claude 开发交接见 [CLAUDE.md 历史档案](docs/CLAUDE_MD_HISTORY.md)。
+- 旧的 Claude 开发交接见 [CLAUDE.md 历史档案](docs/archive/progress/CLAUDE_MD_HISTORY.md)。

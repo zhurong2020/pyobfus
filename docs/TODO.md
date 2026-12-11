@@ -45,7 +45,7 @@
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
 5. **Dependabot PR**：人工审查并合并通过必需检查的更新。自动合并工作流的启动限制见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md#maintainer-handoff)。
 
-同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
+同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
 周期巡检持续进行；不重复已完成的升级通知，后续支持仅记私有记录。
 
 ## 维护者动作清单
@@ -82,7 +82,7 @@
 
 - 离线应用交付优先；不新增项目规模门槛；每轮先验证已有能力、修缺陷再扩面。
 - 工具型 Agent 还原实验自 **10-12 暂停**，不自动恢复；现有 key-exposure 证据足以支撑决策，
-  不因「抗 AI」增加 Community AST 变换。已完成项见 [TODO 历史](TODO_HISTORY_2026-11-16.md)。
+  不因「抗 AI」增加 Community AST 变换。已完成项见 [TODO 历史](archive/progress/TODO_HISTORY_2026-11-16.md)。
 - 资源 embed-data／vault 接应用 key provider 属 P3，L3 方法／嵌套覆盖属 P2；
   descriptor、classmethod/staticmethod、装饰器顺序、`super()`、闭包/nonlocal、继承/override、
   异常映射与覆盖跳过原因先定义；资源契约不直接照搬 L3 provider。
@@ -116,7 +116,7 @@
 - stdio MCP 先准备 MCPB；Smithery 已退役，不再评估投递；Product Hunt 等真实用户信号。
   `pyobfus-review` skill 等实际使用反馈再考虑投递，不为上架而上架。
 - **视频原创保护独立工具（10-23）**：只授权记录；先验证外部创作者需求、平台权益，再定原型。
-  母版／发布记录、水印、疑似搬运比对、人工审核材料见 [调研](archive/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)；
+  母版／发布记录、水印、疑似搬运比对、人工审核材料见 [调研](archive/research/VIDEO_ORIGINALITY_PROTECTION_RESEARCH_2026-10-23.md)；
   不承诺副本自动失效，不改变本队列。仓库／许可／收费未定，未授权实现、采购或发布。
 
 ## Affiliate pilot（未授权实现／部署）
@@ -174,7 +174,7 @@
   403/422 查 key；保留 `docs/google03878b382b498ff9.html` 和 IndexNow key 文件。
 - **搜索后台跟进**：11-16 已核 GSC 规范 `/pyobfus/zh-cn/` 已收录；GSC sitemap 仍显示 11-12 旧的「无法读取」，
   不删除重提，周检复看是否自行刷新。Bing IndexNow 后台未展示记录但 workflow 成功，不能写成零提交或失败，
-  继续观察后台是否补齐。详情见 [11-16 执行进度](EXECUTION_PROGRESS_2026-11-16.md)；只读浏览器步骤在
+  继续观察后台是否补齐。详情见 [11-16 执行进度](archive/progress/EXECUTION_PROGRESS_2026-11-16.md)；只读浏览器步骤在
   `~/projects/workspace-meta/archives/SEARCH_CONSOLE_SETUP_GUIDE_2026-11-07.md` 第 5 步。
 - **月度搜索／AI（每月第一周，下次 2026-12 第一周）**：WebSearch 12 题 + Codex（隔离
   `CODEX_HOME`、中性目录）+ Codebuddy `hy4free` / `deepseek-v4-pro` / `kimi-k3.1-pro`，

@@ -1,6 +1,6 @@
 # Refund Policy
 
-**Last Updated**: November 12, 2025
+**Last Updated**: December 11, 2026
 
 ## 30-Day Money-Back Guarantee
 
@@ -19,7 +19,7 @@ You can request a refund within **30 days** of your purchase date if:
 
 ## How to Request a Refund
 
-1. **Email us** at: zhurong0525@gmail.com
+1. **Email us** at: license@arong.eu.org
 2. **Subject line**: "Refund Request - [Your License Key]"
 3. **Include**:
    - Your purchase email address
@@ -61,7 +61,7 @@ Once your refund is processed:
 
 If you have any questions about our refund policy:
 
-- **Email**: zhurong0525@gmail.com
+- **Email**: license@arong.eu.org
 - **Response time**: Within 24 hours
 
 We're committed to making this right if you're not happy with your purchase.

@@ -141,4 +141,4 @@ When a package or repository boundary changes, update the owning README and
 changelog, this document, [`SUPPORT_MATRIX.md`](SUPPORT_MATRIX.md), and
 [`THREAT_MODEL.md`](THREAT_MODEL.md) when their claims are affected. The
 cross-repository audit and maintenance rule are recorded in
-[`CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md`](https://github.com/zhurong2020/pyobfus/blob/main/docs/CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md).
+[`CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md`](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md).

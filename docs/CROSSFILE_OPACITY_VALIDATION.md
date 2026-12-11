@@ -60,7 +60,7 @@ new traceback format; observing actual provider stdout side effects fixed the
 test. The guard itself already rejected the mismatched interpreter first.
 
 A–E were implemented and merged before the separate package-release step.
-Detailed continuing progress is in [PROGRESS_2026-10-25.md](https://github.com/zhurong2020/pyobfus/blob/main/docs/PROGRESS_2026-10-25.md).
+Detailed continuing progress is in [PROGRESS_2026-10-25.md](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/progress/PROGRESS_2026-10-25.md).
 The release-prep PR #139 merged as `886b8c9`; merged-main CI, CodeQL and
 Packaging passed. The [v0.10.0 release](https://github.com/zhurong2020/pyobfus/releases/tag/v0.10.0)
 and [Zenodo archive](https://doi.org/10.5281/zenodo.23687523) are published.

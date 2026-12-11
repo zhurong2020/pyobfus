@@ -318,7 +318,7 @@ changed — `list_presets()`/`explain_preset()` already returned pyobfus
 0.5.5's `ml` preset correctly at runtime (they read
 `ObfuscationConfig.FRAMEWORK_PRESETS` dynamically under the existing
 `pyobfus>=0.5.1` dependency floor). This release syncs the *static*
-metadata that had drifted, per `docs/DOC_SYNC_AUDIT_2026-08-02.md`.
+metadata that had drifted, per `docs/archive/research/DOC_SYNC_AUDIT_2026-08-02.md`.
 
 ### Changed
 

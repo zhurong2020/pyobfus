@@ -2,7 +2,7 @@
 
 Wires the v0.5 source-string Pro passes into the Core obfuscation pipeline at
 the points proven correct by the 2026-06-18 design probe (see
-``docs/V0.5_RELEASE_PLAN.md``):
+``docs/archive/releases/V0.5_RELEASE_PLAN.md``):
 
     vault            -> PRE-pass  (before Core parse/mangle, so the secret
                                     literals are turned into encrypted bytes

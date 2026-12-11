@@ -2,7 +2,7 @@
 
 Status: implemented and released in pyobfus 0.5.18 / pyobfus-mcp 0.3.9 on
 2026-08-28 after the final user publish gate. Follows
-`docs/FEATURE_EXPANSION_RESEARCH_2026-08-26.md` (candidate 1, GO/P1) and turns
+`docs/archive/research/FEATURE_EXPANSION_RESEARCH_2026-08-26.md` (candidate 1, GO/P1) and turns
 its research decisions into a concrete, code-grounded plan. The implementation
 gate was opened by the user on 2026-08-28; this document remains the contract
 and review record for the released increment.
