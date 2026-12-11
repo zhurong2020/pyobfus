@@ -44,6 +44,8 @@
 3. **发布后观察 0.16.0**：搜集有归因的交付检查反馈；用可归因反馈校正范围；按路线图推进次版本。
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
 5. **Dependabot PR**：人工审查并合并通过必需检查的更新。自动合并工作流的启动限制见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md#maintainer-handoff)。
+6. **下次 Core／MCP 发版后核对联系邮箱**：#286 已把包元数据作者邮箱改为 `license@arong.eu.org`，
+   PyPI 页面要等下次发版才更新；发版后在两个项目页各核对一次。Worker 已于 12-11 部署生效。
 
 同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
 周期巡检持续进行；不重复已完成的升级通知，后续支持仅记私有记录。
