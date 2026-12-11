@@ -8,14 +8,14 @@ the evidence date for each row. Earlier observations remain in [History](#histor
 
 | Channel | Status / deployed packages | Channel label | Required maintainer action | Latest recorded evidence |
 |---|---|---|---|---|
-| PyPI Core | Published: `pyobfus` 0.16.0 | Core tag `v0.16.0` | Follow the 0.17.0 publication handoff when approved | [0.16.0 release](CORE_0_16_0_RELEASE_2026-12-02.md) |
-| PyPI MCP | Published: `pyobfus-mcp` 0.3.17; nine tools | MCP tag `mcp-v0.3.17` | Update registry and Glama pins on the next MCP release | [Release/provenance record](RELEASE_PROVENANCE_VERIFICATION.md) |
+| PyPI Core | Published: `pyobfus` 0.17.0 (2026-12-11) | Core tag `v0.17.0` | None until the next Core release | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
+| PyPI MCP | Published: `pyobfus-mcp` 0.3.18 (2026-12-11); nine tools | MCP tag `mcp-v0.3.18` | Update registry and Glama pins on the next MCP release | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | PyPI runtime | Published: `pyobfus-runtime` 0.1.1 | Runtime version, independent of Core | Keep artifact runtime requirement compatible | [Runtime rollout](Y1_RUNTIME_DISTRIBUTION_DESIGN.md) |
-| GitHub Releases / Zenodo | Core 0.16.0, version DOI `10.5281/zenodo.24735712` | Core release archive | Verify the new archive after 0.17.0 is published | [0.16.0 release verification](CORE_0_16_0_RELEASE_2026-12-02.md) |
+| GitHub Releases / Zenodo | Core 0.17.0, version DOI `10.5281/zenodo.25076576` | Core release archive | Verify the new archive after the next Core release | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | GitHub Action / Marketplace | Listed as **pyobfus scan and build**; v1.1.0 | Moving `v1` → `3237e16`; independent of Core | None; use an exact Core version pin when reproducibility matters | [Channel acceptance](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md) |
 | VS Code Marketplace / Open VSX | Published: extension 0.4.3 in both registries | Extension version | Publish to both registries on the next extension release | [0.15.0 component versions](CORE_0_15_0_RELEASE_2026-11-15.md) and retained September publication records below |
-| Official MCP Registry | Listed: MCP 0.3.17 | Registry server version follows MCP | Publish manually on the next MCP release; a PyPI tag alone does not update it | [Release verification](RELEASE_PROVENANCE_VERIFICATION.md) |
-| Glama | Installs Core 0.16.0 / MCP 0.3.17 | **0.16.1**, Glama's independent release counter | After PyPI publication, update Build steps, run Build & Release, then check installed versions and tools | [2026-12-06 channel evidence](SESSION_CLOSEOUT_2026-12-06.md) |
+| Official MCP Registry | Listed: MCP 0.3.18 (latest) | Registry server version follows MCP | Publish manually on the next MCP release; a PyPI tag alone does not update it. The maintainer runs the device-flow login first | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
+| Glama | Installs Core 0.17.0 / MCP 0.3.18; nine tools | **0.16.2**, Glama's independent release counter | After the next PyPI publication, update Build steps, run Build & Release, then check installed versions and tools | [0.17.0 release verification](CORE_0_17_0_RELEASE_2026-12-11.md) |
 | mcp.so | Listed | Directory listing, not a package version | Routine observation only | Existing 2026-11-16 audit fact baseline; no fresh lookup |
 | Smithery | Offline; merged into Arcade; skill page 404 since 2026-11-07 | Retired channel | Do not present it as a live install route | [November 7 handoff](SESSION_CLOSEOUT_2026-11-07.md) |
 | Claude plugin directory | Blocked by an orphan repository/path lock | No approved public listing | Wait for directory-team release of the lock; do not bypass it with another path | Retained [directory lock record](#history) and 2026-11-16 audit fact baseline |
