@@ -1,8 +1,8 @@
 # pyobfus 当前计划
 
-最新接续见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md)与[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。公开 Core 为 0.16.0，0.17.0 候选及凭据检测修复已合入，候选验收通过，维护者决定暂缓正式发版。12-03 自然备份恢复，T6 于 12-06 结项。
+最新接续见[发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)与[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。12-03 自然备份恢复，T6 于 12-06 结项。
 
-**当前状态（2026-12-08）**：Core 0.16.0 已发布；本文件保留运维事实、开放决定与规则；
+**当前状态（2026-12-11）**：Core 0.17.0 与 MCP 0.3.18 已发布，Glama 待维护者重新构建发布。本文件保留运维事实、开放决定与规则。
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
 [ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
@@ -14,12 +14,12 @@
 
 | 组件 | 当前公开状态 | 证据 / 边界 |
 |---|---|---|
-| Core | **0.16.0**（2026-12-02） | [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
-| MCP | **0.3.17**，九个工具（七 Community + 两个 tier/trial guidance） | [包元数据](../pyobfus_mcp/pyproject.toml)、[工具清单](../pyobfus_mcp/pyobfus_mcp/tool_manifest.json)；Python ≥3.10 |
+| Core | **0.17.0**（2026-12-11） | [发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
+| MCP | **0.3.18**，九个工具（七 Community + 两个 tier/trial guidance） | [包元数据](../pyobfus_mcp/pyproject.toml)、[工具清单](../pyobfus_mcp/pyobfus_mcp/tool_manifest.json)；Python ≥3.10 |
 | runtime / VS Code / Action | **0.1.1 / 0.4.3 / v1.1.0** | Action 移动 `v1` 指向 `3237e16`；各组件独立发布，不随 Core 自动升版 |
-| Glama | 渠道 **0.16.1**（2026-12-06 手工 Build & Release，test `01a24917-19fc-73be-8086-4fd473e301b0` 成功）；Build steps `pyobfus-mcp==0.3.17 pyobfus==0.16.0`，安装日志确认 Core 0.16.0 / runtime 0.1.1，握手与九工具发现通过 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用 |
+| Glama | 渠道 **0.16.1**（2026-12-06 手工 Build & Release，test `01a24917-19fc-73be-8086-4fd473e301b0` 成功）；Build steps `pyobfus-mcp==0.3.17 pyobfus==0.16.0`，安装日志确认 Core 0.16.0 / runtime 0.1.1，握手与九工具发现通过 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用。MCP 0.3.18 / Core 0.17.0 待维护者重新构建发布，见 [TODO](TODO.md#当前执行顺序)。 |
 | 许可 Worker | **`39d425d7`**（2026-11-16，#255 数据保留），回滚 **`209eb969`** | 生产签发 `ci-2026-11`；备用 `ci-2026-11b` 已由 Core 0.15.0 预分发信任，未配 Worker；每周一 03:17 UTC 清扫（设备审计记录 90 天、试用记录到期 180 天后转去重记录） |
-| CITATION / Zenodo | **0.16.0**，2026-12-02，record **24735712** | Concept DOI [10.5281/zenodo.20846053](https://doi.org/10.5281/zenodo.20846053)；本轮已将 `CITATION.cff` 校正到该 record |
+| CITATION / Zenodo | **0.17.0**，2026-12-11，record **25076576** | Concept DOI [10.5281/zenodo.20846053](https://doi.org/10.5281/zenodo.20846053) 指向该记录；[CITATION](../CITATION.cff) 保留 concept DOI。 |
 
 Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次性**、终身更新、
 最多三台设备、30 天退款、免注册五天试用（`pyobfus-trial start`）、邮件支持。
@@ -56,7 +56,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
   #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
   回信和自然备份新鲜度进入周检。产品／Agent／逆向校准见
   [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
-  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。敏感资产检查已由 #272 合入，计划随 Core 0.17.0 / MCP 0.3.18 发布；P1 同批包含 CPython 3.15t Community 构建与调试和按标记选择 mapping。产品站已迁至 pyobfus.dev。
+  [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。#272 的敏感资产检查已随 Core 0.17.0 / MCP 0.3.18 发布；P1 同批包含 CPython 3.15t Community 构建与调试和按标记选择 mapping。产品站已迁至 pyobfus.dev。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
 - 按 [P1–P3 优先级](ROADMAP.md#priorities-and-target-versions)推进，约每月一个次版本。参数改名、复杂 import／H B2/B3、私有下游 Y-1 和更广打包组合另定范围。
 - **F2 工作站／离线迁移**的兼容与验收仍待决定，必须保留终身授权；CI 首阶段已发布，不能重列待实现。
