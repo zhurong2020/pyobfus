@@ -13,7 +13,7 @@ Privacy is a hard requirement. The projection never emits:
 * dependency-index credentials, license state, mappings, buyer/device IDs, or
   any generated output.
 
-See ``docs/V0.5.21_RELEASE_PLAN.md`` and ``docs/SARIF_CODE_SCANNING.md`` for the
+See ``docs/archive/releases/V0.5.21_RELEASE_PLAN.md`` and ``docs/SARIF_CODE_SCANNING.md`` for the
 contract and the CI recipe.
 """
 

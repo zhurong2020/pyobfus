@@ -13,6 +13,6 @@ fixture with a resource file and checks PyInstaller onedir and onefile.
 `--l3` additionally exercises an application key with an isolated local trial;
 it never reads the developer's real trial state. Keep the work directory
 private: it holds mapping, build records and logs. See
-[`docs/ENGINEERING_VALIDATION_2026-10-30.md`](../../../docs/ENGINEERING_VALIDATION_2026-10-30.md)
+[`docs/archive/research/ENGINEERING_VALIDATION_2026-10-30.md`](../../../docs/archive/research/ENGINEERING_VALIDATION_2026-10-30.md)
 for exact tested versions, limitations and reproducible commands. This does
 not add new jobs to the hosted packaging matrix.

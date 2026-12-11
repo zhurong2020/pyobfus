@@ -7,7 +7,7 @@ than to win an argument. Where a competitor is genuinely stronger, it says so.
 > The PyArmor version/environment/mode overview, PyLocket protection/platform/
 > pricing model, Nuitka stable version/Commercial offering, and SOURCEdefender
 > encryption/pricing/licensing facts were rechecked against official documentation
-> and public metadata in the [2026-11-15 research record](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
+> and public metadata in the [2026-11-15 research record](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
 > Other competitor claims retain the 2026-10-02 review date, including PyArmor
 > prices and the feature matrices, unless a dedicated page gives another date.
 > This refresh adds no hands-on competitor tests. Product features,
@@ -165,7 +165,7 @@ or customize tracebacks.
 
 The chosen pyobfus workflow is local-first, with ordinary Python Community
 output, private mapping/traceback restore and verifiable build evidence
-([2026-11-15 research record](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md));
+([2026-11-15 research record](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md));
 these are workflow differences, not a protection-strength benchmark.
 
 **Why pyobfus alone may not be enough for the crown jewels**: pyobfus's protection is AST-level, which means a determined attacker with time can reverse most of the structure. If a single algorithm module is the company's crown jewel, stacking PyArmor Pro's bytecode encryption or Nuitka's native compilation on top of that one module is rational. We don't pretend otherwise.

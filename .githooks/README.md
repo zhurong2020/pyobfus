@@ -36,7 +36,7 @@ When the file is missing, empty, or contains only comments/blank lines, the
 hook prints a one-line notice to stderr and leaves the PII scan inactive;
 the credential and customer-data scans still run.
 
-Origin: the 2026-05-03 privacy cleanup; see `docs/V0.4_EXECUTION_LOG.md`
+Origin: the 2026-05-03 privacy cleanup; see `docs/archive/progress/V0.4_EXECUTION_LOG.md`
 Sessions 13–16 for the engineering history.
 
 **Bypass once** (for unusual cases):
@@ -105,7 +105,7 @@ This is a backstop, not the rule. What belongs in public docs is decided by
 the "Public vs private records" convention in `AGENTS.md`: amounts, dates
 and "company buyer" can identify a customer without any e-mail or ID.
 
-**Allowlisted files**: `.githooks/*` and `docs/V0.4_EXECUTION_LOG.md`
+**Allowlisted files**: `.githooks/*` and `docs/archive/progress/V0.4_EXECUTION_LOG.md`
 (`CUSTOMER_ALLOWLIST_RE` in `pre-commit`). A legitimate public address goes
 into `CUSTOMER_EMAIL_ALLOW_RE`.
 

@@ -4,7 +4,7 @@
 
 相关材料：
 
-- [产品、Agent 与逆向工程路线校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)
+- [产品、Agent 与逆向工程路线校准](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)
 - [Self-dogfooding 实践](SELF_DOGFOODING_BEST_PRACTICES.md)
 - [现有 LLM semantic-recovery benchmark](LLM_RESISTANCE_BENCHMARK.md)
 - [`dogfood/canary/`](https://github.com/zhurong2020/pyobfus/tree/main/dogfood/canary)

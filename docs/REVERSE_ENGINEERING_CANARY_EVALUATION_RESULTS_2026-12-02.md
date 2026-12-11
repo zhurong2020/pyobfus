@@ -37,6 +37,6 @@ pyobfus 的保护功能会把 Python 代码中的名字改成较难读的名字�
 
 准备时核对了 8 个既有源码／向量文件的冻结摘要。每版结果由隔离环境生成；另将每个字节码组再次交给反编译器，36/36 组输出 SHA-256 相同。原始进程日志、逐文件 JSON 结果、重复摘要及验证汇总仅保留在 gitignored `benchmarks/recovery_assessment/results/`，不提交二进制、反编译器下载包或原始输出。
 
-**发布摘要纠正：** 实验开始时发现 [0.16.0 发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)所记 wheel／sdist 摘要与 PyPI 官方 JSON 当前列出的文件摘要不同。本报告及发布核验均采用官方 JSON 返回的 wheel `4d2bcc…a80c` 和 sdist `a0f270…b9b6cb`；实验实际安装 wheel 的 SHA-256 与之匹配。
+**发布摘要纠正：** 实验开始时发现 [0.16.0 发布核验](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/releases/CORE_0_16_0_RELEASE_2026-12-02.md)所记 wheel／sdist 摘要与 PyPI 官方 JSON 当前列出的文件摘要不同。本报告及发布核验均采用官方 JSON 返回的 wheel `4d2bcc…a80c` 和 sdist `a0f270…b9b6cb`；实验实际安装 wheel 的 SHA-256 与之匹配。
 
 本报告是单一开源静态反编译器、少量自有／公开样本、三个解释器版本上的结果。它不代表原始源码全部恢复，也不覆盖 3.9、其他 VM、可执行打包文件、Pro 功能、运行时提取或第二工具。后续只有遇到明确用户疑问、需求证据或可复现产品问题时再扩展；本轮本身不支持新增产品功能或作安全保证。

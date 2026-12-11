@@ -6,9 +6,9 @@
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
 [ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
-[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)与[11-16 运维执行记录](EXECUTION_PROGRESS_2026-11-16.md)保留各自日期的状态快照。
+[12-06 会话收尾](archive/sessions/SESSION_CLOSEOUT_2026-12-06.md)与[11-16 运维执行记录](archive/progress/EXECUTION_PROGRESS_2026-11-16.md)保留各自日期的状态快照。
 
-历史逐字节迁至 [CURRENT_PLAN_HISTORY_2026-11-16.md](CURRENT_PLAN_HISTORY_2026-11-16.md)；其中的旧版本、待办和授权不作为当前指令。
+历史逐字节迁至 [CURRENT_PLAN_HISTORY_2026-11-16.md](archive/progress/CURRENT_PLAN_HISTORY_2026-11-16.md)；其中的旧版本、待办和授权不作为当前指令。
 
 ## 已发布基线与部署
 
@@ -37,7 +37,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
 - 原 0.16.0 改动范围：成员路径为 `<exe>!<member>`，聚合计数、最多 32 个 reader、共享预算；
   可执行成员的输出与输入字节相同不再误报泄漏；带 L3 build report 的冻结目录报 medium
   `delivery.l3_unverified_frozen`，保持 warn。PYZ／marshal 内容仍未检查，不能报告 clean。
-  详细边界见 [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)。
+  详细边界见 [发布核验](archive/releases/CORE_0_16_0_RELEASE_2026-12-02.md)。
 - T5 的 Linux 本地试用证据不替代 Windows Pro 验收。Windows Nuitka 单格仍为
   D1–D8 pass、D9 unknown、总体 partial；不能声称干净目标机或更广平台矩阵已验证。
   参考应用与范围见 [验收记录](DELIVERY_REFERENCE_APP_ACCEPTANCE_2026-11-15.md)及
@@ -55,7 +55,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
 - **T7 已完成**（#250，购买路径文案经维护者审定上线）。**隐私政策更新**已通过 #252 合并；
   #255 Worker 数据保留部署与政策对应关系见[台账](ROADMAP_EXECUTION_2026-11-16.md)。当前顺序转为
   回信和自然备份新鲜度进入周检。产品／Agent／逆向校准见
-  [12-02 研究记录](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
+  [12-02 研究记录](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)、已完成的
   [canary 评估方案](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)与[首轮结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。首轮已覆盖 CPython 3.10／3.12／3.15；3.9 及第二独立工具暂未覆盖，不作推断。#272 的敏感资产检查已随 Core 0.17.0 / MCP 0.3.18 发布；P1 同批包含 CPython 3.15t Community 构建与调试和按标记选择 mapping。产品站已迁至 pyobfus.dev。
   T8 审计本轮仅处理授权范围，不能据此声称全仓审计完成。
 - 按 [P1–P3 优先级](ROADMAP.md#priorities-and-target-versions)推进，约每月一个次版本。参数改名、复杂 import／H B2/B3、私有下游 Y-1 和更广打包组合另定范围。
@@ -82,9 +82,9 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
 - **发布收口**：CITATION 同步与升级通知已完成，不重复通知；后续支持只进主 checkout 的
   私有 `docs/internal/CUSTOMER_SUPPORT_LOG.md`。当前源码仓为 Core 与独立 Action；
   法务目录是真实私有目录，专利证据库只读归档。OneDrive 指定旧父路径已不存在，旧 filter-repo
-  备份已删除，不恢复旧删除待办；资产边界见 [资产审计](LOCAL_ASSET_AUDIT_2026-11-15.md)。
+  备份已删除，不恢复旧删除待办；资产边界见 [资产审计](archive/research/LOCAL_ASSET_AUDIT_2026-11-15.md)。
 - **渠道**：Glama 更新须手动改 Build steps 并点「Build & Release」，只点「Build」不发布；
-  checkout 与 PyPI 安装边界见 [渠道核验](CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
+  checkout 与 PyPI 安装边界见 [渠道核验](archive/releases/CORE_012_CHANNEL_FOLLOWUP_2026-11-04.md)。
   Smithery 已退役，不再投递；mcp.so 与官方 MCP Registry 已收录。Claude plugin 仍被孤立仓库锁阻塞，
   等解除，不换路径绕过或重复提交；账号动作见 [维护者清单](MAINTAINER_ACTIONS.md)。
 - **外部开放事项**：MCP Trust Registry 发布仍需维护者账号／token；Canopii 等上游，唯一一次 follow-up

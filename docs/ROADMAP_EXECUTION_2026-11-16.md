@@ -5,7 +5,7 @@
 的 gate，须维护者逐次明确批准。本文件是本轮唯一进度台账：每项完成后在此更新状态与
 证据链接，再从 [TODO](TODO.md) 移除。
 
-依据：[11-15 竞品与路线复核](COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)。该复核的
+依据：[11-15 竞品与路线复核](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)。该复核的
 0–4 周 P0（公开交付参考应用、Windows Nuitka 单格验收、一个冻结格式的
 `--check-delivery`）与“下一次自然 Core 发版”已在 11-15 完成（Core 0.15.0）；
 Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
@@ -28,7 +28,7 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
 | T3b | 目录扫描对 onedir 内的冻结可执行文件执行 CArchive 检查（T3 发现） | 11-16 | ✅ 完成（随 Core 0.16.0 发布） | 目录扫描与单文件路径给出相同的逐文件检查结果；沿用现有边界；unknown 仍为 unknown；不执行载荷 | [#247](https://github.com/zhurong2020/pyobfus/pull/247) 已合并 `397584b`：参考应用 onedir 目录检查 inspected=1；另修可执行成员「输出与输入一致不算泄漏」误报；Windows CRLF 测试问题已修 |
 | T4 | 需求入口：交付受阻／冻结格式 issue 模板、参考应用反馈入口、3 个指标与 P1/P2 触发门槛 | 11-16 | ✅ 完成 | 门槛写入 ROADMAP 表 | [#245](https://github.com/zhurong2020/pyobfus/pull/245) 已合并：issue 模板、`delivery-blocker` 标签已建、门槛与 90 天停止规则 |
 | T5 | Pro 阶段 C：补 L3 冻结交付验证（改用纯本地试用，未签发许可） | 11-16 | ✅ 完成（随 Core 0.16.0 发布） | 不碰真实密钥；隔离 HOME；缺失／错误密钥失败关闭 | [#248](https://github.com/zhurong2020/pyobfus/pull/248) 已合并 `39503ac`：onefile／onedir 通过；发现并修复冻结目录误报 `l3_build_mismatch` → medium `l3_unverified_frozen`；packaging lane 改为普通安装 runtime |
-| T6 | 12 月第一周搜索／AI 可见性；约 12-04 Core 0.12.0 T+30d（之后逐版本观察并入周检） | 12-01～05 | 完成（含 unknown） | 不将检索命中当 AI 推荐率，不提前完成 12-04 观察 | 12-01 Web 检索／公开页面已留证；T+30d 于 12-06 补记（[观察表](CORE_012_POST_RELEASE_OBSERVATION.md)）；Bing 与可比模型测量记 unknown，转入周检 |
+| T6 | 12 月第一周搜索／AI 可见性；约 12-04 Core 0.12.0 T+30d（之后逐版本观察并入周检） | 12-01～05 | 完成（含 unknown） | 不将检索命中当 AI 推荐率，不提前完成 12-04 观察 | 12-01 Web 检索／公开页面已留证；T+30d 于 12-06 补记（[观察表](archive/releases/CORE_012_POST_RELEASE_OBSERVATION.md)）；Bing 与可比模型测量记 unknown，转入周检 |
 | T7 | 以“自管、可验证交付”整理 Pro 购买路径 | 11-16 | ✅ 完成 | 每条主张有可复现证据；不改价格／条款；落地页合并即上线，合并前维护者审最终文案 | [#250](https://github.com/zhurong2020/pyobfus/pull/250) 已合并 `b250c1e`：维护者审定文案（更积极、四类能力全站统一、入口句精简）；中英文落地页线上已核 |
 | T8 | pyobfus 及相关项目文档审计（多个版本后的一致性复核） | 11-16 | ✅ 完成（#252 于 12-02 合并；通知已发送） | 见下方 T8 方案 | 约 96 条发现；修复：#251 隐私、#253 用户文档、#254 内部入口、Action #5、workspace-meta `0346b80`；后续回信按维护者清单跟踪 |
 
@@ -56,10 +56,10 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
   下一次定时运行及自然备份包含性仍待观察。私有材料在 `docs/internal/retention-acceptance-2026-11-25/`。
 - #252 与通知本地审定稿已补实际部署日；维护者确认避免额外自愿承诺，删除请求改按适用法律处理，
   同步修订固定响应／泄露通知时限、第三方与保护效果边界。通知日期及最终公开文稿仍待审定；未发送、未合并。
-  详见 [11-25 收尾](SESSION_CLOSEOUT_2026-11-25.md)。
+  详见 [11-25 收尾](archive/sessions/SESSION_CLOSEOUT_2026-11-25.md)。
 - 11-26：维护者决定适用法改佛罗里达州（本地定稿与通知稿已改），#252 远端同步／通知日仍待批准。
   首次自然备份未完整完成（本机到 Cloudflare API／云存储的网络超时、一次运行被重启打断），已手动补导出；
-  本地独有资产备份改为加密上云，待解密验证。详见 [11-26 收尾](SESSION_CLOSEOUT_2026-11-26.md)。
+  本地独有资产备份改为加密上云，待解密验证。详见 [11-26 收尾](archive/sessions/SESSION_CLOSEOUT_2026-11-26.md)。
 
 ### 2026-11-25 文稿复核交接
 
@@ -74,7 +74,7 @@ Nuitka 验收结果为 partial（D9 unknown、Pro 阶段 C blocked），见
 ## T8 文档审计方案（2026-11-16 排期）
 
 维护者在连续多个版本（0.12.0–0.15.0 及未发版改动）后要求审计 pyobfus 与所有相关项目的文档。
-沿用 [08-02](DOC_SYNC_AUDIT_2026-08-02.md) 与 [10-02 跨仓](CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md)
+沿用 [08-02](archive/research/DOC_SYNC_AUDIT_2026-08-02.md) 与 [10-02 跨仓](archive/research/CROSS_REPO_DOC_SYNC_AUDIT_2026-10-02.md)
 审计的方法，先出报告再分仓修复；T7 合并后开始，避免与其文案改动冲突。
 
 1. **事实基线**（Claude）：一页当前事实表——各包版本、Glama 渠道、Worker 版本、
@@ -153,7 +153,7 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 - T6：12 题 Web API 检索与公开页面检查已留证；与 11 月隔离 AI 回答不是同一测量口径。
   模型测量待允许启动；GSC/Bing 登录后台与 12-04 观察待接续，独立域名决定仍待证据。
 - 月底复盘及内容实际发布核账已记录；未将旧排期认定完成。私有材料统一在
-  `docs/internal/prerelease-2026-12-01/`；公开接续见 [12-01 收尾](SESSION_CLOSEOUT_2026-12-01.md)。
+  `docs/internal/prerelease-2026-12-01/`；公开接续见 [12-01 收尾](archive/sessions/SESSION_CLOSEOUT_2026-12-01.md)。
 
 ### 12-01 后续：已批准合并与备份清理
 
@@ -175,12 +175,12 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 
 ## 2026-12-02 发布后校准
 
-- Core 0.16.0 已发布；PR #268 merge commit `6551c9e`，发布 workflow run `46794814520` 成功，47/47 main CI matrix 与 packaging lane 通过。验收边界和哈希见 [发布核验](CORE_0_16_0_RELEASE_2026-12-02.md)。此前“12 月中旬前无计划发版”是旧决策快照，不再适用于当前发布状态。
+- Core 0.16.0 已发布；PR #268 merge commit `6551c9e`，发布 workflow run `46794814520` 成功，47/47 main CI matrix 与 packaging lane 通过。验收边界和哈希见 [发布核验](archive/releases/CORE_0_16_0_RELEASE_2026-12-02.md)。此前“12 月中旬前无计划发版”是旧决策快照，不再适用于当前发布状态。
 - #252 于 12-02 合并至 `80c1285`；政策／条款有效日 2027-01-01。维护者确认通知邮件已手工发送。后续只跟踪回信，不保存客户身份或邮件正文到本仓。
 - 下一次自然 Google Drive 备份和整体镜像验收仍未通过／完成：12-02 KV 导出超时，暂存 I/O 报错，标记仍停在 11-21。运维项与 Core 发布互不构成 gate。
 - T6 部分完成：已查询 GSC，但当期量级为 7 clicks / 48 impressions；Bing、可比模型测量和 12-04 Core 0.12.0 T+30d 观察仍待完成。不能从小样本推导增长或域名决策。
 - 公开 GitHub 主仓核验时无开放 issue／PR；这是“未见登记请求”，不是无用户需求证明。
-- 12-02 路线研究见 [产品、Agent 与逆向工程校准](COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。核心方向未反转；补入 CLI + MCP + Skills／插件的分层 Agent 策略，并将 pycdc-rs 3.15 反编译声称作为有待复现的风险信号。独立[canary 评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)首轮已完成：pyobfus 0.16.0、pycdc v0.8.4、CPython 3.10/3.12/3.15；21/21 个产物每版均可编译且与各条件输入 AST 完全一致，行为向量全通过，36/36 重复解码组输出相同。详见[结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。3.9 和第二独立工具未测，不作外推；无产品代码改动依据。
+- 12-02 路线研究见 [产品、Agent 与逆向工程校准](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。核心方向未反转；补入 CLI + MCP + Skills／插件的分层 Agent 策略，并将 pycdc-rs 3.15 反编译声称作为有待复现的风险信号。独立[canary 评估计划](REVERSE_ENGINEERING_CANARY_EVALUATION_PLAN_2026-12-02.md)首轮已完成：pyobfus 0.16.0、pycdc v0.8.4、CPython 3.10/3.12/3.15；21/21 个产物每版均可编译且与各条件输入 AST 完全一致，行为向量全通过，36/36 重复解码组输出相同。详见[结果](REVERSE_ENGINEERING_CANARY_EVALUATION_RESULTS_2026-12-02.md)。3.9 和第二独立工具未测，不作外推；无产品代码改动依据。
 - 发布后发现 `CITATION.cff` 仍标 0.15.0；已更新 v0.16.0 与 Zenodo record 24735712，随 #269 于 12-03 合并。
 
 12-03：#269 合并；12-03 自然备份含 Google Drive 上传已成功（备份验收关闭）；canary 研究已完成；敏感资产检查设计已评审，实现待批准。
@@ -190,7 +190,7 @@ ROADMAP Delivery 表的 Community 候选；**11-16 维护者批准实施**（任
 12-06：维护者选择实现敏感资产检查（`--sensitive-assets-manifest`，CLI＋MCP，JSON 兼容扩展、不升 version）；无头 Codex 实现两轮，Claude 审核并复跑全部测试根。
 
 12-06：#272 已合并至 1c11fe8。T6 已结项。敏感资产检查列入 0.17.0 / MCP 0.3.18。
-[12-06 会话收尾](SESSION_CLOSEOUT_2026-12-06.md)记录 P1–P3 排期。
+[12-06 会话收尾](archive/sessions/SESSION_CLOSEOUT_2026-12-06.md)记录 P1–P3 排期。
 
 12-08：产品站迁移 #273、接续 #274 和依赖更新 #275/#276 已合并。
 [Pages 部署](https://github.com/zhurong2020/pyobfus/actions/runs/48003954323)

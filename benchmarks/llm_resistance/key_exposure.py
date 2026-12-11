@@ -1,6 +1,6 @@
 """Deterministic limits of L3 protection, measured without any model.
 
-The agent experiments (docs/AI_ERA_PROTECTION_ROADMAP_2026-10-12.md §13) should
+The agent experiments (docs/archive/research/AI_ERA_PROTECTION_ROADMAP_2026-10-12.md §13) should
 not spend subscription quota rediscovering two facts that a short script can
 show for any artifact built from the maintained synthetic corpus:
 

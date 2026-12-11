@@ -37,7 +37,7 @@ before relying on it. These files do not guarantee a client will load them.
 
 These templates teach an agent *about* pyobfus inside your repo. If you'd
 rather install a ready-made **skill** that drives the whole protect-and-verify
-workflow on demand, see [`../../skills/`](../../skills/) (Claude Code plugin).
+workflow on demand, see [`../../skills/`](../../skills) (Claude Code plugin).
 
 ## Contributing
 

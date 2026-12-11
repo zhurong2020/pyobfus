@@ -913,7 +913,7 @@ three renaming bugs that 0.5.32 already had (see Fixed).
 
 - **Links in the README no longer break on PyPI.** README.md is the package
   long_description, and PyPI resolves relative links against the project page
-  rather than the repository, so `](pyobfus_mcp/)` pointed at
+  rather than the repository, so `](pyobfus_mcp)` pointed at
   `https://pypi.org/project/pyobfus/pyobfus_mcp/`, which does not exist. All 46
   of them were affected and all now use absolute repository URLs. A CI check
   fails on the next one, since the GitHub rendering of the same file is
@@ -1791,7 +1791,7 @@ parameterization and lands in **0.5.1**.
 
 ## [0.4.0] - 2026-04-22
 
-**AI-native release.** Ten features shipped in one day around a single theme: making pyobfus the Python obfuscator that AI coding agents (Claude Code, Cursor, Windsurf, Zed) can actually use. Reshape v0.4 goals toward adoption + AI-native integration (see `docs/ROADMAP.md`, `docs/AI_INTEGRATION_STRATEGY.md`, `docs/V0.4_EXECUTION_LOG.md`).
+**AI-native release.** Ten features shipped in one day around a single theme: making pyobfus the Python obfuscator that AI coding agents (Claude Code, Cursor, Windsurf, Zed) can actually use. Reshape v0.4 goals toward adoption + AI-native integration (see `docs/ROADMAP.md`, `docs/AI_INTEGRATION_STRATEGY.md`, `docs/archive/progress/V0.4_EXECUTION_LOG.md`).
 
 ### Added — P0 Core Features
 
@@ -1824,7 +1824,7 @@ parameterization and lands in **0.5.1**.
 
 ### Documentation
 
-- New: `docs/AI_INTEGRATION_STRATEGY.md`, `docs/V0.4_EXECUTION_LOG.md`.
+- New: `docs/AI_INTEGRATION_STRATEGY.md`, `docs/archive/progress/V0.4_EXECUTION_LOG.md`.
 - Updated: `docs/ROADMAP.md` fully reshaped around P0/P1 priorities with effort estimates.
 - Updated: `README.md` AI-native features section, `CHANGELOG.md` (this entry).
 

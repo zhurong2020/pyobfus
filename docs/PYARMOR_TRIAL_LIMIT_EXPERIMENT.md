@@ -152,4 +152,4 @@ Re-run this experiment when:
 - PyArmor official license comparison: <https://pyarmor.readthedocs.io/en/latest/licenses.html>
 - PyArmor docs landing: <https://pyarmor.readthedocs.io/>
 - This experiment was cited in the 2026 launch-article drafts (English article and Chinese posts), archived privately since 2026-11-07.
-- Verified-facts table reference: `docs/POST_V0.4_TODO.md` § "Verified facts baseline"
+- Verified-facts table reference: `docs/archive/progress/POST_V0.4_TODO.md` § "Verified facts baseline"

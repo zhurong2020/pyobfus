@@ -254,7 +254,7 @@ benchmarks/llm_resistance/
 
 ## Round 2 protocol (2026-10-12)
 
-Set by the AI-era roadmap review (`docs/AI_ERA_PROTECTION_ROADMAP_REVIEW_CLAUDE_2026-10-12.md` §6,
+Set by the AI-era roadmap review (`docs/archive/research/AI_ERA_PROTECTION_ROADMAP_REVIEW_CLAUDE_2026-10-12.md` §6,
 roadmap §13). Research evidence for choosing techniques, not marketing.
 
 **Accounts.** Only the maintainer's subscriptions, through `CodexCliAttacker` (ChatGPT login) and

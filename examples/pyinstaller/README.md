@@ -76,7 +76,7 @@ ValueError: Unknown pricing tier: bogus_tier
 ```
 
 This is the same AI-debuggable-in-production story as the
-[`ai_debugging`](../ai_debugging/) example — bundling to a single exe for
+[`ai_debugging`](../ai_debugging) example — bundling to a single exe for
 distribution doesn't cost you the ability to reverse a production
 traceback back to readable names.
 
@@ -84,7 +84,7 @@ traceback back to readable names.
 
 - Obfuscate the *entire project* before pointing PyInstaller at the entry
   script, not just the entry file, if your app spans multiple modules —
-  see the [`multifile`](../multifile/) example for a project-level
+  see the [`multifile`](../multifile) example for a project-level
   `pyobfus.yaml` config.
 - PyInstaller's own name-mangling-adjacent option (`--strip`) only strips
   debug symbols from the compiled bootloader; it does not touch your

@@ -6,7 +6,7 @@ distribution workflow rather than source-to-source transformation.
 
 > **Partial refresh — checked 2026-11-15.** Version and Commercial feature/
 > price facts use official documentation in the
-> [2026-11-15 research record](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
+> [2026-11-15 research record](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md).
 > No new hands-on compilation, performance or protection tests were run.
 > Other comparison claims retain the **2026-10-02** baseline; the
 > traceback key-management discussion retains its **2026-08** review date.
@@ -69,7 +69,7 @@ one-way trapdoor.
 The 2026-11-15 assessment treats the tools as complementary: pyobfus provides
 project-level name protection, checks, private mapping and verifiable build
 evidence; Nuitka provides final native-binary delivery
-([research record](../COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)). This is a
+([research record](https://github.com/zhurong2020/pyobfus/blob/main/docs/archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)). This is a
 workflow choice, not new validation of a packaging combination.
 
 The retained compilation observation (2026-10-02) is that Nuitka keeps
