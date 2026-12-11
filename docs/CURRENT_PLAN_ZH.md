@@ -2,7 +2,7 @@
 
 最新接续见[发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)与[执行台账](ROADMAP_EXECUTION_2026-11-16.md)。12-03 自然备份恢复，T6 于 12-06 结项。
 
-**当前状态（2026-12-11）**：Core 0.17.0 与 MCP 0.3.18 已发布，Glama 构建测试已通过，渠道发布待维护者创建。本文件保留运维事实、开放决定与规则。
+**当前状态（2026-12-11）**：Core 0.17.0 与 MCP 0.3.18 已发布，Glama 渠道 0.16.2 已发布。本文件保留运维事实、开放决定与规则。
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md) 是唯一任务进度账，
 [TODO](TODO.md) 管执行顺序，[维护者动作](MAINTAINER_ACTIONS.md) 管外部账号与等待。
 [ROADMAP](ROADMAP.md) 是活跃的 6–12 个月路线图。
@@ -17,7 +17,7 @@
 | Core | **0.17.0**（2026-12-11） | [发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)；Python 3.9–3.15；跨文件 L3 不支持 free-threaded 3.15t |
 | MCP | **0.3.18**，九个工具（七 Community + 两个 tier/trial guidance） | [包元数据](../pyobfus_mcp/pyproject.toml)、[工具清单](../pyobfus_mcp/pyobfus_mcp/tool_manifest.json)；Python ≥3.10 |
 | runtime / VS Code / Action | **0.1.1 / 0.4.3 / v1.1.0** | Action 移动 `v1` 指向 `3237e16`；各组件独立发布，不随 Core 自动升版 |
-| Glama | 渠道 **0.16.1**（2026-12-06 手工 Build & Release，test `01a24917-19fc-73be-8086-4fd473e301b0` 成功）；Build steps `pyobfus-mcp==0.3.17 pyobfus==0.16.0`，安装日志确认 Core 0.16.0 / runtime 0.1.1，握手与九工具发现通过 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用。12-11 构建测试 `01a262f0-9fb5-7a61-8b68-2b21f7eeea42` 成功（Build steps 已改为 `pyobfus-mcp==0.3.18 pyobfus==0.17.0`，安装日志确认 Core 0.17.0 / MCP 0.3.18 / runtime 0.1.1，握手版本 0.3.18，九工具发现通过）；由该构建创建渠道发布待维护者操作，见 [TODO](TODO.md#当前执行顺序)。 |
+| Glama | 渠道 **0.16.2**（2026-12-11 构建测试 `01a262f0-9fb5-7a61-8b68-2b21f7eeea42` 成功并发布）；Build steps `pyobfus-mcp==0.3.18 pyobfus==0.17.0`，安装日志确认 Core 0.17.0 / MCP 0.3.18 / runtime 0.1.1，握手版本 0.3.18，九工具发现通过 | 渠道标签独立递增；构建、握手与工具发现已核，不代表每个工具逐项业务调用。安装来自 PyPI；后台 pinned commit 与镜像内容无关 |
 | 许可 Worker | **`39d425d7`**（2026-11-16，#255 数据保留），回滚 **`209eb969`** | 生产签发 `ci-2026-11`；备用 `ci-2026-11b` 已由 Core 0.15.0 预分发信任，未配 Worker；每周一 03:17 UTC 清扫（设备审计记录 90 天、试用记录到期 180 天后转去重记录） |
 | CITATION / Zenodo | **0.17.0**，2026-12-11，record **25076576** | Concept DOI [10.5281/zenodo.20846053](https://doi.org/10.5281/zenodo.20846053) 指向该记录；[CITATION](../CITATION.cff) 保留 concept DOI。 |
 

@@ -8,7 +8,7 @@ free-threaded preflight rejection.
 Core 0.17.0 and MCP 0.3.18 were published on 2026-12-11. The candidate evidence
 and publication checklist below are retained for reference. See the
 [release verification record](CORE_0_17_0_RELEASE_2026-12-11.md) for final checks,
-publication evidence and the open Glama follow-up.
+publication evidence and the Glama channel release.
 
 ## Candidate evidence
 
