@@ -179,10 +179,11 @@
   不删除重提，周检复看是否自行刷新。Bing IndexNow 后台未展示记录但 workflow 成功，不能写成零提交或失败，
   继续观察后台是否补齐。详情见 [11-16 执行进度](archive/progress/EXECUTION_PROGRESS_2026-11-16.md)；只读浏览器步骤在
   `~/projects/workspace-meta/archives/SEARCH_CONSOLE_SETUP_GUIDE_2026-11-07.md` 第 5 步。
-- **月度搜索／AI（每月第一周，下次 2026-12 第一周）**：WebSearch 12 题 + Codex（隔离
-  `CODEX_HOME`、中性目录）+ Codebuddy `hy4free` / `deepseek-v4-pro` / `kimi-k3.1-pro`，
-  Bing AI Performance；方法见私有 `docs/internal/geo-observations/2026-11-07-baseline.md`。
-  同时复核 ChatGPT 联网 #1/#3/#8/#10 与行号还原 #4/#11，保留可比口径。
+- **月度搜索／AI（每月第一周，下次 2027-01 第一周）**：WebSearch 12 题 + Codex（隔离
+  `CODEX_HOME`、中性目录，`gpt-6-astra` low）+ Codebuddy 默认模型（12 月起为 `hy4flash-free`）/
+  `deepseek-v4-pro` / `kimi-k3.1-pro`；模型替换须在记录中注明。12 月轮已于 12-14 完成，
+  方法与结果见私有 `docs/internal/geo-observations/2026-12-14-baseline.md`。
+  Bing AI Performance、ChatGPT 联网 #1/#3/#8/#10 与行号还原 #4/#11 需维护者本人浏览器复核，保留可比口径。
 
 ## 已研究、明确延后／不做
 
