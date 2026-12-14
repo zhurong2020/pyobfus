@@ -31,6 +31,14 @@
 - [ ] **域名迁移复查**。线上 robots 与 sitemap 已部署，继续在 Search Console 确认抓取状态。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
 - [ ] **0.18.0**。先设计 Pro L3 类方法／嵌套函数，增加 Agent 工作流互通测试。
+- [ ] **AI 助手拒答测试**（12-14 批准，待 Codex 额度排期）。用 Claude Code、Codex、Codebuddy
+  （默认模型、`kimi-k3.1-pro`、`deepseek-v4-pro`），模拟用户让 Agent 通过 pyobfus MCP／skill 保护
+  自己的项目；两组措辞对照（商业交付与授权合规／防逆向与反调试），记录完成、降级或拒绝及触发词。
+  若两组都不拒答，只在月度复测中增加「拒答」一栏；若有差异，再单独提 PR 调整 MCP 工具描述、
+  skills 与 llms 文件的用途表述（写明只处理用户自己拥有的代码，功能名称照实保留）。
+  原始结果只进私有 `docs/internal/geo-observations/`。
+- [ ] **恢复还原实验：key-exposure 基准用当前前沿模型重跑**（12-14 批准恢复，待 Codex 额度排期）。
+  只更新证据，不新增 Community AST 变换；结果用于校准公开主张与 0.18.0 L3 优先级。
 - [ ] **0.19.0+**。Pro 资源密钥提供器与有限范围的 Nuitka 载荷检查。
 
 ### 其余接续队列
@@ -84,8 +92,8 @@
 ## 增强路线复核（2026-10-12 · 实施前 gate）
 
 - 离线应用交付优先；不新增项目规模门槛；每轮先验证已有能力、修缺陷再扩面。
-- 工具型 Agent 还原实验自 **10-12 暂停**，不自动恢复；现有 key-exposure 证据足以支撑决策，
-  不因「抗 AI」增加 Community AST 变换。已完成项见 [TODO 历史](archive/progress/TODO_HISTORY_2026-11-16.md)。
+- 工具型 Agent 还原实验 10-12 暂停，**12-14 维护者批准恢复**（见上方执行顺序，范围限于用当前
+  模型重跑 key-exposure 基准）；仍不因「抗 AI」增加 Community AST 变换。已完成项见 [TODO 历史](archive/progress/TODO_HISTORY_2026-11-16.md)。
 - 资源 embed-data／vault 接应用 key provider 属 P3，L3 方法／嵌套覆盖属 P2；
   descriptor、classmethod/staticmethod、装饰器顺序、`super()`、闭包/nonlocal、继承/override、
   异常映射与覆盖跳过原因先定义；资源契约不直接照搬 L3 provider。
@@ -134,7 +142,8 @@
 
 ## 内容节奏与待选题
 
-- DEV 英文每两周一篇，维护者发布，草稿经 tech-deai 并注明 AI 辅助；WP 中文每月一篇且中文首发，
+- **DEV 英文（12-14 改）：停止两周一篇的固定节奏，只在有真实事故复盘或实测数据时写**
+  （4 篇阅读 34–136，从未出现 dev.to 来源；阅读最高的是事故复盘）。维护者发布，草稿经 tech-deai 并注明 AI 辅助；WP 中文每月一篇且中文首发，
   维护者跑 findata `~/projects/findata/content/publish.py`，自动推 Discord，再考虑知乎人工改写并附原文链接（09-27 只选定渠道，未开动）。
 - DEV 个人资料链接 GitHub、X 简介标注 pyobfus maintainer 的旧清单项仍须核状态，
   不据 09-28～10-11 的旧排期认定完成。
@@ -146,8 +155,11 @@
 - 未发布选题：打包前混淆（PyInstaller/Nuitka cookbook，回应编译后改名无意义的误解）；
   诚实对比（含 Opy／python-minifier）；AI 还原基准（仅 5 样本）；混淆后 AI 排障（真实 mapping／
   marker／unmap／MCP／VS Code 命令，只讲自有代码，不写空泛「专为 AI 优化」）。
-  第 7 篇先于第 5 篇；**12 月第 5、3 篇 + WP 月度篇，第 6 篇顺延 1 月**，
-  第 6 篇的发版频率复盘须使用 10-25 数据。webhook 题材默认不写，等维护者决定。
+  上述 DEV 编号排期随 12-14 节奏调整作废，选题保留供事件驱动时取用；
+  第 6 篇（发版频率复盘）若写，须使用 10-25 数据。
+- **文档补缺优先于博客（12-14 复测）**：连续两个月无 AI 环境提及的问题，优先在文档站补直接回答的页面：
+  中文「混淆后报错定位原函数」（`--unmap`）、PyInstaller 能否保护源码、交付前保护清单、
+  Nuitka／PyInstaller／混淆各自解决的问题。以下月复测是否提及为指标；连续两月仍无提及则停该题。webhook 题材默认不写，等维护者决定。
 - 草稿只放 gitignored `docs/internal/content-*/`，不进公开 `_drafts/`；自然备份检查包含性。
   发布后可选记真实 URL、日期与 +24h/+7d/+30d，原稿仍可私有。
 - 每周看 GitHub 来源与每篇 DEV 作者后台阅读数；**14 天内 dev.to/reddit ≥10 独立访客**，
