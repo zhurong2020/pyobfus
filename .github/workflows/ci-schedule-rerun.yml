@@ -1,0 +1,53 @@
+# Re-run a scheduled CI run once when hosted runners never picked up a job.
+#
+# From 2026-12-11 the daily 21-cell CI run kept failing because one to four
+# macOS cells were "not acquired by Runner of type hosted even after multiple
+# attempts" (GitHub's macOS arm64 capacity notice). Those jobs were cancelled
+# with no steps executed, so the red run said nothing about the code. A retry
+# inside the job cannot help: the job never starts.
+#
+# This workflow re-runs the failed and cancelled jobs of that run exactly once,
+# and only when at least one job was cancelled without running a step. A run
+# that failed for any other reason is left alone, so a real test failure still
+# notifies the owner on the first attempt. A second attempt that also loses
+# runners stays red.
+
+name: CI schedule rerun
+
+on:
+  workflow_run:
+    workflows: [ CI ]
+    types: [ completed ]
+
+permissions:
+  contents: read
+
+jobs:
+  rerun:
+    name: Re-run jobs that never got a runner
+    if: >-
+      github.event.workflow_run.event == 'schedule' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+    - name: Re-run once if a job was never acquired
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REPO: ${{ github.repository }}
+        RUN_ID: ${{ github.event.workflow_run.id }}
+      run: |
+        set -euo pipefail
+        unacquired=$(gh api --paginate "repos/$REPO/actions/runs/$RUN_ID/attempts/1/jobs?per_page=100" \
+          --jq '[.jobs[] | select(.conclusion == "cancelled" and ((.steps // []) | length) == 0) | .name] | .[]')
+        if [ -z "$unacquired" ]; then
+          echo "No job was left without a runner; leaving run $RUN_ID as it is."
+          exit 0
+        fi
+        echo "Jobs cancelled before any step ran:"
+        printf '  %s\n' "$unacquired"
+        gh run rerun "$RUN_ID" --failed -R "$REPO"
+        echo "Requested a re-run of the failed and cancelled jobs of run $RUN_ID."
