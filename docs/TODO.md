@@ -37,7 +37,10 @@
   取消任务时自动重跑一次失败任务；其他失败不重跑。合并后观察一周：若重跑仍常失败，再考虑定时矩阵
   的 macOS 只跑 3.9/3.14/3.15（发版前手动 21 格不变）。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
-- [ ] **0.18.0**。先设计 Pro L3 类方法／嵌套函数，增加 Agent 工作流互通测试。
+- [ ] **0.18.0**。L3 类方法／嵌套函数的首批设计已完成：[CROSSFILE_L3_METHODS_DESIGN](CROSSFILE_L3_METHODS_DESIGN.md)
+  （定义了 super／`__class__` 单元、装饰器顺序、classmethod/staticmethod、descriptor 边界、继承 override、
+  异常映射、嵌套函数与 8 个拒绝理由码；只交设计未实现）。下一步待维护者批准后按该文档 §6 验收条件实现，
+  并增加 Agent 工作流互通测试。
 - [ ] **AI 助手拒答测试**（12-14 批准，待 Codex 额度排期）。用 Claude Code、Codex、Codebuddy
   （默认模型、`kimi-k3.1-pro`、`deepseek-v4-pro`），模拟用户让 Agent 通过 pyobfus MCP／skill 保护
   自己的项目；两组措辞对照（商业交付与授权合规／防逆向与反调试），记录完成、降级或拒绝及触发词。

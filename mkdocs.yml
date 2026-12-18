@@ -22,6 +22,7 @@ exclude_docs: |
   # Unimplemented proposal; reviewed in GitHub before product documentation.
   CROSSFILE_PARAMETER_RENAMING_DESIGN.md
   CROSSFILE_MODULE_ATTRIBUTE_DESIGN.md
+  CROSSFILE_L3_METHODS_DESIGN.md
   # Dated design and operational records remain available from the maintainer index.
   RESOURCE_LEAK_CHECK_IMPLEMENTATION_DESIGN_*.md
   RESOURCE_LEAK_CHECK_SCOPE_*.md
