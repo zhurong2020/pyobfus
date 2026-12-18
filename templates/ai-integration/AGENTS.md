@@ -125,3 +125,5 @@ self-verifying tool replaces the whole scan→init→obfuscate→verify sequence
 Same JSON schema family. Zero CLI parsing overhead. Each response carries a
 machine-readable `next_tool` (`{tool, reason, args}`) — chain on it rather than
 re-parsing the prose `ai_hint`.
+
+Core 0.18.0 preview (unreleased) extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.

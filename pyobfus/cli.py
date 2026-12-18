@@ -220,7 +220,7 @@ def _echo_pro_import_hint() -> None:
     "--crossfile-opacity",
     is_flag=True,
     help="(Pro, preview) Opt in to multi-module L3 + application-key mode. "
-    "TOML-only top-level synchronous functions, --jobs 1, application key, "
+    "TOML-selected synchronous functions, plain methods and self-contained nested defs, --jobs 1, application key, "
     "fresh output and private mapping paths. Same CPython minor/GIL; encrypted "
     "frames restore names only. Register provider before package import.",
 )
