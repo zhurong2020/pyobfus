@@ -246,3 +246,219 @@ def test_fresh_names_avoid_except_handler_binding():
 @pytest.fixture(autouse=True)
 def _authorized_transform(active_pro_trial):
     """Transform unit tests run with a synthetic trial in the test home."""
+
+
+@pytest.mark.parametrize(
+    "source,path,reason",
+    [
+        (
+            "def outer():\n def target(): return 1\n def writer():\n  nonlocal target\n  target=None",
+            "outer.target",
+            "nonlocal_target",
+        ),
+        ("def outer(x):\n def f(): return x", "outer.f", "closure_captures_locals"),
+        (
+            "def factory(x):\n class K:\n  @staticmethod\n  def m(): return x",
+            "factory.K.m",
+            "closure_captures_locals",
+        ),
+        (
+            "def factory(x):\n class K:\n  def m(self): return super(),x",
+            "factory.K.m",
+            "unsupported_class_cell_usage",
+        ),
+        ("class C:\n def m(self): return __class__", "C.m", "unsupported_class_cell_usage"),
+        ("class C:\n def m(self): return super(C,self)", "C.m", "unsupported_class_cell_usage"),
+        ("class C:\n def m(self): return super()", "C.m", "unsupported_class_cell_usage"),
+        ("class C:\n @staticmethod\n def m(): yield 1", "C.m", "generator_function"),
+        ("class C:\n @staticmethod\n async def m(): return 1", "C.m", "async_function"),
+        ("class C:\n def m(self): yield super()", "C.m", "generator_function"),
+        (
+            "class C:\n @property\n def m(self): yield super()",
+            "C.m",
+            "unsupported_method_decorator",
+        ),
+        ("class C:\n @custom\n def m(self): pass", "C.m", "unsupported_method_decorator"),
+        (
+            "class C:\n @classmethod\n @staticmethod\n def m(): pass",
+            "C.m",
+            "unsupported_method_decorator",
+        ),
+        (
+            "class C:\n staticmethod=lambda f:f\n @staticmethod\n def m(): pass",
+            "C.m",
+            "unsupported_method_decorator",
+        ),
+        (
+            "def factory(staticmethod):\n class C:\n  @staticmethod\n  def m(): pass",
+            "factory.C.m",
+            "unsupported_method_decorator",
+        ),
+        ("def outer():\n @staticmethod\n def f(): pass", "outer.f", "unsupported_method_decorator"),
+        ("def outer():\n def f(): pass", "outer", "nested_def_or_class"),
+        ("def outer():\n def f(): pass", "outer outer.f", "overlapping_encrypted_targets"),
+        (
+            "class A:\n def m(self): pass\nclass B:\n def m(self): pass",
+            "A.m B.m",
+            "ambiguous_traceback_identity",
+        ),
+        ("class C:\n def m(self): pass\n alias=m", "C.m", "rebound_method_alias"),
+        ("class C:\n def m(self): pass\n alias=m", "C.alias", "rebound_method_alias"),
+        ("class C:\n @property\n def m(self): pass\n alias=m", "C.m", "rebound_method_alias"),
+        ("class C:\n def m(self): pass\n del m", "C.m", "deleted_at_module_level"),
+        ("class C:\n def m(self): pass\n import x as m", "C.m", "shadowed_by_import"),
+        ("class C:\n def m(self): pass\n m=None", "C.m", "rebound_at_module_level"),
+        ("class C:\n def m(self): pass\n def m(self): pass", "C.m", "duplicate_module_binding"),
+        ("class C:\n if True:\n  def m(self): pass", "C.m", "method_not_stable"),
+        ("class C:\n def m(self): pass\nC.m=None", "C.m", "dynamic_method_binding"),
+        (
+            "class C:\n def f(self):\n  class D:\n   def m(self): pass",
+            "C.f.D.m",
+            "unsupported_nested_class",
+        ),
+        ("class C(metaclass=Meta):\n def m(self): pass", "C.m", "dynamic_method_binding"),
+        (
+            "class C:\n def __prepare__(self): pass\n def m(self): pass",
+            "C.m",
+            "dynamic_method_binding",
+        ),
+    ],
+)
+def test_scoped_rejections(source, path, reason):
+    with pytest.raises(CrossfileOpacityAdapterError, match=reason):
+        _build(source, path.split())
+
+
+@pytest.mark.parametrize(
+    "hook", ["__new__", "__set_name__", "__class_getitem__", "__init_subclass__"]
+)
+def test_whole_host_rejected(hook):
+    with pytest.raises(CrossfileOpacityAdapterError, match="unsupported_class_creation_hook"):
+        _build(f"class C:\n def {hook}(self): pass\n def m(self): pass", ["C.m"])
+
+
+def test_scoped_dispatch_and_early_nested_definition():
+    import ast
+
+    source = """
+import builtins
+s = super
+class Base:
+    def m(self): return 7
+class C(Base):
+    __slots__ = ()
+    def m(self): return s(C,self).m()+1
+    @classmethod
+    def cm(cls,x=2): return cls.__name__,x
+    @builtins.staticmethod
+    def sm(x,*,factor=3):
+        if x < 0: raise ValueError(x)
+        return x*factor
+def factory():
+    class K:
+        @staticmethod
+        def answer(): return 42
+    return K
+def outer():
+    def inner(x=2): return x+1
+    return inner
+early = outer()()
+"""
+    key, result = _build(source, ["C.m", "C.cm", "C.sm", "outer.inner", "factory.K.answer"])
+    ns = _exec_with_provider(result.source, key)
+    assert ns["C"]().m() == 8
+    assert ns["C"].cm() == ("C", 2)
+    assert ns["C"]().sm(4, factor=2) == 8
+    with pytest.raises(ValueError):
+        ns["C"].sm(-1)
+    with pytest.raises(TypeError):
+        ns["C"].sm(2, 3)
+    assert ns["factory"]().answer() == 42
+    assert ns["early"] == 3
+    first, second = ns["outer"](), ns["outer"]()
+    assert first is not second and first(4) == second(4) == 5
+    assert hasattr(first, "__wrapped__")
+    assert result.source.index(result.key_name) < result.source.index("import builtins")
+    for node in ast.walk(ast.parse(result.source)):
+        if isinstance(node, ast.FunctionDef) and node.name in ("cm", "sm"):
+            assert len(node.decorator_list) == 2
+            assert node.decorator_list[-1].func.id == result.dispatch_alias
+
+
+@pytest.mark.parametrize("target", ["Base.m", "Derived.m"])
+def test_override_independent(target):
+    key, result = _build(
+        "class Base:\n def m(self): return 1\nclass Derived(Base):\n def m(self): return 2",
+        [target],
+    )
+    ns = _exec_with_provider(result.source, key)
+    for i, name in enumerate(("Base", "Derived"), 1):
+        assert ns[name]().m() == i
+        assert hasattr(ns[name].m, "__wrapped__") == target.startswith(name)
+
+
+@pytest.mark.parametrize("fault", ["key", "extra", "outer", "missing", "args"])
+def test_dispatch_verification_rejects_corruption(monkeypatch, fault):
+    import ast
+    from pyobfus_pro import crossfile_opacity_adapter as adapter
+
+    original = adapter.unparse
+
+    def corrupt(tree):
+        method = next(node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef))
+        dispatch = method.decorator_list[-1]
+        if fault == "key":
+            dispatch.args[1] = dispatch.args[0]
+        elif fault == "extra":
+            tree.body.append(ast.Expr(dispatch))
+        elif fault == "outer":
+            method.decorator_list.reverse()
+        elif fault == "missing":
+            method.decorator_list.pop()
+        else:
+            dispatch.args.append(ast.Constant(1))
+        return original(ast.fix_missing_locations(tree))
+
+    monkeypatch.setattr(adapter, "unparse", corrupt)
+    with pytest.raises(CrossfileOpacityAdapterError, match="dispatch"):
+        _build("class C:\n @classmethod\n def m(cls): return 1", ["C.m"])
+
+
+def test_final_collision_after_two_distinct_original_bindings():
+    import ast
+    from pyobfus.core.scoped_bindings import mark_definitions, correspondence, resolve_records
+    from pyobfus_pro.crossfile_targets import analyze, check_selection
+
+    source = "class A:\n def left(self): return 1\nclass B:\n def right(self): return 2"
+    plan = analyze("a", source, "a.py").plan
+    tree = ast.parse(source)
+    mark_definitions(tree, source, "a")
+    for cls in tree.body:
+        cls.body[0].name = "shared"
+    emitted = ast.unparse(tree)
+    records = correspondence(tree, emitted, "a.py")
+    resolved = resolve_records("a.py", plan.selected, records)
+    final = analyze("a", emitted, "a.py")
+    final.attach(resolved)
+    with pytest.raises(ValueError, match="ambiguous_traceback_identity"):
+        check_selection(final, [r.final_path for r in resolved])
+
+
+def test_extraction_rejects_duplicate_code_const():
+    import ast
+    from pyobfus.core.scoped_bindings import extract_code
+
+    tree = ast.parse("def f(x=lambda:1): return x()")
+    code = compile(tree, "a.py", "exec")
+    assert extract_code(code, tree.body).co_name == "f"
+    with pytest.raises(ValueError, match="Ambiguous"):
+        extract_code(code.replace(co_consts=code.co_consts * 2), tree.body)
+
+
+def test_local_and_global_class_spellings_have_no_cell():
+    key, result = _build(
+        "class C:\n def local(self):\n  __class__=3\n  return __class__\n def glob(self):\n  global __class__\n  return __class__\n__class__=4",
+        ["C.local", "C.glob"],
+    )
+    obj = _exec_with_provider(result.source, key)["C"]()
+    assert (obj.local(), obj.glob()) == (3, 4)

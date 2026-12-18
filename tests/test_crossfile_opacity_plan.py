@@ -476,3 +476,15 @@ def test_correspondence_is_stable_regardless_of_file_creation_order(tmp_path):
         # Each module's own f resolves to that module's recorded final name.
         assert f1 == m1.modules.get(mod, {}).get("f", "f")
         assert f2 == m2.modules.get(mod, {}).get("f", "f")
+
+
+def test_free_threaded_crossfile_opacity_guard():
+    import sysconfig
+    import cffi
+    import cryptography
+
+    assert cffi.__version__ and cryptography.__version__
+    if not sysconfig.get_config_var("Py_GIL_DISABLED"):
+        pytest.skip("Requires a real free-threaded interpreter")
+    with pytest.raises(CrossfileOpacityError, match="free-threaded"):
+        _run_preflight(_valid_config())
