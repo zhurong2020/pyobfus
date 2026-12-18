@@ -18,7 +18,7 @@
 
 1. **重写只遍历模块体**：`_rewrite_module` 只对 `tree.body` 中的顶层 `FunctionDef`/`AsyncFunctionDef` 置桩并挂 dispatch 装饰器。`ClassDef` 内的方法、另一 `def` 内的嵌套函数从不会被访问。
 2. **自由变量必须为空**：`_verify_emitted` 之外，round-trip 与发出校验都要求 `co_freevars` 为空（「only supports self-contained top-level functions」）。这会拒绝任何闭包、`nonlocal`，以及**任何使用 `super` 的方法**——零参与显式 `super(C, self)` 都会让编译器合成 `__class__` 自由变量（本设计实测确认）。
-3. **dispatch 装饰器被追加到 `decorator_list` 末尾**：对模块级裸函数无差别，但对方法而言「末尾」是**最内层、最先应用**，会排在 `@classmethod`/`@staticmethod`/`@property` 之内，语义错误。
+3. **dispatch 装饰器追加到 `decorator_list` 末尾**：末尾 = `decorator_list[-1]` = **最先应用、最内层**（本设计实测确认 AST 顺序）。这对方法**恰好是正确位置**——dispatch 应先包住原函数，再由外层 `@classmethod`/`@staticmethod` 包装。所以追加末尾不是 bug、不需要反转；真正缺的是（a）限制能与之共存的外层装饰器白名单，（b）发出校验确认 dispatch 仍在最内层。
 4. **发出校验按裸名在模块体查找**：`_verify_emitted` 用 `reparsed.body` 的顶层 `def` 名字映射目标，既找不到 `Class.method`，也无法区分不同类中的同名方法。
 
 选择侧阻断点较浅：`_functions` 已经产出点分限定名（`Class.method`、`outer.inner`），`resolver.resolve(f"{module}.{name}")` 已能命中 TOML 规则；真正拒绝发生在 `plan_module_targets` 只把「无条件顶层函数」放进 `selected`。因此 opt-in 表面大体已在，需要扩展的是**计划器的合格判定**与**适配器的重写／校验**。
@@ -47,7 +47,7 @@ TOML 目标限定名沿用点分形式：`pkg.mod.ClassName.method`、`pkg.mod.o
 
 ### 4.3 装饰器顺序（新定义的语义）
 
-- dispatch 装饰器必须挂在**最内层**（紧贴函数、最先应用），使 `@classmethod`/`@staticmethod` 在其**外层**后应用；即置桩后 `decorator_list` 为 `[classmethod/staticmethod, <dispatch>]`（源码自上而下）。这与现有「追加到末尾」相反，必须改。
+- dispatch 装饰器必须挂在**最内层**（紧贴函数、最先应用），使 `@classmethod`/`@staticmethod` 在其**外层**后应用；即置桩后 `decorator_list` 为 `[classmethod/staticmethod, <dispatch>]`（源码自上而下，dispatch 是 `decorator_list[-1]`）。现有「追加到末尾」已经把 dispatch 放在 `decorator_list[-1]`（最内层），对方法正确、无需改动顺序；需要补的是对共存装饰器的白名单限制与校验。
 - 首批允许共存的装饰器**白名单**仅 `staticmethod`、`classmethod`（按裸名或 `builtins` 限定识别，且该名未被重绑定）。`@property`、`functools` 系、任何用户自定义或无法静态证明的装饰器 → 拒绝，理由码 `unsupported_method_decorator`。`@property` 推迟到绑定感知设计（getter/setter/deleter 三段与 descriptor 协议交互需单独定义）。
 
 ### 4.4 classmethod / staticmethod（新定义的语义）
