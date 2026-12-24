@@ -66,7 +66,7 @@ Community 为 Apache-2.0，无文件／行数限制；Pro 为 **$45 USD 一次�
 - 保留 Python 3.9：Ubuntu 3.9 当前固定 `ubuntu-24.04`，退役前另安排 runner／容器。
   CLI `--check` 默认联网、MCP 默认不查，是否改默认离线待复审；改变须发版并同步网络文档。
 - `preserved.*` reason codes、Y-3 vault 覆盖等真实下游触发；DCO `LE-01.01` 等外部协作者；
-  OSPS L3 SCA/SAST 阈值政策仍待定。工具型 Agent 还原实验 12-14 批准恢复（限用当前模型重跑 key-exposure 基准），与 AI 助手拒答测试一起待 Codex 额度排期，见 [TODO](TODO.md#当前执行顺序)。
+  OSPS L3 SCA/SAST 阈值政策仍待定。工具型 Agent 还原实验 12-14 批准恢复（限用当前模型重跑 key-exposure 基准），与 AI 助手拒答测试一起待 Codex 额度排期（12-24 已补一轮 Google Antigravity 项目上下文感知测试，4/4 完成、0 拒答，仍待三环境完成），见 [TODO](TODO.md#当前执行顺序)。
 - `dependency_advisory` 暂留现有检查内部，观察真实使用／独立需求并在触发竞品复核时看同类工具；
   独立包、可疑度／缓存／私有 index 等扩展须有差异与需求。delivery bundle、mapping 内置加密、
   团队许可 UX 均等重复需求；不把 mapping 与交付代码自动打包，不加任意执行验证命令。
