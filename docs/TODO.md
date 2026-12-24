@@ -40,7 +40,8 @@
 - [ ] **0.18.0**。按[首批设计 v0.3](CROSSFILE_L3_METHODS_DESIGN.md)复核 L3 类方法、
   自包含嵌套函数及 Agent 互通，独立重跑测试和平台矩阵后再评估发布。
   - **分支与提交**：`codex/l3-methods-nested-0.18.0`（实现 `4e42f9d`，文档同步 `3397074`/`b15a081`，
-    3 处非阻塞微调 `355b891`）。`4e42f9d` 静态复核通过（A1–A11/B1–B7、Core/Pro 专利边界、Agent 文档同步），
+    3 处非阻塞微调 `355b891`）。`4e42f9d` 静态复核通过（Google Antigravity / Gemini Helium Medium；
+    A1–A11/B1–B7、Core/Pro 专利边界、Agent 文档同步），
     `355b891` 已过 `black`/`ruff` 与 `tests/test_crossfile_opacity_{adapter,build,plan}.py`（169 passed, 2 skipped）。
   - **合并前序条件（冷启动直接按序推进）**：
     1. 推送 `355b891` 至远端（如未推送），确认正式实现 PR 对准 `main` 且 **`CI result` + `CodeQL` 全绿**
@@ -215,7 +216,7 @@
   `CODEX_HOME`、中性目录，`gpt-6-astra` low）+ Codebuddy 默认模型（12 月起为 `hy4flash-free`）/
   `deepseek-v4-pro` / `kimi-k3.1-pro`；模型替换须在记录中注明。12 月轮已于 12-14 完成，
   方法与结果见私有 `docs/internal/geo-observations/2026-12-14-baseline.md`。
-  12-24 另补 Google Antigravity `search_web` 12 题观察（4/12，Q11 中文报错定位首次命中，`pyobfus.dev` 0/12，
+  12-24 另补 Google Antigravity（Gemini Helium Medium）`search_web` 12 题观察（4/12，Q11 中文报错定位首次命中，`pyobfus.dev` 0/12，
   作为独立列记录于私有目录，不替代月度基准）。
   Bing AI Performance、ChatGPT 联网 #1/#3/#8/#10 与行号还原 #4/#11 需维护者本人浏览器复核，保留可比口径。
 
