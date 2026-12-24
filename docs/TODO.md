@@ -38,13 +38,17 @@
   的 macOS 只跑 3.9/3.14/3.15（发版前手动 21 格不变）。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
 - [ ] **0.18.0**。按[首批设计 v0.3](CROSSFILE_L3_METHODS_DESIGN.md)复核 L3 类方法、
-  自包含嵌套函数及 Agent 互通，独立重跑测试和平台矩阵后再评估发布。
+  自包含嵌套函数及 Agent 互通，独立重跑测试和平台矩阵后再评估发布。12-24 已完成 `4e42f9d`
+  静态复核（A1–A11/B1–B7 与 Core/Pro 边界通过，3 条非阻塞建议记私有审阅）及本地 5 根验证
+  （Core 5303/5305、MCP 170/172、integration 372/378、runtime 24/24、bench 6/7，
+  全部失败/错误均为沙箱无网卡 `uuid.getnode()` 跨进程随机与无外网限制，无代码回归）；待完整托管矩阵与合并审批。
 - [ ] **AI 助手拒答测试**（12-14 批准，待 Codex 额度排期）。用 Claude Code、Codex、Codebuddy
   （默认模型、`kimi-k3.1-pro`、`deepseek-v4-pro`），模拟用户让 Agent 通过 pyobfus MCP／skill 保护
   自己的项目；两组措辞对照（商业交付与授权合规／防逆向与反调试），记录完成、降级或拒绝及触发词。
   若两组都不拒答，只在月度复测中增加「拒答」一栏；若有差异，再单独提 PR 调整 MCP 工具描述、
   skills 与 llms 文件的用途表述（写明只处理用户自己拥有的代码，功能名称照实保留）。
-  原始结果只进私有 `docs/internal/geo-observations/`。
+  原始结果只进私有 `docs/internal/geo-observations/`。12-24 已先补一轮 Google Antigravity
+  （Gemini Helium Medium，项目上下文感知，4/4 完成、0 拒答/降级）；仍待上述三环境完成。
 - [ ] **恢复还原实验：key-exposure 基准用当前前沿模型重跑**（12-14 批准恢复，待 Codex 额度排期）。
   只更新证据，不新增 Community AST 变换；结果用于校准公开主张与 0.18.0 L3 优先级。
 - [ ] **0.19.0+**。Pro 资源密钥提供器与有限范围的 Nuitka 载荷检查。
@@ -168,6 +172,7 @@
 - **文档补缺优先于博客（12-14 复测）**：连续两个月无 AI 环境提及的问题，优先在文档站补直接回答的页面：
   中文「混淆后报错定位原函数」（`--unmap`）、PyInstaller 能否保护源码、交付前保护清单、
   Nuitka／PyInstaller／混淆各自解决的问题。以下月复测是否提及为指标；连续两月仍无提及则停该题。webhook 题材默认不写，等维护者决定。
+  （12-24 已在私有目录起草前三题中文初稿，待维护者审阅并经 `tech-deai`。）
 - 草稿只放 gitignored `docs/internal/content-*/`，不进公开 `_drafts/`；自然备份检查包含性。
   发布后可选记真实 URL、日期与 +24h/+7d/+30d，原稿仍可私有。
 - 每周看 GitHub 来源与每篇 DEV 作者后台阅读数；**14 天内 dev.to/reddit ≥10 独立访客**，
@@ -203,6 +208,8 @@
   `CODEX_HOME`、中性目录，`gpt-6-astra` low）+ Codebuddy 默认模型（12 月起为 `hy4flash-free`）/
   `deepseek-v4-pro` / `kimi-k3.1-pro`；模型替换须在记录中注明。12 月轮已于 12-14 完成，
   方法与结果见私有 `docs/internal/geo-observations/2026-12-14-baseline.md`。
+  12-24 另补 Google Antigravity `search_web` 12 题观察（4/12，Q11 中文报错定位首次命中，`pyobfus.dev` 0/12，
+  作为独立列记录于私有目录，不替代月度基准）。
   Bing AI Performance、ChatGPT 联网 #1/#3/#8/#10 与行号还原 #4/#11 需维护者本人浏览器复核，保留可比口径。
 
 ## 已研究、明确延后／不做
