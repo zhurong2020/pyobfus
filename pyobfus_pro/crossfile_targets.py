@@ -101,7 +101,8 @@ def analyze(
     scopes = {"": Scope(tree)}
     scopes.update({path: Scope(node) for path, node in entries})
     invalid = mutations(scopes)
-    invalid.update(changes or {})
+    for key, reason in (changes or {}).items():
+        invalid.setdefault(key, reason)
     # Propagate locally provable custom metaclasses and class-creation hooks.
     host_reasons: dict[str, str] = {}
     for host_path, host in scopes.items():
@@ -160,7 +161,8 @@ def analyze(
         name = node.name
         reason = ""
         if any(
-            isinstance(s.node, ast.ClassDef)
+            i >= 1
+            and isinstance(s.node, ast.ClassDef)
             and any(isinstance(p.node, ast.ClassDef) for p in parents[: i - 1])
             and isinstance(parents[i - 1].node, (ast.FunctionDef, ast.AsyncFunctionDef))
             for i, s in enumerate(parents)
@@ -186,6 +188,7 @@ def analyze(
         elif path in invalid:
             reason = invalid[path]
         elif name in owner.declarations or name in owner.stores:
+            # Reuse legacy reason code for class/function scopes as well.
             reason = "rebound_at_module_level"
         elif name in owner.deleted:
             reason = "deleted_at_module_level"
