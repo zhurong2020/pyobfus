@@ -21,6 +21,7 @@ from pyobfus.core.class_bindings import mark_class_bindings
 from pyobfus.core.enum_injection import enum_injection_plan
 from pyobfus.core.function_locals import LocalPlan, plan_locals, apply_local_plan
 from pyobfus.core import content_transforms
+from pyobfus.core.scoped_bindings import DefinitionRecord, correspondence, mark_definitions
 from pyobfus.core.module_attributes import (
     AttributePlan,
     inspect_unproved_accesses,
@@ -102,6 +103,8 @@ def _transform_single_file(
 
         original_tree = ast.parse(source)
         tree = ast.parse(source)
+        if config is not None and config.crossfile_opacity:
+            mark_definitions(tree, source, module_name)
         mark_source_statements(tree)
         mark_class_bindings(tree)
         if config is not None and config.crossfile_module_attributes:
@@ -200,6 +203,8 @@ def _transform_single_file(
         copy_executable_bits(file_path, output_file)
 
         record = build_line_map(tree, new_source, relative_path.as_posix(), module_name)
+        if config is not None and config.crossfile_opacity:
+            record["_definitions"] = correspondence(tree, new_source, relative_path.as_posix())
         return (module_name, None, file_stats, record)
     except Exception as e:
         return (module_name, str(e), file_stats, None)
@@ -291,6 +296,7 @@ class CrossFileOrchestrator:
         # dead-code, AI-marker stripping). Populated by phase2_transform.
         self.content_stats: Dict[str, int] = {}
         self.file_line_maps: Dict[str, Dict[str, Any]] = {}
+        self.definition_records: Dict[str, List[DefinitionRecord]] = {}
         self.attribute_plans: Dict[str, AttributePlan] = {}
         self.attribute_inventory: Optional[ModuleInventory] = None
         self.module_attribute_accesses_unproved = 0
@@ -809,7 +815,10 @@ class CrossFileOrchestrator:
                     self.attribute_plans.get(file_info.module_name),
                 )
                 if record is not None:
-                    self.file_line_maps[file_info.relative_path.as_posix()] = record
+                    file_key = file_info.relative_path.as_posix()
+                    if self.config.crossfile_opacity:
+                        self.definition_records[file_key] = record.pop("_definitions")
+                    self.file_line_maps[file_key] = record
                 self._accumulate_content_stats(file_stats)
                 if error:
                     errors.append(f"{module_name}: {error}")
