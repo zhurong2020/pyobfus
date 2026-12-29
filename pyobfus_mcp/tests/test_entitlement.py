@@ -2,6 +2,8 @@
 
 from datetime import datetime
 import json
+import os
+import uuid
 
 import pytest
 
@@ -17,6 +19,15 @@ def test_mcp_pro_build_entitlement(tmp_path, monkeypatch, access, from_config):
     if access == "trial":
         from pyobfus.trial import start_trial
 
+        # Some Python builds generate a random node per process. Give the
+        # trial creator and the CLI child the same synthetic test machine.
+        monkeypatch.setattr(uuid, "getnode", lambda: 0x020000000001)
+        bootstrap = tmp_path / "child_python"
+        bootstrap.mkdir()
+        (bootstrap / "sitecustomize.py").write_text(
+            "import uuid\nuuid.getnode = lambda: 0x020000000001\n", encoding="utf-8"
+        )
+        monkeypatch.setenv("PYTHONPATH", str(bootstrap), prepend=os.pathsep)
         assert start_trial()["success"]
     elif access == "license":
         from pyobfus_pro.license import cache_license
