@@ -25,15 +25,14 @@ from pyobfus.core.build_marker import insert_after_prologue
 from pyobfus.core.line_map import shift_line_map
 from pyobfus.core.crossfile_opacity import (
     ModulePlan,
-    plan_module_targets,
     preflight,
-    resolve_correspondence,
 )
 from pyobfus.core.crossfile_opacity_debug import (
     build_encrypted_code_table,
     build_opacity_report,
     l3_co_filename,
 )
+from pyobfus.core.scoped_bindings import definitions, imported_method_writes, resolve_records
 from pyobfus.core.mapping import ObfuscationMapping
 from pyobfus.core.orchestrator import CrossFileOrchestrator
 from pyobfus.core.source_prologue import (
@@ -43,6 +42,7 @@ from pyobfus.core.source_prologue import (
 )
 from pyobfus.core.staged_release import StagedRelease, validate_destinations
 from pyobfus_pro.crossfile_opacity_adapter import _assert_no_key_leak, encrypt_targets
+from .crossfile_targets import analyze, check_selection
 from pyobfus_pro.opacity.config import OpacityConfig
 from pyobfus_pro.opacity.layers import Layer
 from pyobfus_pro.opacity.patterns import Resolver
@@ -77,19 +77,9 @@ def _read_key(env_name: str) -> _BuildKey:
     return _BuildKey(key)
 
 
-def _functions(tree: ast.AST, prefix: str = "") -> List[Tuple[str, ast.AST]]:
-    result: List[Tuple[str, ast.AST]] = []
-    for child in ast.iter_child_nodes(tree):
-        scope = prefix
-        if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-            scope = f"{prefix}.{child.name}" if prefix else child.name
-            result.append((scope, child))
-        result.extend(_functions(child, scope))
-    return result
-
-
-def _select(module: str, source: str, opacity: OpacityConfig) -> Tuple[ModulePlan, List[str], int]:
-    tree = ast.parse(source)
+def _select(
+    module: str, source: str, opacity: OpacityConfig, tree: ast.Module, changes: dict[str, str]
+) -> Tuple[ModulePlan, List[str], int]:
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] == "pyobfus_pro":
             raise ValueError(
@@ -121,24 +111,22 @@ def _select(module: str, source: str, opacity: OpacityConfig) -> Tuple[ModulePla
     ):
         raise ValueError("Dynamic module exports are unsupported")
 
-    plan = plan_module_targets(module, source)
+    analysis = analyze(module, source, module, tree=tree, changes=changes)
+    plan = analysis.plan
     resolver = Resolver(opacity)
-    eligible = {(b.name, b.lineno): b for b in plan.selected}
-    reasons = {(r.name, r.lineno): r.reason for r in plan.rejected}
-    targets, qualnames = [], []
-    for name, node in _functions(tree):
-        qualified = f"{module}.{name}"
-        qualnames.append(qualified)
-        if resolver.resolve(qualified) is not Layer.ENCRYPTED:
-            continue
-        identity = (name, getattr(node, "lineno", 0))
-        if identity not in eligible:
-            raise ValueError(
-                f"Requested encrypted target {qualified} is unsupported: "
-                f"{reasons.get(identity, 'not an unconditional top-level function')}"
-            )
-        targets.append(eligible[identity])
-    return replace(plan, selected=tuple(targets)), qualnames, len(plan.selected)
+    names = dict.fromkeys(name for name, _ in definitions(tree))
+    names.update(
+        {
+            name: None
+            for name in analysis.invalid
+            if "." in name or analysis.invalid[name] == "rebound_method_alias"
+        }
+    )
+    qualnames = [f"{module}.{name}" for name in names]
+    paths = [name for name in names if resolver.resolve(f"{module}.{name}") is Layer.ENCRYPTED]
+    check_selection(analysis, paths)
+    targets = tuple(b for b in plan.selected if b.name in paths)
+    return replace(plan, selected=targets), qualnames, len(plan.selected)
 
 
 @entitlement_session()
@@ -177,10 +165,16 @@ def build_directory(
     selected = {}
     qualified_names: List[str] = []
     eligible_count = 0
-    for file in orchestrator.files:
-        selected[file.module_name], names, eligible = _select(
-            file.module_name, read_python_source(file.path), opacity
-        )
+    sources = {file.module_name: read_python_source(file.path) for file in orchestrator.files}
+    trees = {module: ast.parse(source) for module, source in sources.items()}
+    writes = imported_method_writes(trees)
+    for module, source in sources.items():
+        changes = {
+            path[len(module) + 1 :]: reason
+            for path, reason in writes.items()
+            if path.startswith(module + ".")
+        }
+        selected[module], names, eligible = _select(module, source, opacity, trees[module], changes)
         qualified_names.extend(names)
         eligible_count += eligible
     count = sum(len(p.selected) for p in selected.values())
@@ -214,6 +208,20 @@ def build_directory(
             # Transformer errors can contain source text. Keep failure diagnostics bounded.
             raise ValueError("Core transformation failed; no protected application was published")
         mapping.files = orchestrator.file_line_maps
+        # Validate every final module before encrypting the first one.
+        ready = {}
+        for file in orchestrator.files:
+            file_key = file.relative_path.as_posix()
+            records = orchestrator.definition_records[file_key]
+            module_plan = selected[file.module_name]
+            if not module_plan.selected:
+                continue
+            source = read_python_source(stage.app / file.relative_path)
+            analysis = analyze(file.module_name, source, file_key)
+            resolved = resolve_records(file_key, module_plan.selected, records)
+            check_selection(analysis, [r.final_path for r in resolved])
+            analysis.attach(resolved)
+            ready[file_key] = (source, analysis, resolved)
         encrypted_files = []
         for file in orchestrator.files:
             file_key = file.relative_path.as_posix()
@@ -222,10 +230,13 @@ def build_directory(
             module_plan = selected[file.module_name]
             if module_plan.selected:
                 code_filename = l3_co_filename(build_id, file_key)
-                correspondence = resolve_correspondence(module_plan, mapping)
+                checked_source, analysis, resolved = ready[file_key]
+                if source != checked_source:
+                    raise ValueError("Staged source changed after preflight")
                 result = encrypt_targets(
                     source,
-                    (b.final_name for b in correspondence.resolved),
+                    (r.final_path for r in resolved),
+                    prepared=analysis,
                     key=key.value,
                     env_name=config.bind_key_env or "",
                     filename=file_key,
@@ -233,9 +244,19 @@ def build_directory(
                     interpreter_guard=True,
                 )
                 source = restore_source_prologue(source, result.source)
-                for item in correspondence.resolved:
-                    table_entries.append((code_filename, item.final_name, item.binding.name))
-                    private_targets.append({"file": file_key, **asdict(item)})
+                if {t.final_name for t in result.targets} != {r.final_path for r in resolved}:
+                    raise ValueError("Incomplete verified coverage")
+                for item in resolved:
+                    table_entries.append(
+                        (code_filename, item.final_name, item.binding.name.split(".")[-1])
+                    )
+                    private_targets.append(
+                        {
+                            "file": file_key,
+                            "binding": asdict(item.binding),
+                            "final_name": item.final_name,
+                        }
+                    )
                 record = mapping.files.get(file_key)
                 if record is not None:
                     record["lines"] = None
@@ -250,6 +271,7 @@ def build_directory(
             compile(source, file_key, "exec", dont_inherit=True)
             _assert_no_key_leak(source, key.value)
             destination.write_text(source, encoding="utf-8")
+        count = stats["encrypted_targets"] = len(private_targets)
         mapping.encrypted_code = build_encrypted_code_table(table_entries)
         mapping.opacity_plan = {"build_id": build_id, "targets": private_targets}
         opacity_report = build_opacity_report(

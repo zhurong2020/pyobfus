@@ -20,7 +20,7 @@ Design contract honoured here (docs/CROSSFILE_OPACITY_DESIGN.md §4.4-§4.7, §5
   process, and the emitted source is scanned so the key cannot leak.
 
 The adapter only ``compile``s; it never executes the user module and never
-calls the key provider. Wiring it into an end-to-end build is a later slice.
+calls the key provider.
 """
 
 from __future__ import annotations
@@ -35,7 +35,8 @@ import types
 from dataclasses import dataclass, field
 from typing import Iterable, List, Optional, Tuple
 
-from pyobfus.core.crossfile_opacity import plan_module_targets
+from pyobfus.core.scoped_bindings import definitions
+from .crossfile_targets import Analysis, analyze, check_selection
 from pyobfus.core.unparse import unparse
 from pyobfus_runtime.opacity import _decrypt_code, _encrypt_code
 
@@ -74,19 +75,21 @@ def encrypt_targets(
     filename: str = "<crossfile-opacity>",
     code_filename: Optional[str] = None,
     interpreter_guard: bool = False,
+    prepared: Optional[Analysis] = None,
 ) -> AdapterResult:
-    """Encrypt an explicit set of top-level functions in already-renamed source.
+    """Encrypt an explicit set of scoped functions in already-renamed source.
 
     Args:
         final_source: the module source after Core's rename pass.
         target_final_names: the final (renamed) names to encrypt -- typically
             the ``final_name`` values from the slice-B correspondence. Each must
-            resolve to exactly one top-level ``def`` and no other module-level
+            resolve to exactly one scoped ``def`` and no competing
             binding of that name.
         key: the 32-byte application key, used only for build-time encryption.
         env_name: the environment-variable name the runtime key expression
             reads (``provided_key("<env_name>")``).
         filename: used for ``compile`` diagnostics only.
+        prepared: fully validated final module and definition records from the builder.
         code_filename: when given, each encrypted target's code object (and its
             nested code) is stamped with this ``co_filename`` before encryption,
             so a traceback from the materialized function carries a dedicated
@@ -117,35 +120,18 @@ def encrypt_targets(
     if not targets:
         raise CrossfileOpacityAdapterError("no targets requested")
 
-    tree = ast.parse(final_source, filename)
-
-    # Re-run the slice-A planner on the FINAL (renamed) source and require each
-    # requested target to be a stable, selectable top-level function there. This
-    # reuses the full stability contract (no async / generator / decorated /
-    # type-params / nested-def / duplicate / rebound-in-control-flow /
-    # deleted / import-shadowed / global-written binding) rather than a weaker
-    # adapter-local check, so a target that would be unprotected or break
-    # runtime semantics is rejected before any encryption.
-    plan = plan_module_targets("<adapter>", final_source, filename=filename)
-    selectable = {b.name for b in plan.selected}
-    rejected_reasons = {r.name: r.reason for r in plan.rejected}
-    for name in targets:
-        if name not in selectable:
-            reason = rejected_reasons.get(name, "not a stable top-level function")
-            raise CrossfileOpacityAdapterError(
-                f"target {name!r} is not a supported stable top-level function "
-                f"in the final source ({reason})"
-            )
-
-    # Compile the unmodified tree once to extract each target's CodeType.
-    module_code = compile(tree, filename, "exec", dont_inherit=True)
-    original_codes = _extract_target_codes(module_code, targets)
-    for name, code in original_codes.items():
-        if code.co_freevars:
-            raise CrossfileOpacityAdapterError(
-                f"target {name!r} has free variables {code.co_freevars!r}; the first "
-                f"release only supports self-contained top-level functions"
-            )
+    try:
+        analysis = prepared or analyze("<adapter>", final_source, filename)
+        check_selection(analysis, targets)
+    except ValueError as exc:
+        raise CrossfileOpacityAdapterError(str(exc)) from exc
+    if prepared is not None and set(targets) != set(analysis.records):
+        raise CrossfileOpacityAdapterError("Incomplete target correspondence")
+    tree = analysis.tree
+    original_codes = {path: analysis.codes[path] for path in targets}
+    outer = {
+        path: [ast.dump(d) for d in analysis.functions[path].decorator_list] for path in targets
+    }
 
     # Stamp the dedicated frame identity before encryption, so the running
     # (decrypted) function reports it in tracebacks (slice D).
@@ -167,7 +153,7 @@ def encrypt_targets(
 
     # Build-process round-trip: decrypt and compare before emitting anything.
     for name, blob in cipher_blobs.items():
-        _verify_round_trip(name, blob, key, original_codes[name])
+        _verify_round_trip(name.split(".")[-1], blob, key, original_codes[name])
 
     transformed = _rewrite_module(
         tree,
@@ -185,7 +171,9 @@ def encrypt_targets(
     out_source = unparse(transformed)
 
     # Confirm the emitted module compiles and no longer carries the plaintext.
-    _verify_emitted(out_source, filename, targets, dispatch_alias, cipher_names)
+    verified = _verify_emitted(
+        out_source, filename, targets, dispatch_alias, cipher_names, key_name, outer, original_codes
+    )
     _assert_no_key_leak(out_source, key)
 
     return AdapterResult(
@@ -194,7 +182,9 @@ def encrypt_targets(
         key_name=key_name,
         dispatch_alias=dispatch_alias,
         provided_key_alias=provided_key_alias,
-        targets=tuple(EncryptedTarget(final_name=n, cipher_const=cipher_names[n]) for n in targets),
+        targets=tuple(
+            EncryptedTarget(final_name=n, cipher_const=cipher_names[n]) for n in verified
+        ),
     )
 
 
@@ -251,26 +241,6 @@ def _restamp_co_filename(code: types.CodeType, co_filename: str) -> types.CodeTy
         for const in code.co_consts
     )
     return code.replace(co_filename=co_filename, co_consts=new_consts)
-
-
-def _extract_target_codes(
-    module_code: types.CodeType, targets: Iterable[str]
-) -> dict[str, types.CodeType]:
-    target_set = set(targets)
-    found: dict[str, types.CodeType] = {}
-    for const in module_code.co_consts:
-        if isinstance(const, types.CodeType) and const.co_name in target_set:
-            if const.co_name in found:
-                raise CrossfileOpacityAdapterError(
-                    f"multiple top-level code objects named {const.co_name!r}"
-                )
-            found[const.co_name] = const
-    missing = target_set - set(found)
-    if missing:
-        raise CrossfileOpacityAdapterError(
-            f"could not locate code object(s) for target(s): {sorted(missing)}"
-        )
-    return found
 
 
 def _used_identifiers(tree: ast.Module) -> set[str]:
@@ -333,34 +303,25 @@ def _rewrite_module(
     key_name: str,
     env_name: str,
 ) -> ast.Module:
-    target_set = set(targets)
-    new_body: List[ast.stmt] = []
-    for stmt in tree.body:
-        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef)) and stmt.name in target_set:
-            cipher_const = cipher_names[stmt.name]
-            new_body.append(
-                ast.Assign(
-                    targets=[ast.Name(id=cipher_const, ctx=ast.Store())],
-                    value=ast.Constant(value=cipher_blobs[stmt.name]),
-                )
-            )
-            stmt.decorator_list = list(stmt.decorator_list) + [
+    for path, stmt in definitions(tree):
+        if path in cipher_names and isinstance(stmt, ast.FunctionDef):
+            stmt.decorator_list.append(
                 ast.Call(
                     func=ast.Name(id=dispatch_alias, ctx=ast.Load()),
-                    args=[
-                        ast.Name(id=cipher_const, ctx=ast.Load()),
-                        ast.Name(id=key_name, ctx=ast.Load()),
-                    ],
+                    args=[ast.Name(id=n, ctx=ast.Load()) for n in (cipher_names[path], key_name)],
                     keywords=[],
                 )
-            ]
+            )
             stmt.body = _stub_body(stmt.body)
-            new_body.append(stmt)
-        else:
-            new_body.append(stmt)
-    tree.body = new_body
 
-    insert_at = _after_leading_imports(tree)
+    insert_at = _after_prologue(tree)
+    tree.body[insert_at:insert_at] = [
+        ast.Assign(
+            targets=[ast.Name(id=cipher_names[path], ctx=ast.Store())],
+            value=ast.Constant(value=cipher_blobs[path]),
+        )
+        for path in targets
+    ]
     # import ... as <alias> for both dispatch and provided_key, in one statement
     import_stmt = ast.ImportFrom(
         module=_RUNTIME_MODULE,
@@ -395,7 +356,7 @@ def _stub_body(original_body: List[ast.stmt]) -> List[ast.stmt]:
     return [ast.Pass()]
 
 
-def _after_leading_imports(tree: ast.Module) -> int:
+def _after_prologue(tree: ast.Module) -> int:
     index = 0
     if (
         tree.body
@@ -404,7 +365,11 @@ def _after_leading_imports(tree: ast.Module) -> int:
         and isinstance(tree.body[0].value.value, str)
     ):
         index = 1
-    while index < len(tree.body) and isinstance(tree.body[index], (ast.Import, ast.ImportFrom)):
+    while (
+        index < len(tree.body)
+        and isinstance(tree.body[index], ast.ImportFrom)
+        and getattr(tree.body[index], "module", None) == "__future__"
+    ):
         index += 1
     return index
 
@@ -447,35 +412,43 @@ def _verify_emitted(
     targets: Iterable[str],
     dispatch_alias: str,
     cipher_names: dict[str, str],
-) -> None:
-    """Confirm the emitted module compiles and each target became an L3 stub.
+    key_name: str,
+    outer: dict[str, list[str]],
+    codes: dict[str, types.CodeType],
+) -> list[str]:
+    """Check the exact decorator stack and recompiled stub layout for each target."""
+    from pyobfus.core.scoped_bindings import extract_code
 
-    Checked structurally on the re-parsed source (not by comparing co_code,
-    which would mis-fire for a trivial function whose stub happens to compile to
-    the same bytecode): each target's top-level def must have a stub body
-    (optional docstring then nothing else that runs) and carry the dispatch
-    decorator ``<alias>(<cipher>, <key>)``. This proves the original body was
-    replaced -- the real bytecode ships only inside the encrypted blob.
-    """
-    compile(out_source, filename, "exec", dont_inherit=True)  # must be valid
-    reparsed = ast.parse(out_source, filename)
-    defs = {
-        stmt.name: stmt
-        for stmt in reparsed.body
-        if isinstance(stmt, (ast.FunctionDef, ast.AsyncFunctionDef))
-    }
-    for name in targets:
-        func = defs.get(name)
-        if func is None:
-            raise CrossfileOpacityAdapterError(f"emitted module lost target {name!r}")
-        if not _is_stub_body(func.body):
-            raise CrossfileOpacityAdapterError(
-                f"emitted target {name!r} still has a real body; expected a stub"
-            )
-        if not _has_dispatch_decorator(func, dispatch_alias, cipher_names[name]):
-            raise CrossfileOpacityAdapterError(
-                f"emitted target {name!r} is missing its L3 dispatch decorator"
-            )
+    tree = ast.parse(out_source, filename)
+    module = compile(tree, filename, "exec", dont_inherit=True)
+    seen: set[str] = set()
+    ancestors = {}
+    for path, node in definitions(tree):
+        ancestors[path] = node
+        if path not in cipher_names:
+            continue
+        if path in seen or not isinstance(node, ast.FunctionDef) or not _is_stub_body(node.body):
+            raise CrossfileOpacityAdapterError("Duplicate or invalid stub")
+        expected = ast.parse(
+            f"{dispatch_alias}({cipher_names[path]}, {key_name})", mode="eval"
+        ).body
+        if [ast.dump(d) for d in node.decorator_list] != [*outer[path], ast.dump(expected)]:
+            raise CrossfileOpacityAdapterError("Invalid dispatch decorator stack")
+        parts = path.split(".")
+        chain = [ancestors[".".join(parts[:i])] for i in range(1, len(parts) + 1)]
+        stub = extract_code(module, chain)
+        signature = ("co_flags", "co_argcount", "co_posonlyargcount", "co_kwonlyargcount")
+        if (
+            stub.co_freevars
+            or codes[path].co_freevars
+            or any(getattr(stub, key) != getattr(codes[path], key) for key in signature)
+        ):
+            raise CrossfileOpacityAdapterError("Stub closure or flags mismatch")
+        seen.add(path)
+    refs = sum(isinstance(n, ast.Name) and n.id == dispatch_alias for n in ast.walk(tree))
+    if seen != set(targets) or refs != len(seen):
+        raise CrossfileOpacityAdapterError("Missing or unauthorized dispatch")
+    return [path for path in targets if path in seen]
 
 
 def _is_stub_body(body: List[ast.stmt]) -> bool:
@@ -488,20 +461,6 @@ def _is_stub_body(body: List[ast.stmt]) -> bool:
     ):
         stmts = stmts[1:]  # leading docstring is allowed
     return len(stmts) == 1 and isinstance(stmts[0], ast.Pass)
-
-
-def _has_dispatch_decorator(func: ast.stmt, dispatch_alias: str, cipher_const: str) -> bool:
-    for dec in getattr(func, "decorator_list", []):
-        if (
-            isinstance(dec, ast.Call)
-            and isinstance(dec.func, ast.Name)
-            and dec.func.id == dispatch_alias
-            and dec.args
-            and isinstance(dec.args[0], ast.Name)
-            and dec.args[0].id == cipher_const
-        ):
-            return True
-    return False
 
 
 def _assert_no_key_leak(out_source: str, key: bytes) -> None:
