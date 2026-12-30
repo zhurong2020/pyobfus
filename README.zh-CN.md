@@ -12,7 +12,7 @@ pyobfus 的普通 `.py` 文件。它不仅转换源码，还提供构建前检�
 
 Community 版本采用 Apache-2.0，不限制文件数和代码行数，也不需要试用。Professional 版本的部分机制已提交专利申请（CN 202610712171X，尚未授权）。
 
-> **v0.18.0 待发布**。Pro 跨文件 L3 可通过 TOML 选择同步方法和自包含嵌套函数。预览功能需要应用密钥和单进程构建。[查看适用范围和限制](https://github.com/zhurong2020/pyobfus/blob/main/docs/CROSSFILE_L3_METHODS_DESIGN.md)。
+> **v0.18.0 新增**。Pro 跨文件 L3 可通过 TOML 选择同步方法和自包含嵌套函数。预览功能需要应用密钥和单进程构建。[查看适用范围和限制](https://github.com/zhurong2020/pyobfus/blob/main/docs/CROSSFILE_L3_METHODS_DESIGN.md)。
 
 > 历史版本更新见[变更日志](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md)。
 

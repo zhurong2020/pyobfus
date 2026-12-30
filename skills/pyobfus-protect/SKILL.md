@@ -212,4 +212,4 @@ What's accurate to say, with numbers, not vague adjectives:
   interpreter must run; explain the realistic protection model (raise cost of
   reverse-engineering, not make it impossible).
 
-Core 0.18.0 preview (unreleased) extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.
+The Core 0.18.0 preview extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.

@@ -1,6 +1,6 @@
 # pyobfus-mcp — Model Context Protocol server for pyobfus
 
-**0.3.19 preview (unreleased)** fixes manifest verification with MCP SDK 2.4.1 when generated schema titles are absent. The nine tool interfaces are unchanged.
+**0.3.19** fixes manifest verification with MCP SDK 2.4.1 when generated schema titles are absent. The nine tool interfaces are unchanged.
 
 <!-- mcp-name: io.github.zhurong2020/pyobfus-mcp -->
 
