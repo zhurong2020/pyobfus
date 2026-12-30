@@ -37,19 +37,8 @@
   取消任务时自动重跑一次失败任务；其他失败不重跑。合并后观察一周：若重跑仍常失败，再考虑定时矩阵
   的 macOS 只跑 3.9/3.14/3.15（发版前手动 21 格不变）。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
-- [ ] **0.18.0**。按[首批设计 v0.3](CROSSFILE_L3_METHODS_DESIGN.md)复核 L3 类方法、
-  自包含嵌套函数及 Agent 互通，独立重跑测试和平台矩阵后再评估发布。
-  - **分支与提交**：`codex/l3-methods-nested-0.18.0`（实现 `4e42f9d`，文档同步 `3397074`/`b15a081`，
-    3 处非阻塞微调 `355b891`）。`4e42f9d` 静态复核通过（Google Antigravity / Gemini Helium Medium；
-    A1–A11/B1–B7、Core/Pro 专利边界、Agent 文档同步），
-    `355b891` 已过 `black`/`ruff` 与 `tests/test_crossfile_opacity_{adapter,build,plan}.py`（169 passed, 2 skipped）。
-  - **合并前序条件（冷启动直接按序推进）**：
-    1. 推送 `355b891` 至远端（如未推送），确认正式实现 PR 对准 `main` 且 **`CI result` + `CodeQL` 全绿**
-       （覆盖 Python 3.9–3.15 与三平台）。
-    2. 确认本地沙箱受限测试在托管 CI 或宿主环境全绿（本地 `4e42f9d` 结果：Core 5303/5305、MCP 170/172、
-       integration 372/378、runtime 24/24、bench 6/7；失败/错误均为沙箱 `uuid.getnode()` 跨进程随机与无外网访问 `pypi.org`，无代码回归）。
-    3. 核对并关闭被承接的旧设计稿 PR `#296`（不合并 v0.2 设计稿）。
-    4. 获得维护者显式合并批准（合并与 `0.18.0` 发版为独立 gate；发版前另跑最终修订完整 21 格手动矩阵）。
+- [ ] **Core 0.18.0 / MCP 0.3.19 发布准备**。按[候选核验清单](CORE_0_18_0_RELEASE_PREPARATION.md)
+  核对制品、独立安装、完整 21 格矩阵、CodeQL 和渠道条件。正式发布另待批准。
 - [ ] **AI 助手拒答测试**（12-14 批准，待 Codex 额度排期）。用 Claude Code、Codex、Codebuddy
   （默认模型、`kimi-k3.1-pro`、`deepseek-v4-pro`），模拟用户让 Agent 通过 pyobfus MCP／skill 保护
   自己的项目；两组措辞对照（商业交付与授权合规／防逆向与反调试），记录完成、降级或拒绝及触发词。

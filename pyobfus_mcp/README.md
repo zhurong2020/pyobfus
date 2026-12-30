@@ -1,5 +1,7 @@
 # pyobfus-mcp — Model Context Protocol server for pyobfus
 
+**0.3.19 preview (unreleased)** fixes manifest verification with MCP SDK 2.4.1 when generated schema titles are absent. The nine tool interfaces are unchanged.
+
 <!-- mcp-name: io.github.zhurong2020/pyobfus-mcp -->
 
 **pyobfus-mcp** exposes [pyobfus](https://github.com/zhurong2020/pyobfus) — the Python obfuscator — to any MCP-capable AI coding agent: **Claude Desktop, Claude Code, Cursor, GitHub Copilot, Windsurf, Zed, Codex, CodeBuddy**, and anything else that speaks the [Model Context Protocol](https://modelcontextprotocol.io/).
