@@ -6,6 +6,8 @@ The main `pyobfus` package changelog lives in the repo root at [CHANGELOG.md](..
 
 ## [Unreleased]
 
+## [0.3.19] - 2026-12-30
+
 ### Fixed
 
 - Verify the existing nine-tool manifest when MCP SDK 2.4.1 omits generated

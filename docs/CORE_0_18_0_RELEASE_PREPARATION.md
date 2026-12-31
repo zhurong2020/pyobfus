@@ -37,11 +37,11 @@ The Registry publisher validated server.json without publishing.
 3. Verify CI, CodeQL, packaging, the SDK matrix and the manual 21-cell CI
    matrix on the candidate. Include both free-threaded 3.15t wheel jobs.
 4. Check the agent documentation, package boundaries and public metadata.
-   Keep actual release dates and publication claims out of the preview.
+   Record the planned date separately from publication evidence.
 
 ## Publication requires separate approval
 
-On approval, update both changelogs, README banners and the citation date.
+The changelogs, README banners and citation are prepared for 2026-12-30.
 Repeat full validation on the final revision before tagging. Recheck Git tags
 and PyPI versions. Review the Glama pinned commit and MCP Registry login with
 the maintainer. After publication verify artifacts, attestations, package

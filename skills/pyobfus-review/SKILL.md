@@ -144,4 +144,4 @@ mkdir -p ~/.claude/skills && cp -r skills/pyobfus-review ~/.claude/skills/
 mkdir -p .github/skills && cp -r skills/pyobfus-review .github/skills/
 ```
 
-Core 0.18.0 preview (unreleased) extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.
+The Core 0.18.0 preview extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.
