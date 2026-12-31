@@ -160,11 +160,11 @@
     },
     "@vscode/test-cli": {
       "minimatch": "^11.0.1",
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "@vscode/vsce": {
       "minimatch": "^11.0.1",
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "eslint": {
       "minimatch": "^11.0.1"
@@ -174,11 +174,11 @@
     },
     "mocha": {
       "minimatch": "^11.0.1",
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     },
     "test-exclude": {
       "minimatch": "^11.0.1",
-      "glob": "^14.0.2"
+      "glob": "^15.0.14"
     }
   }
 }
