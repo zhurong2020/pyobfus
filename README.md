@@ -28,7 +28,7 @@ your application checks on the output, and restore a traceback. The
 record maintained compatibility and tested limits. Start custom integration
 with configuration or a thin wrapper when these interfaces fit your task.
 
-> **What's new in v0.17.0:** Delivery checks detect exact copies of declared assets, and traceback restoration can select a private mapping by marker. On Linux and macOS, wheel smoke tests cover the Community build and debugging workflow on free-threaded Python 3.15.
+> **New in v0.18.0** — Pro projects using cross-file L3 can select synchronous methods and self-contained nested functions in TOML. The preview requires an application key and a single build job. [See supported targets and exclusions](https://github.com/zhurong2020/pyobfus/blob/main/docs/CROSSFILE_L3_METHODS_DESIGN.md).
 >
 > Earlier releases: see the [changelog](https://github.com/zhurong2020/pyobfus/blob/main/CHANGELOG.md).
 

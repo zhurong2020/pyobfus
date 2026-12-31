@@ -6,6 +6,14 @@ The main `pyobfus` package changelog lives in the repo root at [CHANGELOG.md](..
 
 ## [Unreleased]
 
+## [0.3.19] - 2026-12-30
+
+### Fixed
+
+- Verify the existing nine-tool manifest when MCP SDK 2.4.1 omits generated
+  input schema titles. Explicit titles and changes to types, required fields
+  and descriptions still affect verification. The shipped digest is unchanged.
+
 ## [0.3.18] - 2026-12-11
 
 ### Added

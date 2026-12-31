@@ -5,6 +5,10 @@
 的 gate，须维护者逐次明确批准。本文件是本轮唯一进度台账：每项完成后在此更新状态与
 证据链接，再从 [TODO](TODO.md) 移除。
 
+Core 0.18.0 预览实现 [#297](https://github.com/zhurong2020/pyobfus/pull/297) 已合并，
+承接的 v0.2 设计稿 #296 已关闭。MCP 清单兼容修复 #301 已合并。
+2026-12-31 已发布 Core 0.18.0、MCP 0.3.19 和 Glama 0.18.1，见[发布核验](CORE_0_18_0_RELEASE_2026-12-31.md)。
+
 依据：[11-15 竞品与路线复核](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-11-15.md)。该复核的
 0–4 周 P0（公开交付参考应用、Windows Nuitka 单格验收、一个冻结格式的
 `--check-delivery`）与“下一次自然 Core 发版”已在 11-15 完成（Core 0.15.0）；

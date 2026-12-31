@@ -54,6 +54,39 @@ def _canonicalize(tools: List[Dict[str, Any]]) -> str:
     return json.dumps(tools, sort_keys=True, separators=(",", ":"))
 
 
+# Preserve the reviewed digest across SDKs. MCP 2.4.1 omits generated
+# titles. Derive the old labels independently of the shipped manifest.
+_ARGUMENT_MODELS = {
+    "check_delivery": "_check_deliveryArguments",
+    "check_obfuscation_risks": "_checkArguments",
+    "explain_preset": "_explainArguments",
+    "generate_pyobfus_config": "_initArguments",
+    "list_presets": "_listArguments",
+    "protect_project": "_protect_projectArguments",
+    "recommend_tier": "_recommend_tierArguments",
+    "start_pro_trial": "_start_pro_trialArguments",
+    "unmap_stack_trace": "_unmapArguments",
+}
+
+
+def _manifest_schema(name: str, schema: Any) -> Any:
+    """Restore only fully omitted automatic titles on known flat tool schemas."""
+    if name not in _ARGUMENT_MODELS or not isinstance(schema, dict) or "title" in schema:
+        return schema
+    fields = schema.get("properties")
+    if not isinstance(fields, dict) or any(
+        not isinstance(field, dict) or "title" in field for field in fields.values()
+    ):
+        return schema
+    return {
+        **schema,
+        "title": _ARGUMENT_MODELS[name],
+        "properties": {
+            key: {**field, "title": key.replace("_", " ").title()} for key, field in fields.items()
+        },
+    }
+
+
 def compute_live_manifest() -> Dict[str, Any]:
     """Introspect the actually-registered MCP tools right now.
 
@@ -77,8 +110,7 @@ def compute_live_manifest() -> Dict[str, Any]:
     for t in sorted(live_tools, key=lambda tool: tool.name):
         meta = getattr(t, "meta", None) or getattr(t, "_meta", None) or {}
         # mcp 1.x spells this `inputSchema`, 2.x `input_schema`. The schema
-        # itself is the same JSON, so the digest is unaffected by which SDK
-        # major computed it.
+        # titles also vary across SDK releases.
         input_schema = getattr(t, "inputSchema", None)
         if input_schema is None:
             input_schema = getattr(t, "input_schema", None)
@@ -86,7 +118,7 @@ def compute_live_manifest() -> Dict[str, Any]:
             {
                 "name": t.name,
                 "description": t.description,
-                "input_schema": input_schema,
+                "input_schema": _manifest_schema(t.name, input_schema),
                 "meta": dict(meta),
             }
         )

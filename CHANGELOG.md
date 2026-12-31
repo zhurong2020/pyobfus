@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-30
+
+### Added
+
+- Pro cross-file L3 preview accepts TOML-selected synchronous instance methods,
+  verified class/static methods and self-contained nested functions. Unstable
+  targets, closure cells and ambiguous traceback identities fail the build.
+  Requires the existing application key and runtime 0.1.1 or later within 0.x.
+
 ## [0.17.0] - 2026-12-11
 
 ### Added

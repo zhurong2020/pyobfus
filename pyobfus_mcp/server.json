@@ -9,13 +9,13 @@
     "source": "github",
     "subfolder": "pyobfus_mcp"
   },
-  "version": "0.3.18",
+  "version": "0.3.19",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "pyobfus-mcp",
-      "version": "0.3.18",
+      "version": "0.3.19",
       "transport": { "type": "stdio" }
     }
   ],
