@@ -1,7 +1,6 @@
 # Core 0.18.0 and MCP 0.3.19 release preparation
 
-Both versions are unpublished. The public baseline is [Core 0.17.0 and MCP
-0.3.18](CORE_0_17_0_RELEASE_2026-12-11.md). Runtime stays at 0.1.1.
+[Publication verified on 2026-12-31](CORE_0_18_0_RELEASE_2026-12-31.md). Runtime stays at 0.1.1.
 
 ## Merged changes
 
@@ -38,11 +37,3 @@ The Registry publisher validated server.json without publishing.
    matrix on the candidate. Include both free-threaded 3.15t wheel jobs.
 4. Check the agent documentation, package boundaries and public metadata.
    Record the planned date separately from publication evidence.
-
-## Publication requires separate approval
-
-The changelogs, README banners and citation are prepared for 2026-12-30.
-Repeat full validation on the final revision before tagging. Recheck Git tags
-and PyPI versions. Review the Glama pinned commit and MCP Registry login with
-the maintainer. After publication verify artifacts, attestations, package
-contact metadata, registry and Glama versions, tool discovery and Zenodo.
