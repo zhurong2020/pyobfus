@@ -405,3 +405,103 @@ def test_direct_module_attribute_call(project):
     run = execute(project, f"import b; print(b.{name}())")
     assert run.returncode == 0, run.stderr
     assert run.stdout.strip() == "21"
+
+
+def scoped_project(project, text, paths):
+    (project[0] / "a.py").write_text("def calculate(x,scale=1): return x*scale\n" + text)
+    project[4].write_text(
+        "".join(f'[[rules]]\npattern="a.{path}"\nlayer="encrypted"\n' for path in paths)
+    )
+
+
+@pytest.mark.parametrize(
+    "text,path,reason",
+    [
+        ("class C: pass\nsetattr(C,'m',lambda:1)", "C.m", "dynamic_method_binding"),
+        ("class C:\n def m(self): pass\n alias=m", "C.alias", "rebound_method_alias"),
+        (
+            "class Meta(type):\n def __new__(cls,name,bases,ns):\n  ns['m']=lambda:1\nclass C(metaclass=Meta): pass",
+            "C.m",
+            "dynamic_method_binding",
+        ),
+        ("class C:\n def m(self): return super()", "C.m", "unsupported_class_cell_usage"),
+    ],
+)
+def test_mixed_scoped_requests_fail_closed(project, text, path, reason):
+    scoped_project(project, text, ["calculate", path])
+    for args in (("--dry-run",), ()):
+        result = build(project, *args)
+        assert result.exit_code != 0 and reason in result.output, result.output
+        assert not any(p.exists() for p in project[1:4])
+
+
+def test_scoped_cli_json_to_mcp_delivery(project, monkeypatch, tmp_path):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "pyobfus_mcp"))
+    monkeypatch.setenv("PYOBFUS_MCP_AUDIT_LOG", str(tmp_path / "audit.jsonl"))
+    from pyobfus_mcp.tools import check_delivery as mcp_delivery
+
+    monkeypatch.setenv("PYOBFUS_MCP_PROJECT_ROOT", str(tmp_path))
+    scoped_project(
+        project,
+        "class C:\n def m(self): return 41\ndef outer():\n def inner(): return 1\n return inner()\nassert C().m()+outer()==42",
+        ["C.m", "outer.inner", "missing"],
+    )
+    result = build(project)
+    assert result.exit_code == 0, result.output
+    assert json.loads(result.output)["status"] == "success"
+    assert json.loads(project[3].read_text())["opacity"]["encrypted_targets"] == 2
+    run = execute(project, "import a")
+    assert run.returncode == 0, run.stderr
+    response = mcp_delivery(str(project[1]), build_report=str(project[3]))
+    assert response["status"] in ("ok", "warn"), response
+    assert "next_tool" in response and "ai_hint" in response
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "changed"])
+def test_late_final_identity_failure_precedes_all_encryption(project, monkeypatch, fault):
+    from dataclasses import replace
+    from pyobfus_pro import crossfile_opacity_adapter as adapter
+
+    project[4].write_text('[[rules]]\npattern="*"\nlayer="encrypted"\n')
+    original = builder.CrossFileOrchestrator.phase2_transform
+
+    def damage(orchestrator, *args):
+        errors = original(orchestrator, *args)
+        records = orchestrator.definition_records["b.py"]
+        if fault == "duplicate":
+            records.append(records[0])
+        elif fault == "changed":
+            records[0] = replace(records[0], final_line=999)
+        else:
+            records.clear()
+        return errors
+
+    monkeypatch.setattr(builder.CrossFileOrchestrator, "phase2_transform", damage)
+    monkeypatch.setattr(adapter, "_encrypt_code", lambda *_: pytest.fail("early encryption"))
+    result = build(project)
+    assert result.exit_code != 0 and (
+        "correspondence" in result.output or "identity changed" in result.output
+    ), result.output
+    assert not any(p.exists() for p in project[1:4])
+
+
+def test_genuine_absent_rule_only_fails_when_zero(project):
+    scoped_project(project, "", ["missing"])
+    result = build(project)
+    assert result.exit_code != 0 and "no eligible" in result.output
+    scoped_project(project, "", ["missing", "calculate"])
+    result = build(project, "--dry-run")
+    assert result.exit_code == 0 and "matched no functions" in result.output, result.output
+
+
+@pytest.mark.parametrize("mutation", ["C.m = None", "setattr(C,'m',None)", "alias = C.m"])
+def test_imported_method_binding_change_aborts(project, mutation):
+    scoped_project(project, "class C:\n def m(self): return 42", ["calculate", "C.m"])
+    (project[0] / "b.py").write_text("from a import C\n" + mutation)
+    result = build(project)
+    assert result.exit_code != 0 and (
+        "dynamic_method_binding" in result.output or "rebound_method_alias" in result.output
+    ), result.output
+    assert not any(p.exists() for p in project[1:4])

@@ -441,7 +441,7 @@ an `exit_code` field. Read the process exit code as well as each mode's JSON.
 
 ## Versioning
 
-Public releases: Core 0.17.0, MCP 0.3.18 (nine tools; Python MCP SDK 1.27+
+Public releases: Core 0.18.0, MCP 0.3.19 (nine tools; Python MCP SDK 1.27+
 and 2.x below 3.0), runtime 0.1.1 (the builder's minimum declared runtime).
 Packages are versioned independently. Minimum Core versions for features an
 agent may rely on: 0.7.1 `--verify-names` and `--check-delivery`; 0.8.0
@@ -473,3 +473,5 @@ in `CHANGELOG.md`; tested scope is in `docs/SUPPORT_MATRIX.md`.
 - Guides: https://pyobfus.readthedocs.io/en/latest/guides/protect-python-code-faq/ · https://pyobfus.readthedocs.io/en/latest/guides/protect-python-before-selling/ · https://pyobfus.readthedocs.io/en/latest/guides/debug-obfuscated-python/ · https://pyobfus.readthedocs.io/en/latest/guides/ship-python-offline/
 - AI integration: https://github.com/zhurong2020/pyobfus/blob/main/docs/AI_INTEGRATION_STRATEGY.md
 - Issues: https://github.com/zhurong2020/pyobfus/issues
+
+The Core 0.18.0 preview extends Pro CLI --crossfile-opacity to TOML-selected synchronous methods and self-contained nested functions. Use --jobs 1 and an application key. Requested unsupported targets, aliases and ambiguous_traceback_identity fail the build. Use MCP check_delivery on the CLI output.

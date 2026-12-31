@@ -8,11 +8,33 @@ import pytest
 
 from pyobfus_mcp.tool_manifest import (
     _diff_manifests,
+    _manifest_schema,
     compute_live_manifest,
     load_shipped_manifest,
     main,
     verify_integrity,
 )
+
+
+def test_sdk_omitted_titles_preserve_digest_inputs() -> None:
+    for tool in load_shipped_manifest()["tools"]:
+        expected = tool["input_schema"]
+        raw = json.loads(json.dumps(expected))
+        del raw["title"]
+        for field in raw["properties"].values():
+            del field["title"]
+        assert _manifest_schema(tool["name"], raw) == expected
+        assert "title" not in raw
+
+
+def test_schema_drift_stays_visible() -> None:
+    raw = {"properties": {"path": {"type": "integer"}}, "required": []}
+    normalized = _manifest_schema("check_delivery", raw)
+    assert normalized["properties"]["path"]["type"] == "integer"
+    assert normalized["required"] == []
+    assert _manifest_schema("unknown", raw) == raw
+    for explicit in ({"title": "Changed", **raw}, {"properties": {"path": {"title": "Changed"}}}):
+        assert _manifest_schema("check_delivery", explicit) == explicit
 
 
 class TestComputeLiveManifest:
