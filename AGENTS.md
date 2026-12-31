@@ -1,6 +1,6 @@
 # AGENTS.md — pyobfus
 
-当前工作见 [TODO](docs/TODO.md)，最新发版证据见 [0.17.0 发布核验](docs/CORE_0_17_0_RELEASE_2026-12-11.md)。有本地接续记录时，冷启动先查看 `docs/internal/SESSION_STATUS.txt` 和 Git 状态。
+当前工作见 [TODO](docs/TODO.md)，最新发版证据见 [0.18.0 发布核验](docs/CORE_0_18_0_RELEASE_2026-12-31.md)。有本地接续记录时，冷启动先查看 `docs/internal/SESSION_STATUS.txt` 和 Git 状态。
 
 Canonical, tool-agnostic guide for AI coding agents (and humans) working **on**
 the pyobfus codebase. Tool-specific files defer here: `CLAUDE.md` imports this
@@ -283,7 +283,7 @@ current planning and `docs/archive/progress/POST_V0.4_TODO.md` for historical pa
 
 - **Current work**: [execution tracker](docs/ROADMAP_EXECUTION_2026-11-16.md) →
   [TODO](docs/TODO.md) (next-work order) → [current plan](docs/CURRENT_PLAN_ZH.md)
-  (operational facts and open decisions). The [0.17.0 release record](docs/CORE_0_17_0_RELEASE_2026-12-11.md)
+  (operational facts and open decisions). The [0.18.0 release record](docs/CORE_0_18_0_RELEASE_2026-12-31.md)
   tracks final validation, publication and channel releases.
 - **Architecture / repository ownership**: [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md).
 - **Community / Pro product boundary**: [`docs/EDITION_BOUNDARY_POLICY.md`](docs/EDITION_BOUNDARY_POLICY.md).
