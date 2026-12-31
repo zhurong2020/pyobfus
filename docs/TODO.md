@@ -2,7 +2,7 @@
 
 **2026-11-16 路线执行台账**：[ROADMAP_EXECUTION_2026-11-16](ROADMAP_EXECUTION_2026-11-16.md)（T1–T5/T3b 已完成；当前状态以台账为准）。
 
-**当前入口**：[0.17.0 发布核验](CORE_0_17_0_RELEASE_2026-12-11.md)、
+**当前入口**：[0.18.0 发布核验](CORE_0_18_0_RELEASE_2026-12-31.md)、
 [路线执行台账](ROADMAP_EXECUTION_2026-11-16.md)和 [当前计划](CURRENT_PLAN_ZH.md)。
 旧会话、发布记录和设计草案见[维护文档索引](MAINTAINER_ACTIONS.md#维护文档索引)。
 未来 6–12 个月的五类候选、目标版本及验收条件见 [ROADMAP](ROADMAP.md)；
@@ -12,8 +12,8 @@
 [`CURRENT_PLAN_ZH.md`](CURRENT_PLAN_ZH.md) 为准**；本文件只回答「接下来按什么
 顺序做」，不记录已完成历史。
 
-当前公开版本为 Core 0.17.0 / MCP 0.3.18 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
-最新发布证据见 [Core 0.17.0 与 MCP 0.3.18 核验](CORE_0_17_0_RELEASE_2026-12-11.md)。
+当前公开版本为 Core 0.18.0 / MCP 0.3.19 / runtime 0.1.1 / 扩展 0.4.3 / Action v1.1.0。
+最新发布证据见 [Core 0.18.0 与 MCP 0.3.19 核验](CORE_0_18_0_RELEASE_2026-12-31.md)。
 
 ## 状态口径
 
@@ -37,8 +37,6 @@
   取消任务时自动重跑一次失败任务；其他失败不重跑。合并后观察一周：若重跑仍常失败，再考虑定时矩阵
   的 macOS 只跑 3.9/3.14/3.15（发版前手动 21 格不变）。
 - [ ] **每周跟踪政策通知回信**。实质性回复使用私有支持记录。
-- [ ] **Core 0.18.0 / MCP 0.3.19 发布准备**。按[候选核验清单](CORE_0_18_0_RELEASE_PREPARATION.md)
-  核对制品、独立安装、完整 21 格矩阵、CodeQL 和渠道条件。正式发布另待批准。
 - [ ] **AI 助手拒答测试**（12-14 批准，待 Codex 额度排期）。用 Claude Code、Codex、Codebuddy
   （默认模型、`kimi-k3.1-pro`、`deepseek-v4-pro`），模拟用户让 Agent 通过 pyobfus MCP／skill 保护
   自己的项目；两组措辞对照（商业交付与授权合规／防逆向与反调试），记录完成、降级或拒绝及触发词。
@@ -59,11 +57,8 @@
    - 在例行巡检和发版前检查公开仓库、文档站和分发包的公开边界；具体证据记入私有审计记录。
    - 个人标识在 git 历史中仍存在：当前文件已清理；是否删库重建（不可逆）由维护者决定，默认不动。
 3. **发布后观察 0.17.0**：搜集敏感资产检查、按标记选择 mapping 和 3.15t 流程的有归因反馈，用来校正范围；按路线图推进次版本。
-   下次发版前：清空 Glama 后台的 Pinned commit（仍固定在旧提交 `1c11fe8`，不影响 PyPI 安装）；MCP Registry 发布前由维护者先完成 `mcp-publisher login github` 设备码登录（Registry 不接受 `gh` OAuth token）。
 4. **Agent 接入候选**：CLI 保持规范行为来源，MCP 维持跨客户端接口，Skills 提供工作流；仅当真实 IDE 场景需要编辑器状态时才评估 extension tools。没有支持证据前不做自治 Agent。
 5. **Dependabot PR**：人工审查并合并通过必需检查的更新。自动合并工作流的启动限制见[发版准备](CORE_0_17_0_RELEASE_PREPARATION.md#maintainer-handoff)。
-6. **下次 Core／MCP 发版后核对联系邮箱**：#286 已把包元数据作者邮箱改为 `license@arong.eu.org`，
-   PyPI 页面要等下次发版才更新；发版后在两个项目页各核对一次。Worker 已于 12-11 部署生效。
 
 同一时间只推进一个产品项；研究、实现、合并、发布分别设 gate。具体判断见 [路线图](ROADMAP.md) 与[研究校准](archive/research/COMPETITIVE_ROADMAP_RESEARCH_2026-12-02.md)。
 周期巡检持续进行；不重复已完成的升级通知，后续支持仅记私有记录。
